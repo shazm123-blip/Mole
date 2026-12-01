@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Public+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#f1bf5f", "surface": "#101413", "primary": "#97e584", "surface-bright": "#363a39", "surface-container": "#1c201f", "surface-container-highest": "#323634", "tertiary-container": "#dfaf51", "secondary": "#94d1d2", "on-tertiary-fixed": "#271900", "inverse-on-surface": "#2d3130", "on-tertiary-fixed-variant": "#5d4200", "on-secondary": "#003738", "surface-dim": "#101413", "on-tertiary": "#412d00", "surface-tint": "#8cd97a", "secondary-fixed-dim": "#94d1d2", "on-tertiary-container": "#5e4200", "surface-container-high": "#272b2a", "on-primary": "#003a00", "on-surface-variant": "#c0c9b8", "surface-container-low": "#181c1b", "inverse-primary": "#236c1b", "error": "#ffb4ab", "on-secondary-container": "#86c3c4", "on-primary-container": "#015402", "secondary-fixed": "#afeeee", "outline": "#8a9484", "outline-variant": "#40493c", "on-secondary-fixed": "#002020", "primary-container": "#7cc86b", "on-surface": "#e0e3e1", "surface-container-lowest": "#0b0f0e", "inverse-surface": "#e0e3e1", "background": "#101413", "error-container": "#93000a", "surface-variant": "#323634", "tertiary": "#fdca69", "on-error-container": "#ffdad6", "on-background": "#e0e3e1", "primary-fixed": "#a7f693", "on-secondary-fixed-variant": "#024f51", "on-error": "#690005", "on-primary-fixed": "#002200", "primary-fixed-dim": "#8cd97a", "on-primary-fixed-variant": "#005301", "tertiary-fixed": "#ffdea6", "secondary-container": "#065253" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Geist"], "display": ["Geist"], "body": ["Geist"], "label": ["Public Sans"] }, "fontSize": {} } } }</script></head><body class="bg-surface font-body text-on-surface antialiased select-none"><aside class="fixed left-0 top-0 h-full w-[210px] bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="pt-4 px-4 pb-3 flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#ff5f57]/80"></div><div class="w-3 h-3 rounded-full bg-[#febc2e]/80"></div><div class="w-3 h-3 rounded-full bg-[#28c840]/80"></div></div><span class="font-label text-[10px] tracking-wide text-on-surface-variant font-mono">v1.4.2-darwin</span></div><div class="px-4 py-2 flex items-center gap-2.5"><div class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[17px]">terminal</span></div><div class="flex flex-col"><span class="font-headline font-bold text-xs uppercase tracking-wider text-on-surface">Mole</span><span class="text-[9px] text-on-surface-variant tracking-tight font-mono">macOS Companion</span></div></div><div class="mt-3 px-2 flex flex-col gap-4 overflow-y-auto"><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Monitor</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="mole-system-status" href="#">Status</a><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="disk-analyze" href="#">Disk Analyze</a></nav></div><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Reclaim</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="mole-developer-reclamation" href="#">Deep Clean</a><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="uninstall-apps" href="#">Uninstall Apps</a><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="purge-artifacts" href="#">Purge Artifacts</a><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="installers" href="#">Installers</a><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="app-slim" href="#">App Slim</a></nav></div><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Maintain</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="system-optimize-audit" href="#">Optimize</a><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="history" href="#">History</a></nav></div></div></div><div class="p-3 flex flex-col gap-2.5 bg-surface-container-lowest/60"><div class="px-2 py-1.5 rounded bg-surface-container-high/60 flex flex-col gap-0.5"><span class="font-label text-[9px] text-outline uppercase tracking-wider">Host System</span><span class="font-mono text-[10px] text-on-surface truncate">MacBook Pro · M4 Pro · 32GB</span></div><nav class="flex flex-col" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="flex items-center justify-between px-2 py-1 rounded text-[11px] text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="whitelist" href="#">Protected Whitelist</a></nav></div></aside><div class="pl-[210px]"><header class="fixed top-0 left-[210px] right-0 h-14 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-6 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-outline text-[11px] font-mono"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span>DAEMON RUNNING</span></div><div class="flex items-center bg-surface-container-low rounded p-0.5 text-[11px]"><button class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Dry Run</button><button class="px-2 py-0.5 rounded text-on-surface-variant hover:text-on-surface">Execute</button></div></div><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-mono bg-surface-container-low px-2 py-1 rounded"><span class="material-symbols-outlined text-[14px]">delete</span><span>Trash Routing</span></div><button class="w-7 h-7 rounded bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">terminal</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-14 pb-8 bg-surface min-h-[calc(100vh-32px)]"><div class="flex flex-col w-full">
+<div class="px-6 py-5 max-w-[1560px] mx-auto w-full flex flex-col gap-6">
+<!-- Top Diagnostic & Execution Control Header -->
+<section class="flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-3">
+<h1 class="text-xl font-headline font-semibold tracking-tight text-on-surface">System Optimize &amp; Audit</h1>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-primary font-mono text-[10px] tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>TELEMETRY ENGINE · AUDIT VERIFIED</span>
+</div>
+</div>
+<div class="flex items-center gap-2 font-mono text-[11px] text-on-surface-variant">
+<span class="text-outline">HOST SNAPSHOT:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface">18/32 GB RAM</span>
+<span class="text-outline-variant">·</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface">616/926 GB Disk</span>
+<span class="text-outline-variant">·</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant">Uptime 6d 14h</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<!-- Dry Run Indicator Pill -->
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-tertiary-container/20 text-tertiary font-mono text-xs">
+<span class="material-symbols-outlined text-[14px]">science</span>
+<span>Dry Run Active</span>
+</div>
+<!-- Whitelist Shield Action -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-xs text-on-surface font-label transition-colors shadow-sm">
+<span class="material-symbols-outlined text-primary text-[15px]">verified_user</span>
+<span>Optimize Whitelist (14)</span>
+</button>
+<!-- Primary Run CTA -->
+<button class="flex items-center gap-2 px-4 py-1.5 rounded bg-primary text-on-primary font-medium text-xs shadow hover:opacity-90 active:scale-[0.98] transition-all" id="run-optimization-btn">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span>Run Selected Optimizations</span>
+</button>
+</div>
+</div>
+<!-- Realtime Telemetry Diagnostic Bar -->
+<div class="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-surface-container-low shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-mono text-on-surface-variant flex-wrap">
+<span class="text-on-surface">No sustained high-CPU bottleneck detected</span>
+<span class="text-outline-variant">•</span>
+<span>APFS I/O pressure: <strong class="text-primary font-medium">Low</strong></span>
+<span class="text-outline-variant">•</span>
+<span>SQLite Lock Contention: <strong class="text-primary font-medium">None</strong></span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-3 text-[11px] font-mono text-outline">
+<span>Snapshot ID: <span class="text-on-surface-variant">snap_081a92</span></span>
+<span class="text-outline-variant">|</span>
+<span class="flex items-center gap-1 text-primary"><span class="w-1 h-1 rounded-full bg-primary"></span>Sync 3s</span>
+</div>
+</div>
+</section>
+<!-- 2-Column Split Workspace (55% Tasks / 45% History Ledger) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+<!-- LEFT COLUMN: Bounded Maintenance Tasks (mo optimize) -->
+<section class="lg:col-span-7 flex flex-col gap-3">
+<!-- Panel Header -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="font-label text-[11px] font-bold tracking-widest text-outline uppercase">MAINTENANCE TASKS</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[10px] font-mono font-medium">5 MODULES</span>
+</div>
+<div class="flex items-center gap-2 text-[11px] text-on-surface-variant">
+<button class="hover:text-primary transition-colors text-xs font-mono">Select All</button>
+<span class="text-outline-variant">•</span>
+<button class="hover:text-primary transition-colors text-xs font-mono">Reset</button>
+</div>
+</div>
+<div class="flex flex-col gap-2.5">
+<!-- Task Group 1: Finder Cache Refresh -->
+<div class="rounded-lg bg-surface-container shadow-sm p-3.5 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[15px]">folder_managed</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-headline font-semibold text-on-surface">Finder Cache Refresh</span>
+<span class="text-[10px] font-mono text-on-surface-variant">com.apple.finder · qlmanage · iconservicesagent</span>
+</div>
+</div>
+<span class="font-mono text-[10px] text-outline">Target: System Safe</span>
+</div>
+<!-- Sub Items -->
+<div class="flex flex-col gap-1.5 pl-8">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-highest accent-primary text-primary focus:ring-0 cursor-pointer" id="task-ql" type="checkbox"/>
+<label class="text-xs text-on-surface font-body cursor-pointer flex items-center gap-1.5" for="task-ql">
+                    QuickLook thumbnails refresh
+                    <span class="text-[10px] font-mono text-outline">qlmanage -r cache</span>
+</label>
+</div>
+<div class="flex items-center gap-1.5 font-mono text-[11px] text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Applied (14m ago)</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-highest accent-primary text-primary focus:ring-0 cursor-pointer" id="task-icon" type="checkbox"/>
+<label class="text-xs text-on-surface font-body cursor-pointer flex items-center gap-1.5" for="task-icon">
+                    Icon services cache rebuild
+                    <span class="text-[10px] font-mono text-outline">com.apple.iconservices</span>
+</label>
+</div>
+<div class="flex items-center gap-1.5 font-mono text-[11px] text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Applied (14m ago)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Group 2: Network Cache Refresh -->
+<div class="rounded-lg bg-surface-container shadow-sm p-3.5 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[15px]">dns</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-headline font-semibold text-on-surface">Network Cache Refresh</span>
+<span class="text-[10px] font-mono text-on-surface-variant">mDNSResponder · dscacheutil</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-mono text-[10px] text-secondary">Zero Restart</span>
+</div>
+<div class="flex flex-col gap-1.5 pl-8">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-2.5 min-w-0 pr-2">
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-highest accent-primary text-primary focus:ring-0 cursor-pointer" id="task-dns" type="checkbox"/>
+<label class="text-xs text-on-surface font-body cursor-pointer truncate" for="task-dns">
+                    DNS resolver cache flush
+                    <span class="ml-1 text-[10px] font-mono text-outline truncate">dscacheutil -flushcache; killall -HUP mDNSResponder</span>
+</label>
+</div>
+<div class="flex items-center gap-1.5 font-mono text-[11px] text-secondary flex-shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Ready</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Group 3: Database Optimization (CoreDuet & SQLite) -->
+<div class="rounded-lg bg-surface-container shadow-sm p-3.5 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[15px]">database</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-headline font-semibold text-on-surface">Database Optimization</span>
+<span class="text-[10px] font-mono text-on-surface-variant">PRAGMA wal_checkpoint(TRUNCATE) · vacuum</span>
+</div>
+</div>
+<span class="font-mono text-[10px] text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">lock_clock</span> Lock Protected
+              </span>
+</div>
+<div class="flex flex-col gap-1.5 pl-8">
+<div class="flex flex-col gap-2 p-2 rounded bg-surface-container-low">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 opacity-60">
+<input class="w-3.5 h-3.5 rounded bg-surface-container-highest cursor-not-allowed" disabled="" id="task-sqlite" type="checkbox"/>
+<label class="text-xs text-on-surface-variant font-body cursor-not-allowed" for="task-sqlite">
+                      CoreDuet &amp; SQLite WAL-safe checkpoint
+                    </label>
+</div>
+<!-- Caution Warning Pill -->
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary/10 text-tertiary text-[10px] font-mono">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+<span>Contention Guard</span>
+</div>
+</div>
+<div class="px-2.5 py-1.5 rounded bg-surface-container-high/70 flex items-center gap-2 text-[11px] font-mono text-tertiary">
+<span class="material-symbols-outlined text-[13px] flex-shrink-0">info</span>
+<span class="truncate">Skipped — Close Safari before database optimization to ensure clean WAL flush</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Group 4: Disk Health & Journaling -->
+<div class="rounded-lg bg-surface-container shadow-sm p-3.5 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[15px]">hard_drive</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-headline font-semibold text-on-surface">Disk Health &amp; Journaling</span>
+<span class="text-[10px] font-mono text-on-surface-variant">APFS Container 1 · disk3s1s1</span>
+</div>
+</div>
+<span class="font-mono text-[10px] text-outline">Read-Only Probe</span>
+</div>
+<div class="flex flex-col gap-1.5 pl-8">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-highest accent-primary text-primary focus:ring-0 cursor-pointer" id="task-fsck" type="checkbox"/>
+<label class="text-xs text-on-surface font-body cursor-pointer flex items-center gap-1.5" for="task-fsck">
+                    Filesystem verification
+                    <span class="text-[10px] font-mono text-outline">fsck_apfs -n</span>
+</label>
+</div>
+<div class="flex items-center gap-1.5 font-mono text-[11px] text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Unchanged · Healthy (0 errors)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Group 5: Font Database -->
+<div class="rounded-lg bg-surface-container shadow-sm p-3.5 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[15px]">font_download</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-headline font-semibold text-on-surface">Font Database</span>
+<span class="text-[10px] font-mono text-on-surface-variant">/System/Library/Frameworks/ApplicationServices.framework</span>
+</div>
+</div>
+<span class="font-mono text-[10px] text-outline">User Context</span>
+</div>
+<div class="flex flex-col gap-1.5 pl-8">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-highest accent-primary text-primary focus:ring-0 cursor-pointer" id="task-font" type="checkbox"/>
+<label class="text-xs text-on-surface font-body cursor-pointer flex items-center gap-1.5" for="task-font">
+                    User font registration cache validation
+                    <span class="text-[10px] font-mono text-outline">atsutil databases -removeUser</span>
+</label>
+</div>
+<div class="flex items-center gap-1.5 font-mono text-[11px] text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Ready</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Outcome Summary Strip -->
+<div class="mt-1 flex items-center justify-between px-3 py-2 rounded bg-surface-container-lowest font-mono text-[11px] text-on-surface-variant shadow-inner">
+<div class="flex items-center gap-4 flex-wrap">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary"></span>2 Applied</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-outline"></span>13 Unchanged</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-tertiary"></span>3 Skipped</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-surface-bright"></span>1 Unavailable</span>
+</div>
+<span class="text-[10px] text-outline font-mono">Exit Code 0</span>
+</div>
+</section>
+<!-- RIGHT COLUMN: Operation Audit Ledger (mo history) -->
+<section class="lg:col-span-5 flex flex-col gap-3">
+<!-- History Header & Filter Pills -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-label text-[11px] font-bold tracking-widest text-outline uppercase">OPERATION AUDIT LEDGER</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low font-mono text-[10px] text-outline truncate" title="~/Library/Logs/mole/operations.log">~/Library/Logs/mole/operations.log</span>
+</div>
+<button class="flex items-center gap-1 px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-[11px] font-mono text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[13px]">code</span>
+<span>Export JSON</span>
+</button>
+</div>
+<!-- Filter Pills -->
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-md overflow-x-auto text-[11px] font-mono">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-primary font-medium">All (42)</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container text-on-surface-variant transition-colors">Clean</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container text-on-surface-variant transition-colors">Uninstall</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container text-on-surface-variant transition-colors">Slim</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container text-on-surface-variant transition-colors">Optimize</button>
+</div>
+</div>
+<!-- Ledger Timeline List -->
+<div class="flex flex-col gap-3">
+<!-- Run 1: Active Selected Session (Clean) -->
+<div class="rounded-lg bg-surface-container shadow-md p-3.5 flex flex-col gap-2.5">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="font-mono text-xs font-bold text-on-surface">run_88412</span>
+<span class="text-outline-variant">•</span>
+<span class="font-mono text-[11px] text-on-surface-variant">Today 14:12</span>
+<span class="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-mono text-[10px] font-medium">clean</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-error-container/30 text-error font-mono text-[10px]">Permanent</span>
+</div>
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-primary font-semibold text-sm">4.52 GB freed</span>
+<span class="text-on-surface-variant">97 items released</span>
+</div>
+<!-- Monospace Terminal Audit Drawer -->
+<div class="mt-1 rounded bg-surface-container-lowest p-2.5 flex flex-col gap-1 font-mono text-[10px] text-on-surface-variant leading-relaxed shadow-inner">
+<div class="flex items-center justify-between text-outline text-[9px] pb-1">
+<span>AUDIT TRACE (SHA-256 VERIFIED)</span>
+<span>4 ENTRIES</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="text-outline">[14:12:04.102]</span>
+<span class="text-error font-bold">UNLINK</span>
+<span class="truncate text-on-surface-variant">com.spotify.client/Data</span>
+<span class="ml-auto text-primary font-medium">842.0 MB</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="text-outline">[14:12:04.281]</span>
+<span class="text-error font-bold">UNLINK</span>
+<span class="truncate text-on-surface-variant">com.tinyspeck.slackmacgap</span>
+<span class="ml-auto text-primary font-medium">512.0 MB</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="text-outline">[14:12:04.409]</span>
+<span class="text-error font-bold">UNLINK</span>
+<span class="truncate text-on-surface-variant">com.google.Chrome/Cache</span>
+<span class="ml-auto text-primary font-medium">1.20 GB</span>
+</div>
+<div class="flex items-center gap-2 text-primary pt-1">
+<span class="text-outline">[14:12:04.881]</span>
+<span class="font-bold">AUDIT_PASS:</span>
+<span class="truncate">SHA-256 signature verified; APFS space released.</span>
+</div>
+</div>
+</div>
+<!-- Run 2: Uninstall -->
+<div class="rounded-lg bg-surface-container shadow-sm p-3.5 flex flex-col gap-2 hover:bg-surface-container-high/60 transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-mono text-xs font-bold text-on-surface">run_88301</span>
+<span class="text-outline-variant">•</span>
+<span class="font-mono text-[11px] text-on-surface-variant">Yesterday 19:40</span>
+<span class="px-1.5 py-0.5 rounded bg-secondary-container/40 text-secondary font-mono text-[10px]">uninstall</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-container/30 text-on-secondary-container font-mono text-[10px]">
+<span class="material-symbols-outlined text-[11px]">delete</span>
+<span>Moved to Trash (~/.Trash)</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-on-surface">Adobe Photoshop 2024</span>
+<span class="text-primary font-medium">4.20 GB</span>
+</div>
+<div class="text-[10px] font-mono text-outline truncate">
+              Receipt: /Library/Application Support/Adobe · 4 bundle dependencies untangled
+            </div>
+</div>
+<!-- Run 3: Slim -->
+<div class="rounded-lg bg-surface-container shadow-sm p-3.5 flex flex-col gap-2 hover:bg-surface-container-high/60 transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-mono text-xs font-bold text-on-surface">run_88194</span>
+<span class="text-outline-variant">•</span>
+<span class="font-mono text-[11px] text-on-surface-variant">Nov 28 11:05</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-mono text-[10px]">slim</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono text-[10px]">Originals to Trash</span>
+</div>
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-on-surface">3 universal apps stripped</span>
+<span class="text-primary font-medium">1.14 GB freed</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-outline">
+<span>Codesign verified · lipo x86_64 stripped</span>
+<span class="text-primary font-medium">Mach-O arm64 Only</span>
+</div>
+</div>
+<!-- Run 4: Optimize -->
+<div class="rounded-lg bg-surface-container shadow-sm p-3.5 flex flex-col gap-2 hover:bg-surface-container-high/60 transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-mono text-xs font-bold text-on-surface">run_88045</span>
+<span class="text-outline-variant">•</span>
+<span class="font-mono text-[11px] text-on-surface-variant">Nov 27 09:20</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary font-mono text-[10px]">optimize</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-outline font-mono text-[10px]">System State</span>
+</div>
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-on-surface">2 optimizations applied</span>
+<span class="text-secondary font-medium">0 failures · pass</span>
+</div>
+<div class="text-[10px] font-mono text-outline truncate">
+              DNS cache purged · dyld shared cache validated
+            </div>
+</div>
+</div>
+</section>
+</div>
+<!-- Inline Rich Diagnostic Telemetry Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="p-3.5 rounded-lg bg-surface-container-low shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+<span>APFS JOURNAL HEALTH</span>
+<span class="text-primary font-medium">STABLE</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-xl font-headline font-bold text-on-surface">0 errors</span>
+<span class="text-xs font-mono text-outline">across 4 containers</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+<span>MEMORY PRESSURE PROFILE</span>
+<span class="text-primary font-medium">NORMAL</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-xl font-headline font-bold text-on-surface">22% wired</span>
+<span class="text-xs font-mono text-outline">Zero swap paging</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 32%"></div>
+</div>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+<span>HISTORICAL RECLAIM TOTAL</span>
+<span class="text-primary font-medium">VERIFIED</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-xl font-headline font-bold text-primary">48.34 GB</span>
+<span class="text-xs font-mono text-outline">in last 30 days</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 78%"></div>
+</div>
+</div>
+</section>
+<!-- Bottom Command Mirror & Audit Status Panel -->
+<section class="rounded-lg bg-surface-container shadow-sm p-3 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest font-mono text-xs">
+<span class="text-primary">$</span>
+<code class="text-on-surface font-medium" id="cli-command">mo optimize --dry-run</code>
+</div>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-[11px] font-mono text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1" id="copy-cmd-btn">
+<span class="material-symbols-outlined text-[13px]">content_copy</span>
+<span>Copy</span>
+</button>
+</div>
+<div class="flex items-center gap-4 text-xs font-mono text-on-surface-variant">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="text-[11px]">Audit Logging Active · operations.log (SHA-256 verified) · APFS undo preserved</span>
+</div>
+<div class="hidden xl:flex items-center gap-3 text-[10px] text-outline">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high">Space Toggle</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high">↵ Run</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high">&amp;L View Log</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+  (function initSystemOptimize() {
+    const copyBtn = document.getElementById('copy-cmd-btn');
+    const cmdText = document.getElementById('cli-command');
+    const runBtn = document.getElementById('run-optimization-btn');
+
+    if (copyBtn && cmdText) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(cmdText.innerText.trim()).then(() => {
+          const original = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<span class="material-symbols-outlined text-[13px] text-primary">check</span><span class="text-primary">Copied</span>';
+          setTimeout(() => {
+            copyBtn.innerHTML = original;
+          }, 1800);
+        });
+      });
+    }
+
+    if (runBtn) {
+      runBtn.addEventListener('click', () => {
+        runBtn.classList.add('opacity-75', 'cursor-wait');
+        const icon = runBtn.querySelector('.material-symbols-outlined');
+        if (icon) icon.classList.add('animate-spin');
+        setTimeout(() => {
+          runBtn.classList.remove('opacity-75', 'cursor-wait');
+          if (icon) icon.classList.remove('animate-spin');
+        }, 1200);
+      });
+    }
+  })();
+</script></main><footer class="fixed bottom-0 left-[210px] right-0 h-8 bg-surface-container-lowest z-40 flex items-center justify-between px-4 text-xs font-mono text-on-surface-variant"><div class="flex items-center gap-2"><span class="text-primary text-[11px]">$</span><code class="text-on-surface text-[11px]">mo optimize --audit --all --dry-run</code><button class="px-1.5 py-0.5 rounded hover:bg-surface-container text-[10px] text-on-surface-variant hover:text-on-surface">Copy</button></div><div class="flex items-center gap-3 text-[10px] text-outline"><span>esc: cancel</span><span>⌘k: palette</span><span>^r: dry-run</span></div></footer></div></body></html>

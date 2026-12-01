@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Public+Sans:wght@100..900&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#f1bf5f", "surface": "#101413", "primary": "#97e584", "surface-bright": "#363a39", "surface-container": "#1c201f", "surface-container-highest": "#323634", "tertiary-container": "#dfaf51", "secondary": "#94d1d2", "on-tertiary-fixed": "#271900", "inverse-on-surface": "#2d3130", "on-tertiary-fixed-variant": "#5d4200", "on-secondary": "#003738", "surface-dim": "#101413", "on-tertiary": "#412d00", "surface-tint": "#8cd97a", "secondary-fixed-dim": "#94d1d2", "on-tertiary-container": "#5e4200", "surface-container-high": "#272b2a", "on-primary": "#003a00", "on-surface-variant": "#c0c9b8", "surface-container-low": "#181c1b", "inverse-primary": "#236c1b", "error": "#ffb4ab", "on-secondary-container": "#86c3c4", "on-primary-container": "#015402", "secondary-fixed": "#afeeee", "outline": "#8a9484", "outline-variant": "#40493c", "on-secondary-fixed": "#002020", "primary-container": "#7cc86b", "on-surface": "#e0e3e1", "surface-container-lowest": "#0b0f0e", "inverse-surface": "#e0e3e1", "background": "#101413", "error-container": "#93000a", "surface-variant": "#323634", "tertiary": "#fdca69", "on-error-container": "#ffdad6", "on-background": "#e0e3e1", "primary-fixed": "#a7f693", "on-secondary-fixed-variant": "#024f51", "on-error": "#690005", "on-primary-fixed": "#002200", "primary-fixed-dim": "#8cd97a", "on-primary-fixed-variant": "#005301", "tertiary-fixed": "#ffdea6", "secondary-container": "#065253" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Geist"], "display": ["Geist"], "body": ["Geist"], "label": ["Public Sans"], "mono": ["JetBrains Mono", "monospace"] }, "fontSize": {} } } }</script></head><body class="bg-surface font-body text-on-surface antialiased select-none"><aside class="fixed left-0 top-0 h-full w-[210px] bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="pt-4 px-4 pb-3 flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#ff5f57]/80"></div><div class="w-3 h-3 rounded-full bg-[#febc2e]/80"></div><div class="w-3 h-3 rounded-full bg-[#28c840]/80"></div></div><span class="font-label text-[10px] tracking-wide text-on-surface-variant font-mono">v1.4.2-darwin</span></div><div class="px-4 py-2 flex items-center gap-2.5"><div class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[17px]">terminal</span></div><div class="flex flex-col"><span class="font-headline font-bold text-xs uppercase tracking-wider text-on-surface">Mole</span><span class="text-[9px] text-on-surface-variant tracking-tight font-mono">macOS Companion</span></div></div><div class="mt-3 px-2 flex flex-col gap-4 overflow-y-auto"><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Monitor</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="mole---system-status" href="#">Status</a><a aria-current="page" class="flex items-center px-2.5 py-1.5 rounded transition-colors bg-surface-container-high text-primary font-semibold border-l-2 border-primary" data-path="mole---disk-analyze" href="#">Disk Analyze</a></nav></div><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Reclaim</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="mole---deep-clean" href="#">Deep Clean</a><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="mole---uninstall-apps" href="#">Uninstall Apps</a><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="mole---purge-artifacts" href="#">Purge Artifacts</a><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="mole---installers" href="#">Installers</a><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="mole---app-slim" href="#">App Slim</a></nav></div><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Maintain</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="mole---optimize" href="#">Optimize</a><a class="flex items-center px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="mole---history" href="#">History</a></nav></div></div></div><div class="p-3 flex flex-col gap-2.5 bg-surface-container-lowest/60"><div class="px-2 py-1.5 rounded bg-surface-container-high/60 flex flex-col gap-0.5"><span class="font-label text-[9px] text-outline uppercase tracking-wider">Host System</span><span class="font-mono text-[10px] text-on-surface truncate">MacBook Pro · M4 Pro · 32GB</span></div><nav class="flex flex-col" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="flex items-center justify-between px-2 py-1 rounded text-[11px] text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="mole---protected-whitelist" href="#">Protected Whitelist</a></nav></div></aside><div class="pl-[210px]"><header class="fixed top-0 left-[210px] right-0 h-14 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-6 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-outline text-[11px] font-mono"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span>DAEMON RUNNING</span></div><div class="flex items-center bg-surface-container-low rounded p-0.5 text-[11px]"><button class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Dry Run</button><button class="px-2 py-0.5 rounded text-on-surface-variant hover:text-on-surface">Execute</button></div></div><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-mono bg-surface-container-low px-2 py-1 rounded"><span class="material-symbols-outlined text-[14px]">delete</span><span>Trash Routing</span></div><button class="w-7 h-7 rounded bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">terminal</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-14 pb-8 bg-surface min-h-[calc(100vh-32px)]"><div class="flex flex-col w-full text-on-surface select-none">
+<!-- Top Path & Scope Navigation Strip -->
+<div class="px-6 py-3 bg-surface-container-low flex flex-col gap-2.5">
+<div class="flex items-center justify-between gap-4">
+<!-- Breadcrumb + Scope Selector -->
+<div class="flex items-center gap-2 text-xs min-w-0">
+<span class="material-symbols-outlined text-[16px] text-outline">storage</span>
+<div class="flex items-center font-mono text-[11px] bg-surface-container px-2 py-1 rounded">
+<button class="hover:text-primary transition-colors text-on-surface-variant font-medium">Macintosh HD</button>
+<span class="mx-1.5 text-outline-variant">/</span>
+<button class="hover:text-primary transition-colors text-on-surface-variant font-medium">Users</button>
+<span class="mx-1.5 text-outline-variant">/</span>
+<button class="text-primary font-semibold">alex</button>
+<span class="mx-1.5 text-outline-variant">/</span>
+<span class="text-on-surface">Overview</span>
+</div>
+<div class="relative ml-2">
+<select class="bg-surface-container-high text-on-surface text-xs rounded px-2.5 py-1 pr-7 font-mono appearance-none focus:outline-none cursor-pointer hover:bg-surface-container-highest transition-colors" id="scopeSelect">
+<option selected="">Scope: Home (~)</option>
+<option>Scope: User Library (~/Library)</option>
+<option>Scope: Applications (/Applications)</option>
+<option>Scope: External Volumes (/Volumes)</option>
+<option>Scope: Temp (/private/tmp)</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-outline absolute right-1.5 top-1.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Controls & Global Disk Readout -->
+<div class="flex items-center gap-3">
+<!-- Search filter -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[14px] text-outline absolute left-2.5 pointer-events-none">search</span>
+<input class="bg-surface-container text-xs text-on-surface placeholder:text-outline-variant pl-7 pr-8 py-1 rounded w-52 font-mono focus:outline-none focus:bg-surface-container-high transition-all" id="dirFilterInput" placeholder="Filter files or ext (e.g. .dmg)..." type="text"/>
+<kbd class="absolute right-2 text-[9px] font-mono bg-surface-container-highest px-1 py-0.5 rounded text-outline-variant leading-none">/</kbd>
+</div>
+<!-- Sort dropdown -->
+<div class="flex items-center bg-surface-container text-xs rounded px-2 py-1 font-mono text-on-surface-variant gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-outline">sort</span>
+<span class="text-[11px]">Size Desc</span>
+</div>
+<!-- Refresh Scan Button -->
+<button class="h-7 w-7 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" id="refreshBtn" title="Rescan Target Scope">
+<span class="material-symbols-outlined text-[15px]">refresh</span>
+</button>
+<!-- Export JSON -->
+<button class="h-7 px-2.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-[11px] font-mono flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">code</span>
+<span>JSON</span>
+</button>
+<!-- APFS Container Space Readout -->
+<div class="flex items-center gap-2 bg-surface-container-lowest px-3 py-1 rounded font-mono text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="text-on-surface font-semibold">302.1 GB</span>
+<span class="text-outline-variant">free of 477.0 GB</span>
+<span class="text-[9px] text-outline bg-surface-container-high px-1 rounded ml-1">APFS disk3s1</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Disk Allocation Overview Strip (Proportional Distribution) -->
+<div class="px-6 py-2.5 bg-surface-container flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between text-xs font-mono">
+<div class="flex items-center gap-3">
+<span class="text-[11px] font-semibold tracking-wide uppercase text-outline">Allocation Tree</span>
+<span class="text-on-surface text-[11px] font-semibold">157.5 GB <span class="text-outline font-normal">scanned · 42,187 files</span></span>
+<div class="flex items-center gap-1 bg-surface-container-high text-[10px] text-secondary px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[12px]">filter_drama</span>
+<span>APFS clones counted once</span>
+</div>
+</div>
+<div class="flex items-center gap-3 text-[10px]">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Scan Complete</span>
+</div>
+<div class="flex items-center gap-1 text-tertiary" title="Certain sub-trees guarded by System Integrity Protection (SIP) are excluded">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+<span>Partial (+) bounds</span>
+</div>
+</div>
+</div>
+<!-- Proportional Horizontal Stacked Bar -->
+<div class="w-full h-2.5 rounded-full bg-surface-container-lowest flex overflow-hidden p-0.5 gap-0.5">
+<div class="h-full rounded-sm bg-primary transition-all" style="width: 47.9%" title="Home: 75.4 GB (47.9%)"></div>
+<div class="h-full rounded-sm bg-secondary transition-all" style="width: 22.0%" title="User Library: 34.6 GB (22.0%)"></div>
+<div class="h-full rounded-sm bg-tertiary transition-all" style="width: 14.2%" title="Applications: 22.4 GB (14.2%)"></div>
+<div class="h-full rounded-sm bg-purple-400/80 transition-all" style="width: 10.7%" title="System Library: 16.9 GB (10.7%)"></div>
+<div class="h-full rounded-sm bg-outline/60 transition-all" style="width: 5.2%" title="Old Downloads: 8.2 GB (5.2%)"></div>
+</div>
+<!-- Micro Legend Bar -->
+<div class="flex items-center justify-between text-[10px] font-mono text-on-surface-variant pt-0.5">
+<div class="flex items-center gap-4 flex-wrap">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-xs bg-primary"></span>Home (47.9%)</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-xs bg-secondary"></span>User Library (22.0%)</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-xs bg-tertiary"></span>Applications (14.2%)</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-xs bg-purple-400/80"></span>System Library (10.7%)</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-xs bg-outline/60"></span>Old Downloads (5.2%)</span>
+</div>
+<span class="text-outline">Max Depth: 4 levels</span>
+</div>
+</div>
+<!-- Main Split Explorer Workspace (68% Left / 32% Right) -->
+<div class="flex w-full min-h-[580px] bg-surface">
+<!-- Left Pane: Ranked Directory & File Usage Table (68%) -->
+<div class="w-[68%] flex flex-col bg-surface p-4">
+<!-- Directory Table Header -->
+<div class="flex items-center justify-between px-3 py-1.5 rounded bg-surface-container-low text-[10px] font-mono text-outline uppercase tracking-wider mb-2">
+<div class="flex items-center gap-3 w-1/2">
+<input class="rounded bg-surface-container-high border-0 text-primary focus:ring-0 cursor-pointer w-3.5 h-3.5" id="selectAllCheckbox" type="checkbox"/>
+<span class="w-6 text-center">#</span>
+<span>Proportional Usage &amp; Directory</span>
+</div>
+<div class="flex items-center justify-end gap-8 w-1/2">
+<span class="w-24 text-left">Type / Age</span>
+<span class="w-28 text-right">Items</span>
+<span class="w-24 text-right">Size (% total)</span>
+</div>
+</div>
+<!-- High-Density Directory Rows -->
+<div class="flex flex-col gap-1.5" id="directoryTreeList">
+<!-- Row 1: Home -->
+<div class="group relative flex items-center justify-between px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container cursor-pointer transition-all">
+<div class="flex items-center gap-3 w-1/2 min-w-0">
+<input class="row-selector rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer w-3.5 h-3.5" data-name="Home (~)" data-size="75.4" type="checkbox"/>
+<span class="w-6 text-center font-mono text-[11px] text-outline">01</span>
+<div class="flex flex-col min-w-0 flex-1 pr-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-primary">folder</span>
+<span class="text-xs font-mono font-medium text-on-surface truncate">Home (~)</span>
+<span class="material-symbols-outlined text-[13px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+<!-- Proportional inline bar -->
+<div class="w-full bg-surface-container-highest rounded-full h-1 mt-1 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 47.9%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-8 w-1/2 font-mono text-[11px]">
+<span class="w-24 text-left text-outline text-[10px]">User Root</span>
+<span class="w-28 text-right text-on-surface-variant">28,410 items</span>
+<div class="w-24 text-right flex flex-col items-end">
+<span class="font-semibold text-on-surface">75.4 GB</span>
+<span class="text-[9px] text-primary">47.9%</span>
+</div>
+</div>
+</div>
+<!-- Row 2: User Library -->
+<div class="group relative flex items-center justify-between px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container cursor-pointer transition-all">
+<div class="flex items-center gap-3 w-1/2 min-w-0">
+<input class="row-selector rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer w-3.5 h-3.5" data-name="User Library (~/Library)" data-size="34.6" type="checkbox"/>
+<span class="w-6 text-center font-mono text-[11px] text-outline">02</span>
+<div class="flex flex-col min-w-0 flex-1 pr-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-secondary">folder_special</span>
+<span class="text-xs font-mono font-medium text-on-surface truncate">User Library (~/Library)</span>
+<span class="material-symbols-outlined text-[13px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1 mt-1 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 22.0%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-8 w-1/2 font-mono text-[11px]">
+<span class="w-24 text-left text-outline text-[10px]">App Data &amp; Caches</span>
+<span class="w-28 text-right text-on-surface-variant">9,120 items</span>
+<div class="w-24 text-right flex flex-col items-end">
+<span class="font-semibold text-on-surface">34.6 GB</span>
+<span class="text-[9px] text-secondary">22.0%</span>
+</div>
+</div>
+</div>
+<!-- Row 3: Applications -->
+<div class="group relative flex items-center justify-between px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container cursor-pointer transition-all">
+<div class="flex items-center gap-3 w-1/2 min-w-0">
+<input class="row-selector rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer w-3.5 h-3.5" data-name="Applications (/Applications)" data-size="22.4" type="checkbox"/>
+<span class="w-6 text-center font-mono text-[11px] text-outline">03</span>
+<div class="flex flex-col min-w-0 flex-1 pr-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-tertiary">apps</span>
+<span class="text-xs font-mono font-medium text-on-surface truncate">Applications (/Applications)</span>
+<span class="material-symbols-outlined text-[13px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1 mt-1 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 14.2%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-8 w-1/2 font-mono text-[11px]">
+<span class="w-24 text-left text-outline text-[10px]">Universal Bundles</span>
+<span class="w-28 text-right text-on-surface-variant">142 bundles</span>
+<div class="w-24 text-right flex flex-col items-end">
+<span class="font-semibold text-on-surface">22.4 GB</span>
+<span class="text-[9px] text-tertiary">14.2%</span>
+</div>
+</div>
+</div>
+<!-- Row 4: System Library with Partial SIP Indicator -->
+<div class="group relative flex items-center justify-between px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container cursor-pointer transition-all">
+<div class="flex items-center gap-3 w-1/2 min-w-0">
+<input class="row-selector rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer w-3.5 h-3.5" data-name="System Library (/System/Library)" data-size="16.9" type="checkbox"/>
+<span class="w-6 text-center font-mono text-[11px] text-outline">04</span>
+<div class="flex flex-col min-w-0 flex-1 pr-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-purple-400">admin_panel_settings</span>
+<span class="text-xs font-mono font-medium text-on-surface truncate">System Library (/System/Library)</span>
+<span class="text-[9px] font-mono bg-purple-900/40 text-purple-300 px-1 py-0.2 rounded">Partial (+)</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1 mt-1 overflow-hidden">
+<div class="bg-purple-400/80 h-full rounded-full" style="width: 10.7%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-8 w-1/2 font-mono text-[11px]">
+<span class="w-24 text-left text-outline text-[10px]">macOS Read-Only</span>
+<span class="w-28 text-right text-on-surface-variant">SIP Locked</span>
+<div class="w-24 text-right flex flex-col items-end">
+<span class="font-semibold text-on-surface">16.9 GB+</span>
+<span class="text-[9px] text-purple-400">10.7%</span>
+</div>
+</div>
+</div>
+<!-- Row 5: Old Downloads (Selected & Active Row) -->
+<div class="relative flex flex-col px-3 py-2.5 rounded bg-surface-container-high shadow-md transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3 w-1/2 min-w-0">
+<input checked="" class="row-selector rounded bg-surface-container-highest text-primary focus:ring-0 cursor-pointer w-3.5 h-3.5" data-name="Old Downloads (&gt;90d)" data-size="8.2" type="checkbox"/>
+<span class="w-6 text-center font-mono text-[11px] text-primary font-bold">05</span>
+<div class="flex flex-col min-w-0 flex-1 pr-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-primary">download</span>
+<span class="text-xs font-mono font-bold text-on-surface truncate">Old Downloads (&gt;90d)</span>
+<span class="text-[9px] font-mono bg-tertiary/20 text-tertiary px-1.5 py-0.2 rounded font-semibold">&gt;3mo stale</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1 mt-1 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 5.2%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-8 w-1/2 font-mono text-[11px]">
+<span class="w-24 text-left text-outline text-[10px]">Staging Bloat</span>
+<span class="w-28 text-right text-on-surface">43 archive files</span>
+<div class="w-24 text-right flex flex-col items-end">
+<span class="font-bold text-primary">8.20 GB</span>
+<span class="text-[9px] text-primary">5.2%</span>
+</div>
+</div>
+</div>
+<!-- Active Row Contextual Quick Actions Strip -->
+<div class="mt-2.5 pt-2 flex items-center justify-between text-xs font-mono bg-surface-container-lowest/70 px-3 py-1.5 rounded">
+<div class="flex items-center gap-2 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">verified</span>
+<span>Safe to purge: All items untouched in 90+ days</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface text-[11px] flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">folder_open</span>
+<span>Reveal in Finder</span>
+</button>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface text-[11px] flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">terminal</span>
+<span>Open Terminal</span>
+</button>
+<button class="px-2.5 py-0.5 rounded bg-error-container text-on-error hover:bg-error/30 text-[11px] flex items-center gap-1 font-medium transition-colors">
+<span class="material-symbols-outlined text-[13px]">delete_sweep</span>
+<span>Move to Trash</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 6: Development Tooling & Node Modules -->
+<div class="group relative flex items-center justify-between px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container cursor-pointer transition-all">
+<div class="flex items-center gap-3 w-1/2 min-w-0">
+<input class="row-selector rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer w-3.5 h-3.5" data-name="Developer / Caches" data-size="4.1" type="checkbox"/>
+<span class="w-6 text-center font-mono text-[11px] text-outline">06</span>
+<div class="flex flex-col min-w-0 flex-1 pr-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-outline">construction</span>
+<span class="text-xs font-mono font-medium text-on-surface truncate">Developer / Caches (~/.cache, yarn, pnpm)</span>
+<span class="material-symbols-outlined text-[13px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1 mt-1 overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 2.6%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-8 w-1/2 font-mono text-[11px]">
+<span class="w-24 text-left text-outline text-[10px]">Build Artifacts</span>
+<span class="w-28 text-right text-on-surface-variant">3,892 items</span>
+<div class="w-24 text-right flex flex-col items-end">
+<span class="font-semibold text-on-surface">4.10 GB</span>
+<span class="text-[9px] text-outline">2.6%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick visual summary card at base of left pane -->
+<div class="mt-4 p-3 bg-surface-container-lowest rounded flex items-center justify-between text-xs font-mono">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">insights</span>
+<span class="text-on-surface-variant">Top 5 directories account for <strong class="text-primary font-bold">157.5 GB</strong> (100% of scanned scope).</span>
+</div>
+<div class="flex items-center gap-2 text-[10px] text-outline">
+<span>Sort: Size (bytes)</span>
+<span>·</span>
+<span>Engine: Mole fast-walk v1.4</span>
+</div>
+</div>
+</div>
+<!-- Right Pane: Largest Files in Scope & Safe Trash Staging Drawer (32%) -->
+<div class="w-[32%] bg-surface-container-low flex flex-col justify-between p-4">
+<div class="flex flex-col gap-3">
+<!-- Header -->
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">find_in_page</span>
+<h2 class="text-xs font-bold uppercase tracking-wider font-headline text-on-surface">Largest Single Files</h2>
+</div>
+<span class="text-[10px] font-mono text-outline bg-surface-container px-1.5 py-0.5 rounded">Sorted by bytes</span>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">
+          Quickly identify singular large binaries, disk images, and archives consuming unexpected space.
+        </p>
+<!-- Large File Item Cards -->
+<div class="flex flex-col gap-2 mt-1">
+<!-- File 1: backup-2026.zip (Checked) -->
+<div class="p-2.5 rounded bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col gap-1.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<input checked="" class="file-item-checkbox rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer w-3.5 h-3.5" data-filename="backup-2026.zip" data-size="8.79" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-tertiary">folder_zip</span>
+<span class="font-mono text-xs text-on-surface font-semibold truncate" title="backup-2026.zip">backup-2026.zip</span>
+</div>
+<span class="font-mono text-xs font-bold text-primary shrink-0">8.79 GB</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-outline pl-5">
+<span class="truncate">~/Downloads/archive</span>
+<span class="text-tertiary shrink-0">Modified 94d ago</span>
+</div>
+</div>
+<!-- File 2: xcode-sim-runtime.dmg -->
+<div class="p-2.5 rounded bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col gap-1.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<input class="file-item-checkbox rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer w-3.5 h-3.5" data-filename="xcode-sim-runtime.dmg" data-size="5.12" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-secondary">disc_full</span>
+<span class="font-mono text-xs text-on-surface font-semibold truncate" title="xcode-sim-runtime.dmg">xcode-sim-runtime.dmg</span>
+</div>
+<span class="font-mono text-xs font-bold text-on-surface shrink-0">5.12 GB</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-outline pl-5">
+<span class="truncate">~/Library/Developer/</span>
+<span class="shrink-0">Modified 120d ago</span>
+</div>
+</div>
+<!-- File 3: training-set.parquet -->
+<div class="p-2.5 rounded bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col gap-1.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<input class="file-item-checkbox rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer w-3.5 h-3.5" data-filename="training-set.parquet" data-size="2.41" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-outline">dataset</span>
+<span class="font-mono text-xs text-on-surface font-semibold truncate" title="training-set.parquet">training-set.parquet</span>
+</div>
+<span class="font-mono text-xs font-bold text-on-surface shrink-0">2.41 GB</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-outline pl-5">
+<span class="truncate">~/Projects/ml/data</span>
+<span class="shrink-0">Modified 45d ago</span>
+</div>
+</div>
+<!-- File 4: raw-footage-4k.mov -->
+<div class="p-2.5 rounded bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col gap-1.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<input class="file-item-checkbox rounded bg-surface-container-high text-primary focus:ring-0 cursor-pointer w-3.5 h-3.5" data-filename="raw-footage-4k.mov" data-size="1.88" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-outline">movie</span>
+<span class="font-mono text-xs text-on-surface font-semibold truncate" title="raw-footage-4k.mov">raw-footage-4k.mov</span>
+</div>
+<span class="font-mono text-xs font-bold text-on-surface shrink-0">1.88 GB</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-outline pl-5">
+<span class="truncate">~/Movies/</span>
+<span class="shrink-0">Modified 18d ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Trash Staging & Safe Action Panel -->
+<div class="mt-4 p-3.5 rounded bg-surface-container flex flex-col gap-3 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">auto_delete</span>
+<span class="text-xs font-mono font-bold text-on-surface">Staging Drawer</span>
+</div>
+<span class="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded font-semibold" id="stagingBadge">1 item marked</span>
+</div>
+<div class="flex flex-col gap-0.5 font-mono">
+<div class="flex items-baseline justify-between">
+<span class="text-[11px] text-outline">Reclaimable space:</span>
+<span class="text-sm font-bold text-primary" id="reclaimableSize">8.20 GB</span>
+</div>
+<p class="text-[10px] text-on-surface-variant leading-tight flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">security</span>
+<span>Safety guarantee: Routed to <code class="text-on-surface font-mono">~/.Trash</code> with APFS undo.</span>
+</p>
+</div>
+<!-- Primary Execution Button -->
+<button class="w-full py-2 px-3 rounded bg-primary text-on-primary font-headline text-xs font-semibold flex items-center justify-center gap-2 hover:bg-primary-fixed transition-colors shadow-sm" id="moveToTrashBtn">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span id="trashActionLabel">Move Marked to Trash (8.20 GB)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Command Mirror & Global Quick Nav Footer -->
+<div class="h-9 bg-surface-container-lowest flex items-center justify-between px-6 text-xs font-mono text-on-surface-variant">
+<!-- Command Mirror -->
+<div class="flex items-center gap-2.5">
+<span class="text-primary text-[12px] font-bold">$</span>
+<code class="text-on-surface text-[11px] tracking-tight" id="cliCommandText">mo analyze ~/Users/alex --sort=size --human-readable</code>
+<button class="px-1.5 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-[10px] text-outline hover:text-on-surface transition-colors flex items-center gap-1" id="copyCommandBtn">
+<span class="material-symbols-outlined text-[11px]">content_copy</span>
+<span>Copy</span>
+</button>
+</div>
+<!-- Keyboard Navigation Badges Bar -->
+<div class="flex items-center gap-3 text-[10px] text-outline">
+<span class="flex items-center gap-1"><kbd class="bg-surface-container px-1 py-0.5 rounded text-on-surface-variant">↑↓ / jk</kbd> Navigate</span>
+<span class="flex items-center gap-1"><kbd class="bg-surface-container px-1 py-0.5 rounded text-on-surface-variant">↵</kbd> Drill Down</span>
+<span class="flex items-center gap-1"><kbd class="bg-surface-container px-1 py-0.5 rounded text-on-surface-variant">Space</kbd> Mark</span>
+<span class="flex items-center gap-1"><kbd class="bg-surface-container px-1 py-0.5 rounded text-on-surface-variant">O</kbd> Finder</span>
+<span class="flex items-center gap-1"><kbd class="bg-surface-container px-1 py-0.5 rounded text-on-surface-variant">⌫</kbd> Trash</span>
+<span class="flex items-center gap-1"><kbd class="bg-surface-container px-1 py-0.5 rounded text-on-surface-variant">/</kbd> Filter</span>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const filterInput = document.getElementById('dirFilterInput');
+    const directoryTreeList = document.getElementById('directoryTreeList');
+    const stagingBadge = document.getElementById('stagingBadge');
+    const reclaimableSize = document.getElementById('reclaimableSize');
+    const trashActionLabel = document.getElementById('trashActionLabel');
+    const moveToTrashBtn = document.getElementById('moveToTrashBtn');
+    const copyCommandBtn = document.getElementById('copyCommandBtn');
+    const cliCommandText = document.getElementById('cliCommandText');
+    const scopeSelect = document.getElementById('scopeSelect');
+    const refreshBtn = document.getElementById('refreshBtn');
+
+    // Filter functionality
+    if (filterInput && directoryTreeList) {
+      filterInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        const rows = directoryTreeList.querySelectorAll('.group, .relative.flex.flex-col');
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          row.style.display = text.includes(query) ? '' : 'none';
+        });
+      });
+    }
+
+    // Dynamic staging calculation
+    function recalculateStaging() {
+      const checkedBoxes = document.querySelectorAll('.row-selector:checked, .file-item-checkbox:checked');
+      let totalGB = 0;
+      checkedBoxes.forEach((cb) => {
+        const sz = parseFloat(cb.getAttribute('data-size') || '0');
+        totalGB += sz;
+      });
+
+      const count = checkedBoxes.length;
+      if (stagingBadge) {
+        stagingBadge.textContent = count === 1 ? '1 item marked' : `${count} items marked`;
+      }
+      const formatted = totalGB.toFixed(2) + ' GB';
+      if (reclaimableSize) {
+        reclaimableSize.textContent = formatted;
+      }
+      if (trashActionLabel) {
+        trashActionLabel.textContent = `Move Marked to Trash (${formatted})`;
+      }
+    }
+
+    document.querySelectorAll('.row-selector, .file-item-checkbox').forEach((cb) => {
+      cb.addEventListener('change', recalculateStaging);
+    });
+
+    // Copy command mirror
+    if (copyCommandBtn && cliCommandText) {
+      copyCommandBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(cliCommandText.textContent);
+        const original = copyCommandBtn.innerHTML;
+        copyCommandBtn.innerHTML = '<span class="material-symbols-outlined text-[11px] text-primary">check</span><span>Copied</span>';
+        setTimeout(() => {
+          copyCommandBtn.innerHTML = original;
+        }, 1800);
+      });
+    }
+
+    // Refresh simulation
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => {
+        refreshBtn.classList.add('animate-spin');
+        setTimeout(() => {
+          refreshBtn.classList.remove('animate-spin');
+        }, 800);
+      });
+    }
+
+    // Trash action feedback
+    if (moveToTrashBtn) {
+      moveToTrashBtn.addEventListener('click', () => {
+        const originalContent = moveToTrashBtn.innerHTML;
+        moveToTrashBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">sync</span><span>Staging to Trash...</span>';
+        setTimeout(() => {
+          moveToTrashBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">verified</span><span>Successfully Moved to Trash</span>';
+          setTimeout(() => {
+            moveToTrashBtn.innerHTML = originalContent;
+          }, 2400);
+        }, 700);
+      });
+    }
+
+    // Global keyboard shortcut '/' to focus filter
+    window.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== filterInput) {
+        e.preventDefault();
+        filterInput && filterInput.focus();
+      }
+    });
+  })();
+</script></main><footer class="fixed bottom-0 left-[210px] right-0 h-8 bg-surface-container-lowest z-40 flex items-center justify-between px-4 text-xs font-mono text-on-surface-variant"><div class="flex items-center gap-2"><span class="text-primary text-[11px]">$</span><code class="text-on-surface text-[11px]">mo analyze --mount=/ --tree --depth=3</code><button class="px-1.5 py-0.5 rounded hover:bg-surface-container text-[10px] text-on-surface-variant hover:text-on-surface">Copy</button></div><div class="flex items-center gap-3 text-[10px] text-outline"><span>esc: cancel</span><span>⌘k: palette</span><span>^r: dry-run</span></div></footer></div></body></html>

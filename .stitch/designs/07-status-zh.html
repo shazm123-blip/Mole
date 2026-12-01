@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-[#101413] text-[#cfd9d3]" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mole - System Status (mo status)</title>
+<!-- Tailwind CSS v3 with Forms & Container Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Geist Sans & JetBrains Mono for exact terminal fidelity -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;family=Geist:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            brand: {
+              green: '#7cc86b',
+              'green-dim': '#203623',
+              'green-glow': '#7cc86b1f',
+              dark: '#101413',
+              surface: '#151918',
+              card: '#181d1b',
+              border: '#222926',
+              'border-subtle': '#1a201d',
+              muted: '#76857d',
+              highlight: '#9db4a7',
+            },
+          },
+          boxShadow: {
+            'inner-glow': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.05)',
+            'pill-glow': '0 0 10px rgba(124, 200, 107, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Typography & Global Surface Styling -->
+<style data-purpose="base-styling">
+    body {
+      font-family: 'Geist', sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .font-mono-code {
+      font-family: 'Geist Mono', monospace;
+    }
+    /* Custom scrollbar for subtle terminal aesthetic */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101413;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232c28;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #323d38;
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col overflow-hidden bg-[#101413] text-[#d6ded9] antialiased selection:bg-[#7cc86b]/20 selection:text-[#7cc86b]">
+<!-- BEGIN: TopWindowChrome -->
+<header class="h-10 flex-shrink-0 bg-[#121615] border-b border-[#1f2724] px-3.5 flex items-center justify-between text-xs font-mono-code z-20" data-purpose="desktop-chrome">
+<!-- Left: macOS Traffic Lights, App Version & On-demand CLI Pill -->
+<div class="flex items-center space-x-3.5">
+<!-- Traffic Lights -->
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e] inline-block shadow-sm"></span>
+<span class="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123] inline-block shadow-sm"></span>
+<span class="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29] inline-block shadow-sm"></span>
+</div>
+<!-- Version & CLI Execution Mode -->
+<span class="text-[#596962] text-[11px] font-medium tracking-tight">v1.75.0</span>
+<div class="h-3 w-px bg-[#232c28]"></div>
+<!-- On-Demand Status Indicator -->
+<div class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#18261b] border border-[#2b442f] text-[#7cc86b] text-[11px] font-medium shadow-pill-glow tracking-tight">
+<span class="w-1.5 h-1.5 rounded-full bg-[#7cc86b] mr-1.5 animate-pulse"></span>
+<span>按需 CLI · ON-DEMAND CLI</span>
+</div>
+</div>
+<!-- Right: Language Toggle, Trash Route & Actions -->
+<div class="flex items-center space-x-3">
+<!-- Bilingual Segmented Switcher -->
+<div class="inline-flex items-center p-0.5 rounded bg-[#171c1a] border border-[#26312d] text-[11px]">
+<button class="px-2 py-0.5 rounded bg-[#7cc86b] text-[#0d140e] font-semibold text-[10px] tracking-wide transition-all shadow-sm">
+          中文
+        </button>
+<button class="px-2 py-0.5 text-[#73837b] hover:text-[#c4d0ca] text-[10px] font-medium tracking-wide transition-colors">
+          EN
+        </button>
+</div>
+<!-- Trash Routing Indicator -->
+<div class="flex items-center space-x-1.5 px-2 py-1 rounded bg-[#161b19] border border-[#222b27] text-[#819289] text-[11px]">
+<svg class="w-3.5 h-3.5 text-[#6c7d75]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="text-[11px]">移入废纸篓默认路由</span>
+</div>
+<!-- Quick Command Palette Trigger -->
+<button class="p-1 rounded text-[#76877f] hover:text-[#ced9d3] hover:bg-[#1f2724] transition-colors" title="Command Palette">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</button>
+<!-- User Context Avatar Token -->
+<div class="w-6 h-6 rounded-full bg-[#1e2723] border border-[#2f3d37] flex items-center justify-center text-[#7cc86b] font-semibold text-[10px]">
+        M
+      </div>
+</div>
+</header>
+<!-- END: TopWindowChrome -->
+<!-- BEGIN: MainDashboardLayout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-56 flex-shrink-0 bg-[#121615] border-r border-[#1f2724] flex flex-col justify-between select-none" data-purpose="navigation-sidebar">
+<!-- Brand & Navigation Groups Container -->
+<div class="p-3.5 space-y-5 overflow-y-auto">
+<!-- Brand Header with Mole Silhouette -->
+<div class="flex items-center space-x-2.5 px-1.5 py-1">
+<div class="w-7 h-7 rounded-md bg-[#19231c] border border-[#2c4031] flex items-center justify-center text-[#7cc86b] shadow-inner-glow">
+<!-- Stylized Minimal Mole Emblem -->
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 4C7.5 4 4 7.5 4 12v5a3 3 0 003 3h10a3 3 0 003-3v-5c0-4.5-3.5-8-8-8z"></path>
+<circle cx="9" cy="11" fill="currentColor" r="1"></circle>
+<circle cx="15" cy="11" fill="currentColor" r="1"></circle>
+<path d="M12 13v2"></path>
+<path d="M10 16a2 2 0 004 0"></path>
+</svg>
+</div>
+<div>
+<h1 class="text-sm font-semibold tracking-tight text-[#e8eee9] leading-tight">Mole</h1>
+<p class="text-[10px] text-[#6d7e76] font-mono-code leading-tight">macOS 系统工具箱</p>
+</div>
+</div>
+<!-- Group: 监控 MONITOR -->
+<div class="space-y-1">
+<div class="px-2 text-[10px] font-bold text-[#56645e] uppercase tracking-wider font-mono-code">
+            监控 MONITOR
+          </div>
+<!-- Active: 实时监控 -->
+<a class="group relative flex items-center justify-between px-2.5 py-1.5 rounded-md bg-[#1a231e] text-[#7cc86b] border border-[#2c4233] font-medium text-xs shadow-sm" href="#">
+<div class="flex items-center space-x-2.5">
+<svg class="w-3.5 h-3.5 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>实时监控</span>
+</div>
+<span class="text-[10px] font-mono-code px-1.5 py-0.2 rounded bg-[#223526] text-[#86d475] border border-[#2b4931]">92</span>
+</a>
+<!-- Item: 磁盘分析 -->
+<a class="group flex items-center justify-between px-2.5 py-1.5 rounded-md text-[#889991] hover:text-[#d3ded8] hover:bg-[#171d1a] text-xs transition-colors" href="#">
+<div class="flex items-center space-x-2.5">
+<svg class="w-3.5 h-3.5 text-[#63746c] group-hover:text-[#90a298]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>磁盘分析</span>
+</div>
+<span class="text-[10px] font-mono-code text-[#55645e]">302G</span>
+</a>
+</div>
+<!-- Group: 空间回收 RECLAIM -->
+<div class="space-y-1">
+<div class="px-2 text-[10px] font-bold text-[#56645e] uppercase tracking-wider font-mono-code">
+            空间回收 RECLAIM
+          </div>
+<a class="group flex items-center justify-between px-2.5 py-1.5 rounded-md text-[#889991] hover:text-[#d3ded8] hover:bg-[#171d1a] text-xs transition-colors" href="#">
+<div class="flex items-center space-x-2.5">
+<svg class="w-3.5 h-3.5 text-[#63746c]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>深度清理</span>
+</div>
+<span class="text-[10px] font-mono-code text-[#55645e]">4.52G</span>
+</a>
+<a class="group flex items-center justify-between px-2.5 py-1.5 rounded-md text-[#889991] hover:text-[#d3ded8] hover:bg-[#171d1a] text-xs transition-colors" href="#">
+<div class="flex items-center space-x-2.5">
+<svg class="w-3.5 h-3.5 text-[#63746c]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>应用卸载</span>
+</div>
+<span class="text-[10px] font-mono-code text-[#55645e]">42</span>
+</a>
+<a class="group flex items-center justify-between px-2.5 py-1.5 rounded-md text-[#889991] hover:text-[#d3ded8] hover:bg-[#171d1a] text-xs transition-colors" href="#">
+<div class="flex items-center space-x-2.5">
+<svg class="w-3.5 h-3.5 text-[#63746c]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>项目清理</span>
+</div>
+<span class="text-[10px] font-mono-code text-[#55645e]">6.0G</span>
+</a>
+<a class="group flex items-center justify-between px-2.5 py-1.5 rounded-md text-[#889991] hover:text-[#d3ded8] hover:bg-[#171d1a] text-xs transition-colors" href="#">
+<div class="flex items-center space-x-2.5">
+<svg class="w-3.5 h-3.5 text-[#63746c]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>安装包清理</span>
+</div>
+<span class="text-[10px] font-mono-code text-[#55645e]">3.8G</span>
+</a>
+<a class="group flex items-center justify-between px-2.5 py-1.5 rounded-md text-[#889991] hover:text-[#d3ded8] hover:bg-[#171d1a] text-xs transition-colors" href="#">
+<div class="flex items-center space-x-2.5">
+<svg class="w-3.5 h-3.5 text-[#63746c]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>应用瘦身</span>
+</div>
+<span class="text-[10px] font-mono-code text-[#55645e]">1.8G</span>
+</a>
+</div>
+<!-- Group: 系统维护 MAINTAIN -->
+<div class="space-y-1">
+<div class="px-2 text-[10px] font-bold text-[#56645e] uppercase tracking-wider font-mono-code">
+            系统维护 MAINTAIN
+          </div>
+<a class="group flex items-center justify-between px-2.5 py-1.5 rounded-md text-[#889991] hover:text-[#d3ded8] hover:bg-[#171d1a] text-xs transition-colors" href="#">
+<div class="flex items-center space-x-2.5">
+<svg class="w-3.5 h-3.5 text-[#63746c]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>系统优化</span>
+</div>
+</a>
+<a class="group flex items-center justify-between px-2.5 py-1.5 rounded-md text-[#889991] hover:text-[#d3ded8] hover:bg-[#171d1a] text-xs transition-colors" href="#">
+<div class="flex items-center space-x-2.5">
+<svg class="w-3.5 h-3.5 text-[#63746c]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>操作日志</span>
+</div>
+</a>
+</div>
+</div>
+<!-- Bottom Host & Security Footer -->
+<div class="p-3 border-t border-[#1f2724] bg-[#111514] space-y-2">
+<div class="p-2 rounded bg-[#161c19] border border-[#212925]">
+<div class="text-[9px] uppercase tracking-wider text-[#576660] font-mono-code font-semibold">主机规格 HOST SYSTEM</div>
+<div class="text-[11px] font-mono-code text-[#c0ccc5] font-medium mt-0.5 truncate">MacBook Pro · M4 Pro · 32GB</div>
+</div>
+<div class="flex items-center justify-between px-1.5 text-[11px] text-[#788880]">
+<span class="flex items-center space-x-1.5">
+<span>受保护白名单 (14)</span>
+</span>
+<svg class="w-3.5 h-3.5 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContentArea -->
+<main class="flex-1 flex flex-col bg-[#101413] overflow-y-auto" data-purpose="telemetry-dashboard">
+<!-- BEGIN: ViewHeaderAndMascot -->
+<section class="px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-4 border-b border-[#1b221f]" data-purpose="view-header">
+<!-- Left: Status Titles & Badges -->
+<div class="space-y-1.5">
+<div class="flex items-center space-x-3">
+<div class="flex items-center space-x-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#7cc86b] animate-ping opacity-75"></span>
+<h2 class="text-base font-semibold tracking-tight text-[#e8eee9] uppercase font-mono-code">
+                实时监控 <span class="text-[#697972] font-normal text-sm lowercase">/ telemetry</span>
+</h2>
+</div>
+<!-- Health Composite Badge -->
+<div class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#192b1e] border border-[#29482f] text-[#7cc86b] text-xs font-mono-code font-medium">
+<svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>综合健康度 92 · 状态良好</span>
+</div>
+</div>
+<!-- Subtitle / Meta Telemetry info -->
+<div class="flex items-center space-x-3 text-xs font-mono-code text-[#73847b]">
+<span class="flex items-center">
+<svg class="w-3.5 h-3.5 mr-1 text-[#5b6b64]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              macOS 26
+            </span>
+<span>·</span>
+<span>运行时间 6天 14小时</span>
+</div>
+</div>
+<!-- Right: Action Pills & Go TUI ASCII Mole Mascot Strip -->
+<div class="flex items-center space-x-3">
+<!-- Quick Keyboard Control Badges -->
+<div class="hidden xl:flex items-center space-x-2 text-xs font-mono-code">
+<span class="px-2 py-0.5 rounded bg-[#171c1a] border border-[#26312d] text-[#8e9f96]">
+<span class="text-[#7cc86b] font-bold mr-1">K</span>彩蛋已开启
+            </span>
+<span class="px-2 py-0.5 rounded bg-[#171c1a] border border-[#26312d] text-[#8e9f96]">
+<span class="text-[#7cc86b] font-bold mr-1">C</span>8 核心
+            </span>
+<button class="px-2.5 py-0.5 rounded bg-[#1a231f] hover:bg-[#202c26] border border-[#2b3c31] text-[#7cc86b] font-medium transition-colors flex items-center space-x-1">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>复制 JSON</span>
+</button>
+</div>
+<!-- Signature ASCII Mole Mascot Widget Container -->
+<div class="bg-[#141a17] border border-[#243329] px-2.5 py-1 rounded-md text-[10.5px] font-mono-code text-[#7cc86b] leading-tight select-text tracking-wider shadow-inner" data-purpose="ascii-mascot-container">
+<pre class="m-0 text-left font-mono"> /\_/\   (mo)
+( o.o )  v1.75
+ &gt; ^ &lt;   [healthy]</pre>
+</div>
+</div>
+</section>
+<!-- END: ViewHeaderAndMascot -->
+<!-- BEGIN: TelemetryInstrumentGrid -->
+<section class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1" data-purpose="telemetry-grid">
+<!-- CARD 1: 处理器 CPU (CPU UTILIZATION) -->
+<article class="bg-[#151918] rounded-lg border border-[#212a26] p-4 flex flex-col justify-between space-y-3.5 shadow-sm" data-purpose="cpu-card">
+<div>
+<!-- Card Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<svg class="w-4 h-4 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-xs font-semibold tracking-wider font-mono-code text-[#d5ded8] uppercase">处理器 CPU</span>
+<span class="text-[11px] font-mono-code text-[#697972]">8C Apple Silicon</span>
+</div>
+<span class="text-xs font-mono-code font-semibold px-2 py-0.5 rounded bg-[#1e2d21] text-[#7cc86b] border border-[#28422d]">
+                45.2% 总占用
+              </span>
+</div>
+<!-- Load Averages -->
+<div class="mt-3 text-xs font-mono-code flex justify-between items-center text-[#7e8f86] bg-[#121615] px-3 py-1.5 rounded border border-[#1d2421]">
+<span>负载均值 (1m, 5m, 15m)</span>
+<span class="text-[#cfdcd4] font-medium">0.82 / 1.05 / 1.23 <span class="text-[#5f7067]">(8 核)</span></span>
+</div>
+<!-- Aggregated Progress Bar -->
+<div class="mt-3">
+<div class="flex justify-between text-[11px] font-mono-code mb-1 text-[#84968d]">
+<span>整体聚合负荷</span>
+<span class="text-[#7cc86b] font-semibold">45.2%</span>
+</div>
+<div class="w-full h-2 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#7cc86b] rounded-full transition-all duration-500" style="width: 45.2%"></div>
+</div>
+</div>
+<!-- 4 Active Performance Cores Breakdown -->
+<div class="mt-3.5 space-y-2">
+<div class="text-[10px] font-mono-code uppercase tracking-wider text-[#5c6e65]">活跃性能核心 (P-CORES)</div>
+<!-- Core 1 -->
+<div class="flex items-center space-x-2 text-xs font-mono-code">
+<span class="w-14 text-[#8a9b92]">核心 1</span>
+<div class="flex-1 h-1.5 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#7cc86b] rounded-full" style="width: 62%"></div>
+</div>
+<span class="w-12 text-right text-[#b8c7bf]">62.0%</span>
+</div>
+<!-- Core 2 -->
+<div class="flex items-center space-x-2 text-xs font-mono-code">
+<span class="w-14 text-[#8a9b92]">核心 2</span>
+<div class="flex-1 h-1.5 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#7cc86b] rounded-full" style="width: 48%"></div>
+</div>
+<span class="w-12 text-right text-[#b8c7bf]">48.0%</span>
+</div>
+<!-- Core 3 -->
+<div class="flex items-center space-x-2 text-xs font-mono-code">
+<span class="w-14 text-[#8a9b92]">核心 3</span>
+<div class="flex-1 h-1.5 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#7cc86b] rounded-full" style="width: 39%"></div>
+</div>
+<span class="w-12 text-right text-[#b8c7bf]">39.0%</span>
+</div>
+<!-- Core 4 -->
+<div class="flex items-center space-x-2 text-xs font-mono-code">
+<span class="w-14 text-[#8a9b92]">核心 4</span>
+<div class="flex-1 h-1.5 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#7cc86b] rounded-full" style="width: 32%"></div>
+</div>
+<span class="w-12 text-right text-[#b8c7bf]">32.0%</span>
+</div>
+</div>
+</div>
+<!-- Card Footer Note -->
+<div class="pt-2 border-t border-[#1f2724] text-[10px] font-mono-code text-[#62736b] flex justify-between items-center">
+<span>调度器: XNU Kernel (Mach 4.0)</span>
+<span class="text-[#7cc86b]">能效核 E-Cores 5-8 空闲 (低功耗)</span>
+</div>
+</article>
+<!-- CARD 2: 统一内存 Unified Memory -->
+<article class="bg-[#151918] rounded-lg border border-[#212a26] p-4 flex flex-col justify-between space-y-3.5 shadow-sm" data-purpose="memory-card">
+<div>
+<!-- Card Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<svg class="w-4 h-4 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-xs font-semibold tracking-wider font-mono-code text-[#d5ded8] uppercase">统一内存 Memory</span>
+</div>
+<span class="text-xs font-mono-code font-semibold px-2 py-0.5 rounded bg-[#1e2d21] text-[#7cc86b] border border-[#28422d] flex items-center">
+<span class="w-1.5 h-1.5 rounded-full bg-[#7cc86b] mr-1.5"></span>
+                压力正常 Normal Pressure
+              </span>
+</div>
+<!-- In-Use Header -->
+<div class="mt-3 flex justify-between items-baseline font-mono-code">
+<span class="text-xs text-[#7e8f86]">内存占用分布</span>
+<span class="text-xs text-[#d3ded8] font-medium">已占用 <strong class="text-[#e7efe9] font-bold">18.7 GB</strong> / 32.0 GB (58.4%)</span>
+</div>
+<!-- Segmented Memory Bar -->
+<div class="mt-2 w-full h-2.5 bg-[#1b221f] rounded-full overflow-hidden flex">
+<div class="bg-[#7cc86b]" style="width: 31.8%" title="活跃 Active: 10.2 GB"></div>
+<div class="bg-[#38bdf8]" style="width: 12.8%" title="联动 Wired: 4.1 GB"></div>
+<div class="bg-[#f59e0b]" style="width: 13.8%" title="压缩 Compressed: 4.4 GB"></div>
+</div>
+<!-- Memory Sub-categories Breakdown -->
+<div class="grid grid-cols-3 gap-2 mt-3 font-mono-code text-xs">
+<div class="bg-[#121615] p-2 rounded border border-[#1e2522]">
+<div class="flex items-center space-x-1.5 text-[10px] text-[#7c8e85]">
+<span class="w-2 h-2 rounded-full bg-[#7cc86b]"></span>
+<span>活跃 Active</span>
+</div>
+<div class="mt-1 font-semibold text-[#c8d4cd]">10.2 GB</div>
+</div>
+<div class="bg-[#121615] p-2 rounded border border-[#1e2522]">
+<div class="flex items-center space-x-1.5 text-[10px] text-[#7c8e85]">
+<span class="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
+<span>联动 Wired</span>
+</div>
+<div class="mt-1 font-semibold text-[#c8d4cd]">4.1 GB</div>
+</div>
+<div class="bg-[#121615] p-2 rounded border border-[#1e2522]">
+<div class="flex items-center space-x-1.5 text-[10px] text-[#7c8e85]">
+<span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
+<span>压缩 Compressed</span>
+</div>
+<div class="mt-1 font-semibold text-[#c8d4cd]">4.4 GB</div>
+</div>
+</div>
+<!-- Stats Rows -->
+<div class="mt-3.5 space-y-1.5 font-mono-code text-xs">
+<div class="flex justify-between items-center px-2 py-1 rounded bg-[#131716] border border-[#1c2320]">
+<span class="text-[#7e9087] flex items-center">
+<svg class="w-3.5 h-3.5 mr-1 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                  可用物理内存
+                </span>
+<span class="font-semibold text-[#d4ded7]">13.3 GB</span>
+</div>
+<div class="flex justify-between items-center px-2 py-1 rounded bg-[#131716] border border-[#1c2320]">
+<span class="text-[#7e9087] flex items-center">
+<svg class="w-3.5 h-3.5 mr-1 text-[#72827a]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                  交换空间 Swap
+                </span>
+<span class="font-semibold text-[#7cc86b]">0 B <span class="text-[10px] font-normal text-[#5b6e65]">(无分页抖动)</span></span>
+</div>
+</div>
+</div>
+<!-- Memory Footer -->
+<div class="pt-2 border-t border-[#1f2724] text-[10px] font-mono-code text-[#62736b] flex justify-between items-center">
+<span>内存规格: LPDDR5 6400MHz</span>
+<span>APFS 零分页压缩</span>
+</div>
+</article>
+<!-- CARD 3: APFS 磁盘与读写 APFS Storage & I/O -->
+<article class="bg-[#151918] rounded-lg border border-[#212a26] p-4 flex flex-col justify-between space-y-3.5 shadow-sm" data-purpose="storage-card">
+<div>
+<!-- Card Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<svg class="w-4 h-4 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-xs font-semibold tracking-wider font-mono-code text-[#d5ded8] uppercase">APFS 存储与读写</span>
+</div>
+<span class="text-xs font-mono-code font-semibold px-2 py-0.5 rounded bg-[#1e2d21] text-[#7cc86b] border border-[#28422d] flex items-center">
+<svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                SMART 已验证
+              </span>
+</div>
+<!-- Volume Information -->
+<div class="mt-3 flex justify-between items-baseline font-mono-code text-xs">
+<div class="text-[#cfdad3] font-medium">Macintosh HD <span class="text-[10px] text-[#697972]">(APFS 容器 disk3s1)</span></div>
+<div class="text-[#7cc86b] font-semibold">剩余 156.3 GB 可用</div>
+</div>
+<!-- Disk Usage Bar -->
+<div class="mt-2">
+<div class="w-full h-2 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#7cc86b] rounded-full" style="width: 67.2%"></div>
+</div>
+<div class="flex justify-between items-center mt-1 text-[10px] font-mono-code text-[#697c72]">
+<span>已用 320.7 GB (67.2%)</span>
+<span>总量 477.0 GB</span>
+</div>
+</div>
+<!-- Real-time Disk Speed Meters with Monospace Sparklines -->
+<div class="grid grid-cols-2 gap-3 mt-3.5">
+<!-- Disk Read -->
+<div class="bg-[#121615] p-2.5 rounded border border-[#1e2522] font-mono-code">
+<div class="flex justify-between items-center text-xs">
+<span class="text-[#7f9188] flex items-center">
+<span class="text-[#38bdf8] mr-1 font-bold">↓</span>磁盘读取
+                  </span>
+<span class="font-bold text-[#e1ece5]">2.1 MB/s</span>
+</div>
+<!-- Sparkline Canvas Representation -->
+<div class="mt-2 text-[10px] text-[#38bdf8] opacity-75 tracking-tighter truncate font-mono">
+                  _.-~‾~-._.-~‾
+                </div>
+</div>
+<!-- Disk Write -->
+<div class="bg-[#121615] p-2.5 rounded border border-[#1e2522] font-mono-code">
+<div class="flex justify-between items-center text-xs">
+<span class="text-[#7f9188] flex items-center">
+<span class="text-[#7cc86b] mr-1 font-bold">↑</span>磁盘写入
+                  </span>
+<span class="font-bold text-[#e1ece5]">18.3 MB/s</span>
+</div>
+<!-- Sparkline Canvas Representation -->
+<div class="mt-2 text-[10px] text-[#7cc86b] opacity-75 tracking-tighter truncate font-mono">
+                  .._.-‾~^‾-._~
+                </div>
+</div>
+</div>
+</div>
+<!-- Storage Footer -->
+<div class="pt-2 border-t border-[#1f2724] text-[10px] font-mono-code text-[#62736b] flex justify-between items-center">
+<span>TRIM: 已启用</span>
+<span>控制器: Apple SSD Controller v3</span>
+</div>
+</article>
+<!-- CARD 4: 电池与温控 Power & Thermals -->
+<article class="bg-[#151918] rounded-lg border border-[#212a26] p-4 flex flex-col justify-between space-y-3.5 shadow-sm" data-purpose="thermals-card">
+<div>
+<!-- Card Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<svg class="w-4 h-4 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-xs font-semibold tracking-wider font-mono-code text-[#d5ded8] uppercase">供电与温控</span>
+</div>
+<span class="text-xs font-mono-code font-semibold px-2 py-0.5 rounded bg-[#1e2d21] text-[#7cc86b] border border-[#28422d] flex items-center">
+<svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                100% · 已充满 Charged
+              </span>
+</div>
+<!-- Battery Health Summary -->
+<div class="mt-3 flex justify-between items-baseline font-mono-code text-xs">
+<span class="text-[#809289]">电池健康度 <span class="text-[#7cc86b] font-medium">正常</span> · 423 次循环</span>
+<span class="text-[#b8c7bf]">最大容量 <strong class="text-[#7cc86b]">91%</strong></span>
+</div>
+<!-- Dual Temperature & Fan Gauges -->
+<div class="grid grid-cols-2 gap-3 mt-3 font-mono-code">
+<!-- SoC Temperature -->
+<div class="bg-[#121615] p-2.5 rounded border border-[#1e2522]">
+<div class="flex justify-between items-center text-[11px] text-[#7e9188]">
+<span>SoC 芯片温度</span>
+<span class="text-[9px] px-1.5 py-0.2 rounded bg-[#18231c] text-[#7cc86b] border border-[#273a2b]">凉爽 Cool</span>
+</div>
+<div class="mt-1 flex items-baseline space-x-1">
+<span class="text-2xl font-bold text-[#e6eee8]">58</span>
+<span class="text-xs text-[#718279]">°C</span>
+</div>
+<div class="mt-2 w-full h-1.5 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#7cc86b] rounded-full" style="width: 48%"></div>
+</div>
+</div>
+<!-- Fan Speed -->
+<div class="bg-[#121615] p-2.5 rounded border border-[#1e2522]">
+<div class="flex justify-between items-center text-[11px] text-[#7e9188]">
+<span>风扇转速</span>
+<span class="text-[9px] px-1.5 py-0.2 rounded bg-[#18231c] text-[#7cc86b] border border-[#273a2b]">静音 Whisper</span>
+</div>
+<div class="mt-1 flex items-baseline space-x-1">
+<span class="text-2xl font-bold text-[#e6eee8]">1,200</span>
+<span class="text-xs text-[#718279]">RPM</span>
+</div>
+<div class="mt-2 w-full h-1.5 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#7cc86b] rounded-full" style="width: 25%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Power Info Footer -->
+<div class="pt-2 border-t border-[#1f2724] text-[10px] font-mono-code text-[#62736b] flex justify-between items-center">
+<span>适配器: USB-C 96W MagSafe</span>
+<span class="text-[#7cc86b]">供电来源: AC 交流电</span>
+</div>
+</article>
+<!-- CARD 5: 网络流量 Network Telemetry -->
+<article class="bg-[#151918] rounded-lg border border-[#212a26] p-4 flex flex-col justify-between space-y-3 shadow-sm" data-purpose="network-card">
+<div>
+<!-- Card Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<svg class="w-4 h-4 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-xs font-semibold tracking-wider font-mono-code text-[#d5ded8] uppercase">网络监控 Network</span>
+</div>
+<span class="text-xs font-mono-code font-semibold px-2 py-0.5 rounded bg-[#1e2d21] text-[#7cc86b] border border-[#28422d] flex items-center">
+<span class="w-1.5 h-1.5 rounded-full bg-[#7cc86b] mr-1.5"></span>
+                utun4 · 隧道优先去重
+              </span>
+</div>
+<!-- Gateway and Proxy state -->
+<div class="mt-3 text-xs font-mono-code flex justify-between items-center text-[#7e9188] bg-[#121615] px-3 py-1.5 rounded border border-[#1d2421]">
+<span>默认网关 &amp; 代理</span>
+<span class="text-[#cfdbd3]">192.168.1.100 <span class="text-[#596d62]">(直连 / 绕过)</span></span>
+</div>
+<!-- Inbound & Outbound Wave Telemetry -->
+<div class="grid grid-cols-2 gap-3 mt-3">
+<!-- Inbound Meter -->
+<div class="bg-[#121615] p-2.5 rounded border border-[#1e2522]">
+<div class="flex justify-between items-center font-mono-code text-xs">
+<span class="text-[#7c8e84] flex items-center">
+<span class="text-[#7cc86b] mr-1 font-bold">↓</span>下行流量
+                  </span>
+<span class="font-bold text-[#7cc86b]">0.54 MB/s</span>
+</div>
+<!-- Smooth SVG Wave -->
+<div class="mt-2 h-7 w-full overflow-hidden flex items-end">
+<svg class="w-full h-full text-[#7cc86b]" fill="none" preserveaspectratio="none" viewbox="0 0 160 40">
+<path d="M0,32 Q30,30 50,15 T100,28 T160,8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Outbound Meter -->
+<div class="bg-[#121615] p-2.5 rounded border border-[#1e2522]">
+<div class="flex justify-between items-center font-mono-code text-xs">
+<span class="text-[#7c8e84] flex items-center">
+<span class="text-[#38bdf8] mr-1 font-bold">↑</span>上行流量
+                  </span>
+<span class="font-bold text-[#38bdf8]">0.02 MB/s</span>
+</div>
+<!-- Smooth SVG Wave -->
+<div class="mt-2 h-7 w-full overflow-hidden flex items-end">
+<svg class="w-full h-full text-[#38bdf8]" fill="none" preserveaspectratio="none" viewbox="0 0 160 40">
+<path d="M0,35 Q40,36 80,30 T130,22 T160,18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Network Footer -->
+<div class="pt-2 border-t border-[#1f2724] text-[10px] font-mono-code text-[#62736b] flex justify-between items-center">
+<span>流量去重: 已自动旁路重复套接字计数</span>
+<span class="text-[#7cc86b]">无丢包 Jitter 0.4ms</span>
+</div>
+</article>
+<!-- CARD 6: 活跃进程与诊断 Processes & Diagnostics -->
+<article class="bg-[#151918] rounded-lg border border-[#212a26] p-4 flex flex-col justify-between space-y-2.5 shadow-sm" data-purpose="processes-card">
+<div>
+<!-- Card Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<svg class="w-4 h-4 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-xs font-semibold tracking-wider font-mono-code text-[#d5ded8] uppercase">活跃进程与诊断</span>
+</div>
+<span class="text-[11px] font-mono-code text-[#667770]">
+                按 CPU 占用排序
+              </span>
+</div>
+<!-- Read-Only Amber Zombie Warning Pill Banner -->
+<div class="mt-2.5 px-2.5 py-1.5 rounded bg-[#251e13] border border-[#483719] flex items-center justify-between text-xs font-mono-code">
+<div class="flex items-center space-x-1.5 text-[#f59e0b] truncate">
+<svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="truncate">检测到 3 个僵尸进程 · 父: Chrome (4242)</span>
+</div>
+<span class="text-[9px] px-1.5 py-0.5 rounded bg-[#352712] text-[#f59e0b] border border-[#5a431a] flex-shrink-0">
+                仅只读诊断
+              </span>
+</div>
+<!-- Process Table -->
+<div class="mt-2.5 space-y-1 font-mono-code text-xs">
+<!-- Header Row -->
+<div class="flex justify-between items-center text-[10px] text-[#55665f] px-2 pb-0.5 border-b border-[#1b221f]">
+<span>进程名称 (PID)</span>
+<span class="text-right">CPU · 内存</span>
+</div>
+<!-- Row 1: Code -->
+<div class="flex items-center justify-between px-2 py-1 rounded bg-[#131716] border border-[#1b231f]">
+<div class="flex items-center space-x-2">
+<span class="font-medium text-[#dae5de]">Code</span>
+<span class="text-[10px] text-[#5a6c63]">8821</span>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-16 h-1.5 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#7cc86b] rounded-full" style="width: 42.1%"></div>
+</div>
+<span class="w-10 text-right text-[#7cc86b] font-semibold">42.1%</span>
+<span class="w-14 text-right text-[#7b8c83]">1.4 GB</span>
+</div>
+</div>
+<!-- Row 2: Google Chrome -->
+<div class="flex items-center justify-between px-2 py-1 rounded bg-[#131716] border border-[#1b231f]">
+<div class="flex items-center space-x-2">
+<span class="font-medium text-[#dae5de]">Google Chrome</span>
+<span class="text-[10px] text-[#5a6c63]">4242</span>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-16 h-1.5 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#7cc86b] rounded-full" style="width: 28.3%"></div>
+</div>
+<span class="w-10 text-right text-[#7cc86b] font-semibold">28.3%</span>
+<span class="w-14 text-right text-[#7b8c83]">2.8 GB</span>
+</div>
+</div>
+<!-- Row 3: WindowServer -->
+<div class="flex items-center justify-between px-2 py-1 rounded bg-[#131716] border border-[#1b231f]">
+<div class="flex items-center space-x-2">
+<span class="font-medium text-[#dae5de]">WindowServer</span>
+<span class="text-[10px] text-[#5a6c63]">194</span>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-16 h-1.5 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#38bdf8] rounded-full" style="width: 9.4%"></div>
+</div>
+<span class="w-10 text-right text-[#38bdf8] font-semibold">9.4%</span>
+<span class="w-14 text-right text-[#7b8c83]">612 MB</span>
+</div>
+</div>
+<!-- Row 4: Spotlight (mdworker) Strict Zero-Daemon Copy -->
+<div class="flex items-center justify-between px-2 py-1 rounded bg-[#131716] border border-[#1b231f]">
+<div class="flex items-center space-x-2">
+<span class="font-medium text-[#8ea097]">Spotlight (mdworker)</span>
+<span class="text-[10px] text-[#5a6c63]">512</span>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-16 h-1.5 bg-[#1b221f] rounded-full overflow-hidden">
+<div class="h-full bg-[#7cc86b] rounded-full" style="width: 0.8%"></div>
+</div>
+<span class="w-10 text-right text-[#8ea097]">0.8%</span>
+<span class="w-14 text-right text-[#7b8c83]">24 MB</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Processes Footer -->
+<div class="pt-1.5 border-t border-[#1f2724] text-[10px] font-mono-code text-[#62736b] flex justify-between items-center">
+<span>采样机制: Mach Task Thread Scan</span>
+<span class="text-[#899c92]">共 382 个线程</span>
+</div>
+</article>
+</section>
+<!-- END: TelemetryInstrumentGrid -->
+</main>
+<!-- END: MainContentArea -->
+</div>
+<!-- END: MainDashboardLayout -->
+<!-- BEGIN: SingleBottomCliMirrorFooter -->
+<!-- Strict unified single bottom dock bar with command mirror & keyboard shortcuts -->
+<footer class="h-10 flex-shrink-0 bg-[#0e1211] border-t border-[#1e2623] px-4 flex items-center justify-between text-xs font-mono-code z-30 select-none" data-purpose="bottom-cli-mirror">
+<!-- Left: CLI Command & Copy Action -->
+<div class="flex items-center space-x-2.5">
+<span class="text-[#7cc86b] font-bold text-sm">$</span>
+<span class="text-[#c8d4ce] font-medium tracking-tight">mo status --watch --interval 2s</span>
+<button class="inline-flex items-center space-x-1 px-2 py-0.5 rounded bg-[#161c19] hover:bg-[#1f2824] border border-[#27352e] text-[#86988f] hover:text-[#d3dfd8] transition-colors text-[11px]" title="复制命令">
+<svg class="w-3 h-3 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>复制</span>
+</button>
+</div>
+<!-- Right: Keyboard Shortcut Cues -->
+<div class="flex items-center space-x-3 text-[11px] text-[#718279]">
+<span class="flex items-center space-x-1">
+<kbd class="px-1.5 py-0.5 rounded bg-[#161a18] border border-[#26312c] text-[#7cc86b] text-[10px] font-semibold font-mono">K</kbd>
+<span>彩蛋</span>
+</span>
+<span class="text-[#2b3531]">·</span>
+<span class="flex items-center space-x-1">
+<kbd class="px-1.5 py-0.5 rounded bg-[#161a18] border border-[#26312c] text-[#7cc86b] text-[10px] font-semibold font-mono">C</kbd>
+<span>核心数</span>
+</span>
+<span class="text-[#2b3531]">·</span>
+<span class="flex items-center space-x-1">
+<kbd class="px-1.5 py-0.5 rounded bg-[#161a18] border border-[#26312c] text-[#9fb1a7] text-[10px] font-semibold font-mono">⌘R</kbd>
+<span>刷新</span>
+</span>
+<span class="text-[#2b3531]">·</span>
+<span class="flex items-center space-x-1">
+<kbd class="px-1.5 py-0.5 rounded bg-[#161a18] border border-[#26312c] text-[#9fb1a7] text-[10px] font-semibold font-mono">Esc</kbd>
+<span>退出</span>
+</span>
+</div>
+</footer>
+<!-- END: SingleBottomCliMirrorFooter -->
+</body></html>

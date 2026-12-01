@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Public+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#f1bf5f", "surface": "#101413", "primary": "#97e584", "surface-bright": "#363a39", "surface-container": "#1c201f", "surface-container-highest": "#323634", "tertiary-container": "#dfaf51", "secondary": "#94d1d2", "on-tertiary-fixed": "#271900", "inverse-on-surface": "#2d3130", "on-tertiary-fixed-variant": "#5d4200", "on-secondary": "#003738", "surface-dim": "#101413", "on-tertiary": "#412d00", "surface-tint": "#8cd97a", "secondary-fixed-dim": "#94d1d2", "on-tertiary-container": "#5e4200", "surface-container-high": "#272b2a", "on-primary": "#003a00", "on-surface-variant": "#c0c9b8", "surface-container-low": "#181c1b", "inverse-primary": "#236c1b", "error": "#ffb4ab", "on-secondary-container": "#86c3c4", "on-primary-container": "#015402", "secondary-fixed": "#afeeee", "outline": "#8a9484", "outline-variant": "#40493c", "on-secondary-fixed": "#002020", "primary-container": "#7cc86b", "on-surface": "#e0e3e1", "surface-container-lowest": "#0b0f0e", "inverse-surface": "#e0e3e1", "background": "#101413", "error-container": "#93000a", "surface-variant": "#323634", "tertiary": "#fdca69", "on-error-container": "#ffdad6", "on-background": "#e0e3e1", "primary-fixed": "#a7f693", "on-secondary-fixed-variant": "#024f51", "on-error": "#690005", "on-primary-fixed": "#002200", "primary-fixed-dim": "#8cd97a", "on-primary-fixed-variant": "#005301", "tertiary-fixed": "#ffdea6", "secondary-container": "#065253" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Geist"], "display": ["Geist"], "body": ["Geist"], "label": ["Public Sans"] }, "fontSize": {} } } }</script></head><body class="bg-surface font-body text-on-surface antialiased select-none"><aside class="fixed left-0 top-0 h-full w-[210px] bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="pt-4 px-4 pb-3 flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#ff5f57]/80"></div><div class="w-3 h-3 rounded-full bg-[#febc2e]/80"></div><div class="w-3 h-3 rounded-full bg-[#28c840]/80"></div></div><span class="font-label text-[10px] tracking-wide text-on-surface-variant font-mono">v1.4.2-darwin</span></div><div class="px-4 py-2 flex items-center gap-2.5"><div class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[17px]">terminal</span></div><div class="flex flex-col"><span class="font-headline font-bold text-xs uppercase tracking-wider text-on-surface">Mole</span><span class="text-[9px] text-on-surface-variant tracking-tight font-mono">macOS 系统工具箱</span></div></div><div class="mt-3 px-2 flex flex-col gap-4 overflow-y-auto"><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">监控 MONITOR</span><nav class="flex flex-col gap-0.5"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="status" href="#"><span class="material-symbols-outlined text-[15px]">speed</span><span>实时监控</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="disk-analyze" href="#"><span class="material-symbols-outlined text-[15px]">pie_chart</span><span>磁盘分析</span></a></nav></div><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">空间回收 RECLAIM</span><nav class="flex flex-col gap-0.5"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs bg-surface-container-high text-primary font-semibold transition-colors" data-path="deep-clean" href="#"><span class="material-symbols-outlined text-[15px]">mop</span><span>深度清理</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="uninstall-apps" href="#"><span class="material-symbols-outlined text-[15px]">apps</span><span>应用卸载</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="purge-artifacts" href="#"><span class="material-symbols-outlined text-[15px]">layers_clear</span><span>项目清理</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="installers" href="#"><span class="material-symbols-outlined text-[15px]">package_2</span><span>安装包清理</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="app-slim" href="#"><span class="material-symbols-outlined text-[15px]">compress</span><span>应用瘦身</span></a></nav></div><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">系统维护 MAINTAIN</span><nav class="flex flex-col gap-0.5"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="optimize" href="#"><span class="material-symbols-outlined text-[15px]">tune</span><span>系统优化</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="history" href="#"><span class="material-symbols-outlined text-[15px]">history</span><span>操作日志</span></a></nav></div></div></div><div class="p-3 flex flex-col gap-2.5 bg-surface-container-lowest/60"><div class="px-2 py-1.5 rounded bg-surface-container-high/60 flex flex-col gap-0.5"><span class="font-label text-[9px] text-outline uppercase tracking-wider">Host System</span><span class="font-mono text-[10px] text-on-surface truncate">MacBook Pro · M4 Pro · 32GB</span></div><nav class="flex flex-col" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="flex items-center justify-between px-2 py-1 rounded text-[11px] text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="whitelist" href="#"><span>受保护白名单</span><span class="material-symbols-outlined text-[13px] text-primary">verified_user</span></a></nav></div></aside><div class="pl-[210px]"><header class="fixed top-0 left-[210px] right-0 h-14 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-6 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-outline text-[11px] font-mono"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span>按需 CLI · ON-DEMAND CLI</span></div><div class="flex items-center bg-surface-container-low rounded p-0.5 text-[11px]"><button class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Dry Run</button><button class="px-2 py-0.5 rounded text-on-surface-variant hover:text-on-surface">Execute</button></div></div><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-mono bg-surface-container-low px-2 py-1 rounded"><span class="material-symbols-outlined text-[14px]">delete</span><span>Trash Routing</span></div><div class="flex items-center bg-surface-container-low p-0.5 rounded text-[11px] font-mono"><span class="px-2 py-0.5 rounded bg-surface-container-high text-primary font-medium">中文</span><span class="px-2 py-0.5 text-on-surface-variant hover:text-on-surface">EN</span></div><button class="w-7 h-7 rounded bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">terminal</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-14 pb-8 bg-surface min-h-[calc(100vh-32px)]"><div class="flex flex-col w-full px-6 py-4 space-y-4">
+<!-- View Header Strip (Single Row, Uncluttered) -->
+<header class="flex items-center justify-between min-w-0 pb-1">
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_currentColor]"></span>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight whitespace-nowrap">深度清理 · 执行报告</h1>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-mono-sm text-mono-sm whitespace-nowrap">
+        ● 清理已完成 · 0 失败
+      </span>
+<span class="font-mono-sm text-mono-sm text-outline hidden md:inline truncate">
+        任务 ID: run_88412 · APFS Snapshot Verified
+      </span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors whitespace-nowrap" onclick="handleExportJson()">
+<span class="material-symbols-outlined text-[15px] text-outline">file_download</span>
+<span>导出 JSON</span>
+<kbd class="px-1 py-0.2 rounded bg-surface-container-highest text-on-surface-variant font-mono-sm text-[10px]">⌘E</kbd>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-semibold transition-colors whitespace-nowrap" onclick="handleReturn()">
+<span class="material-symbols-outlined text-[15px]">arrow_back</span>
+<span>返回扫描列表</span>
+<kbd class="px-1 py-0.2 rounded bg-black/20 text-on-primary font-mono-sm text-[10px]">Esc</kbd>
+</button>
+</div>
+</header>
+<!-- Hero Honest Completion Receipt Banner -->
+<section class="rounded-xl bg-surface-container-low p-4 flex flex-col gap-3.5 shadow-sm">
+<!-- Top Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<!-- Stat 1: Reclaimed Space -->
+<div class="p-3.5 rounded-lg bg-surface-container flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">实际释放空间</span>
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+</div>
+<div class="my-1 flex items-baseline gap-1.5">
+<span class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight">4.52</span>
+<span class="font-mono-md text-mono-md text-primary font-semibold">GB</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          已清理 97 项 · APFS 空间已同步解引用
+        </p>
+</div>
+<!-- Stat 2: Current Available -->
+<div class="p-3.5 rounded-lg bg-surface-container flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">可用磁盘空间</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">hard_drive_2</span>
+</div>
+<div class="my-1 flex items-baseline gap-1.5">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">223.5</span>
+<span class="font-mono-md text-mono-md text-on-surface-variant">GB</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          清理前 219.0 GB (<span class="text-primary font-medium">+4.52 GB</span> 净增量)
+        </p>
+</div>
+<!-- Stat 3: Safety Skips -->
+<div class="p-3.5 rounded-lg bg-surface-container flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">保护与安全跳过</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">shield_locked</span>
+</div>
+<div class="my-1 flex items-baseline gap-1.5">
+<span class="font-headline-lg text-headline-lg font-bold text-tertiary tracking-tight">1</span>
+<span class="font-mono-md text-mono-md text-tertiary">项自动跳过</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          pnpm 缓存进程占用 · 14 项系统白名单未触碰
+        </p>
+</div>
+</div>
+<!-- Storage Visual Strip (Proportional Bar) -->
+<div class="p-3 rounded-lg bg-surface-container flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Macintosh HD · 494.38 GB APFS 容器</span>
+<div class="flex items-center gap-3 font-mono-sm text-mono-sm">
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>系统与已用 270.8 GB</span>
+<span class="flex items-center gap-1 text-primary"><span class="w-2 h-2 rounded-full bg-primary"></span>本次回收 +4.52 GB</span>
+<span class="flex items-center gap-1 text-secondary"><span class="w-2 h-2 rounded-full bg-secondary"></span>空闲 223.5 GB</span>
+</div>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden flex">
+<div class="h-full bg-surface-container-highest" style="width: 54.8%"></div>
+<div class="h-full bg-primary" style="width: 1.0%"></div>
+<div class="h-full bg-secondary" style="width: 44.2%"></div>
+</div>
+</div>
+<!-- Integrity Contract & Safety Guarantee Bar -->
+<div class="px-3.5 py-2.5 rounded-lg bg-surface-container-high/60 flex flex-wrap items-center justify-between gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0">verified</span>
+<span class="text-on-surface font-medium truncate">Mole Contract 契约履约完成：</span>
+<span class="truncate">未跨越符号链接 · APFS Inode 预检无损 · SHA-256 审计已固化</span>
+</div>
+<div class="flex items-center gap-3 shrink-0 font-label-sm text-label-sm">
+<a class="text-primary hover:underline whitespace-nowrap" href="#audit-log">查看完整审计日志 (mo history)</a>
+<span class="text-outline">·</span>
+<span class="text-on-surface-variant whitespace-nowrap">永久删除项已记录至 operations.log</span>
+</div>
+</div>
+</section>
+<!-- Two-Column Cockpit Breakdown (58% Left / 42% Right) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+<!-- LEFT PANE (7 cols ~ 58%): Category Execution Breakdown -->
+<section class="lg:col-span-7 flex flex-col gap-2 rounded-xl bg-surface-container-low p-4">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-primary">rule</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">分项执行结果清单</h2>
+</div>
+<span class="font-mono-sm text-mono-sm text-outline">共 6 项分类 · 耗时 3.12s</span>
+</div>
+<!-- Item Rows -->
+<div class="flex flex-col gap-1.5">
+<!-- Row 1: User App Caches -->
+<div class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[15px] text-primary">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">用户应用缓存</span>
+<code class="font-mono-sm text-mono-sm text-outline truncate">~/Library/Caches/*</code>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">已完成 · 18 项 · 耗时 1.2s</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-mono-md text-mono-md font-semibold text-primary">2.40 GB</span>
+</div>
+</div>
+<!-- Row 2: Browser Caches -->
+<div class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[15px] text-primary">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">浏览器缓存</span>
+<code class="font-mono-sm text-mono-sm text-outline truncate">Safari &amp; Chrome WebKit</code>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">已完成 · 55 项 · 耗时 0.9s</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-mono-md text-mono-md font-semibold text-primary">1.84 GB</span>
+</div>
+</div>
+<!-- Row 3: Trash -->
+<div class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[15px] text-primary">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">用户废纸篓</span>
+<code class="font-mono-sm text-mono-sm text-outline truncate">~/.Trash</code>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">已清空 · 9 项 · 耗时 0.3s</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-mono-md text-mono-md font-semibold text-primary">410.0 MB</span>
+</div>
+</div>
+<!-- Row 4: npm Cache -->
+<div class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[15px] text-primary">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">npm 缓存</span>
+<code class="font-mono-sm text-mono-sm text-outline truncate">~/.npm/_cacache</code>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">已完成 · 11 项 · 耗时 0.4s</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-mono-md text-mono-md font-semibold text-primary">384.0 MB</span>
+</div>
+</div>
+<!-- Row 5: pnpm Safe Skip -->
+<div class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-6 h-6 rounded-full bg-tertiary/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[15px] text-tertiary">shield</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md text-on-surface font-medium truncate">pnpm 缓存</span>
+<code class="font-mono-sm text-mono-sm text-outline truncate">~/.local/share/pnpm/store</code>
+</div>
+<span class="inline-flex items-center text-tertiary font-body-sm text-body-sm">已安全跳过（进程占用中 · PID 4821）</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-mono-md text-mono-md text-tertiary">0 B (已保护)</span>
+</div>
+</div>
+<!-- Row 6: System Logs Unchecked -->
+<div class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[15px] text-outline">remove</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md text-on-surface-variant font-medium truncate">系统级缓存与日志</span>
+<code class="font-mono-sm text-mono-sm text-outline truncate">/var/log &amp; Xcode</code>
+</div>
+<span class="font-body-sm text-body-sm text-outline">已按 Space 跳过（仅清理用户态）</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-mono-md text-mono-md text-outline">0 B (未请求 sudo)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT PANE (5 cols ~ 42%): Live Audit Log & Next Actions -->
+<section class="lg:col-span-5 flex flex-col gap-3">
+<!-- Live Audit Stream Container -->
+<div class="rounded-xl bg-surface-container-low p-4 flex flex-col gap-2.5" id="audit-log">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-secondary">terminal</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">本次审计明细 · run_88412</h2>
+</div>
+<button class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface-variant hover:text-on-surface font-mono-sm text-mono-sm transition-colors whitespace-nowrap" id="copy-log-btn" onclick="copyAuditLog()">
+<span class="material-symbols-outlined text-[13px]">content_copy</span>
+<span id="copy-log-text">复制日志路径</span>
+</button>
+</div>
+<!-- Recessed Terminal Output Box -->
+<div class="p-3 rounded-lg bg-surface-container-lowest font-mono-sm text-mono-sm space-y-1.5 overflow-x-auto leading-relaxed text-on-surface-variant select-text max-h-[280px]">
+<div class="flex items-baseline gap-2">
+<span class="text-outline shrink-0">[14:12:04.102]</span>
+<span class="text-primary shrink-0">UNLINK</span>
+<span class="text-on-surface truncate">~/Library/Caches/com.spotify.client</span>
+<span class="text-outline shrink-0 ml-auto">842.0 MB</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-outline shrink-0">[14:12:04.281]</span>
+<span class="text-primary shrink-0">UNLINK</span>
+<span class="text-on-surface truncate">~/Library/Caches/com.tinyspeck.slackmacgap</span>
+<span class="text-outline shrink-0 ml-auto">512.0 MB</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-outline shrink-0">[14:12:04.409]</span>
+<span class="text-primary shrink-0">UNLINK</span>
+<span class="text-on-surface truncate">~/Library/Caches/Google/Chrome/Default/Cache</span>
+<span class="text-outline shrink-0 ml-auto">1.20 GB</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-outline shrink-0">[14:12:04.881]</span>
+<span class="text-primary shrink-0">UNLINK</span>
+<span class="text-on-surface truncate">~/.npm/_cacache/content-v2</span>
+<span class="text-outline shrink-0 ml-auto">384.0 MB</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-outline shrink-0">[14:12:05.012]</span>
+<span class="text-tertiary shrink-0">SKIP</span>
+<span class="text-tertiary truncate">~/.local/share/pnpm/store (lockfile busy, PID 4821)</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-outline shrink-0">[14:12:05.013]</span>
+<span class="text-secondary shrink-0">PASS</span>
+<span class="text-on-surface truncate">System whitelist: 14 rules enforced, zero violations</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-outline shrink-0">[14:12:05.140]</span>
+<span class="text-outline shrink-0">FLUSH</span>
+<span class="text-on-surface truncate">operations.log SHA-256 e8f3a9... sealed</span>
+</div>
+<div class="flex items-baseline gap-2 pt-1 border-t-0 text-primary font-semibold">
+<span class="text-outline shrink-0">[14:12:05.142]</span>
+<span class="shrink-0">DONE</span>
+<span class="truncate">freed=4.52 GB, items=97, skipped=1, failures=0</span>
+</div>
+</div>
+</div>
+<!-- Recommendation Card -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-2">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]">lightbulb</span>
+<span class="font-label-md text-label-md font-semibold uppercase tracking-wider">智能后续建议</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          在您的工程目录中发现 <span class="text-on-surface font-medium">6.00 GB</span> 超过 7 天未活跃的项目构建产物（包含 node_modules、target、.next）。
+        </p>
+<div class="pt-1 flex items-center justify-between">
+<span class="font-mono-sm text-mono-sm text-outline">建议执行项目深度清理</span>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md font-semibold transition-colors whitespace-nowrap" href="#">
+<span>前往项目清理</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+<!-- Micro-Interactions Script -->
+<script>
+    function copyAuditLog() {
+      const logPath = "~/.local/share/mole/logs/run_88412_operations.log";
+      navigator.clipboard.writeText(logPath).then(() => {
+        const textSpan = document.getElementById("copy-log-text");
+        if (textSpan) {
+          const original = textSpan.innerText;
+          textSpan.innerText = "已复制完整路径";
+          setTimeout(() => {
+            textSpan.innerText = original;
+          }, 1800);
+        }
+      });
+    }
+
+    function handleExportJson() {
+      const payload = {
+        runId: "run_88412",
+        status: "COMPLETED",
+        freedBytes: 4853407744,
+        freedReadable: "4.52 GB",
+        totalItemsCleaned: 97,
+        skippedItems: 1,
+        timestamp: new Date().toISOString(),
+        categories: [
+          { name: "User App Caches", path: "~/Library/Caches/*", freed: "2.40 GB", count: 18 },
+          { name: "Browser Caches", path: "Safari & Chrome WebKit", freed: "1.84 GB", count: 55 },
+          { name: "Trash", path: "~/.Trash", freed: "410.0 MB", count: 9 },
+          { name: "npm Cache", path: "~/.npm/_cacache", freed: "384.0 MB", count: 11 },
+          { name: "pnpm Cache", path: "~/.local/share/pnpm/store", freed: "0 B", skippedReason: "PID 4821 locked" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mole_cleanup_receipt_run_88412.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function handleReturn() {
+      window.location.hash = "#scan-list";
+    }
+
+    // Keyboard shortcuts matching macOS shell
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        handleReturn();
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "e") {
+        e.preventDefault();
+        handleExportJson();
+      }
+    });
+  </script>
+</div></main><footer class="fixed bottom-0 left-[210px] right-0 h-8 bg-surface-container-lowest z-40 flex items-center justify-between px-4 text-xs font-mono text-on-surface-variant"><div class="flex items-center gap-2"><span class="text-primary text-[11px]">$</span><code class="text-on-surface text-[11px]">mo clean</code><button class="px-1.5 py-0.5 rounded hover:bg-surface-container text-[10px] text-on-surface-variant hover:text-on-surface">Copy</button></div><div class="flex items-center gap-3 text-[10px] text-outline"><span>esc: cancel</span><span>⌘k: palette</span><span>^r: dry-run</span></div></footer></div></body></html>

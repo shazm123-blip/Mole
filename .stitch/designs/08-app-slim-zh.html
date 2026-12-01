@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mole - 应用瘦身 App Slim</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace'],
+          },
+          colors: {
+            surface: {
+              DEFAULT: '#101413',
+              dim: '#101413',
+              bright: '#363a39',
+              lowest: '#0b0f0e',
+              low: '#181c1b',
+              container: '#1e2221',
+              high: '#282d2b',
+              highest: '#323735',
+            },
+            primary: {
+              DEFAULT: '#7cc86b',
+              dim: '#65ad55',
+              dark: '#24451c',
+              container: '#162b14',
+            },
+            accent: {
+              cyan: '#58d5c9',
+              coral: '#dc6868',
+              amber: '#dca458',
+              blue: '#5b9bd5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0f0e;
+      color: #e2e8e5;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101413;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #282d2b;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #363a39;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col font-sans bg-[#0b0f0e]">
+
+  <!-- Top Window Chrome Bar -->
+  <header class="h-10 bg-[#101413] border-b border-[#222826] flex items-center justify-between px-3.5 select-none shrink-0 z-30">
+    <!-- Left: Traffic Lights & Version/CLI indicator -->
+    <div class="flex items-center space-x-3">
+      <div class="flex items-center space-x-1.5">
+        <span class="w-3 h-3 rounded-full bg-[#ff5f56] inline-block border border-[#e0443e]/40 shadow-xs"></span>
+        <span class="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block border border-[#dea123]/40 shadow-xs"></span>
+        <span class="w-3 h-3 rounded-full bg-[#27c93f] inline-block border border-[#1aab29]/40 shadow-xs"></span>
+      </div>
+      <span class="text-[11px] font-mono text-[#66726c]">v1.75.0</span>
+      <div class="h-3 w-[1px] bg-[#282d2b]"></div>
+      <!-- Runtime model pill -->
+      <div class="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-[#162b14] border border-[#2e5927] text-[#7cc86b] text-[10px] font-mono font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#7cc86b] animate-pulse"></span>
+        <span>按需 CLI · ON-DEMAND CLI</span>
+      </div>
+    </div>
+
+    <!-- Center Drag Area / Window Title -->
+    <div class="flex items-center space-x-1 text-[11px] font-mono text-[#8a9891]">
+      <span class="text-[#7cc86b] font-medium">mo</span>
+      <span>slim</span>
+      <span class="text-[#4e5954]">--universal-reclaim</span>
+    </div>
+
+    <!-- Right: Segmented Language & Reversible Routing Tag -->
+    <div class="flex items-center space-x-2.5">
+      <!-- Language Pill -->
+      <div class="flex items-center bg-[#181c1b] border border-[#2b3330] rounded-md p-0.5 text-[11px] font-mono">
+        <button class="px-2 py-0.5 rounded bg-[#24451c] text-[#7cc86b] font-semibold shadow-xs">中文</button>
+        <button class="px-2 py-0.5 rounded text-[#8a9891] hover:text-[#d0ded7] transition-colors">EN</button>
+      </div>
+
+      <!-- Route Trash Status -->
+      <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded bg-[#181c1b] border border-[#2b3330] text-[#9aaba2] text-[11px] font-mono">
+        <svg class="w-3 h-3 text-[#7cc86b]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+        <span>原应用移入废纸篓 · 可恢复</span>
+      </div>
+
+      <!-- Quick Icon Actions -->
+      <div class="flex items-center space-x-1 text-[#8a9891]">
+        <button class="p-1 rounded hover:bg-[#1f2623] hover:text-[#e2e8e5] transition-colors" title="CLI 终端模式">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </button>
+        <div class="w-6 h-6 rounded-full bg-[#1e2522] border border-[#2d3834] flex items-center justify-center text-[10px] font-bold text-[#7cc86b]">
+          M
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container: Sidebar + Content -->
+  <div class="flex-1 flex overflow-hidden">
+    
+    <!-- Left Fixed Navigation Sidebar (macOS Utility Style) -->
+    <aside class="w-56 bg-[#101413] border-r border-[#222826] flex flex-col justify-between shrink-0 select-none">
+      <div class="py-3 flex flex-col space-y-4">
+        <!-- Brand / Identity -->
+        <div class="px-3.5 flex items-center space-x-2.5">
+          <div class="w-6 h-6 rounded-md bg-[#24451c] border border-[#3b6f2f] flex items-center justify-center text-[#7cc86b] font-mono text-xs font-bold shadow-xs">
+            M
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="text-xs font-semibold text-[#f0f5f2] tracking-wide">Mole</span>
+            <span class="text-[9px] font-mono text-[#6c7d75]">macOS 系统工具箱</span>
+          </div>
+        </div>
+
+        <!-- Navigation Sections -->
+        <nav class="flex flex-col space-y-3.5 px-2 text-[11.5px]">
+          <!-- MONITOR 监控 -->
+          <div>
+            <div class="px-2 pb-1 text-[9px] font-mono font-bold tracking-wider text-[#54625b] uppercase">监控 MONITOR</div>
+            <a href="#" class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors">
+              <div class="flex items-center space-x-2">
+                <svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span>实时监控</span>
+              </div>
+              <span class="text-[10px] font-mono text-[#54645c]">92</span>
+            </a>
+            <a href="#" class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors">
+              <div class="flex items-center space-x-2">
+                <svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                </svg>
+                <span>磁盘分析</span>
+              </div>
+              <span class="text-[10px] font-mono text-[#54645c]">302G</span>
+            </a>
+          </div>
+
+          <!-- RECLAIM 空间回收 -->
+          <div>
+            <div class="px-2 pb-1 text-[9px] font-mono font-bold tracking-wider text-[#54625b] uppercase">空间回收 RECLAIM</div>
+            <a href="#" class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors">
+              <div class="flex items-center space-x-2">
+                <svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+                <span>深度清理</span>
+              </div>
+              <span class="text-[10px] font-mono text-[#54645c]">4.52G</span>
+            </a>
+            <a href="#" class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors">
+              <div class="flex items-center space-x-2">
+                <svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+                <span>应用卸载</span>
+              </div>
+              <span class="text-[10px] font-mono text-[#54645c]">42</span>
+            </a>
+            <a href="#" class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors">
+              <div class="flex items-center space-x-2">
+                <svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+                <span>项目清理</span>
+              </div>
+              <span class="text-[10px] font-mono text-[#54645c]">6.0G</span>
+            </a>
+            <a href="#" class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors">
+              <div class="flex items-center space-x-2">
+                <svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>安装包清理</span>
+              </div>
+              <span class="text-[10px] font-mono text-[#54645c]">3.8G</span>
+            </a>
+            
+            <!-- ACTIVE: 应用瘦身 App Slim -->
+            <a href="#" class="flex items-center justify-between px-2 py-1.5 rounded-md bg-[#162b14] border border-[#2e5927] text-[#7cc86b] font-medium shadow-xs">
+              <div class="flex items-center space-x-2">
+                <svg class="w-3.5 h-3.5 text-[#7cc86b]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+                <span class="text-[#f0fdf4]">应用瘦身</span>
+              </div>
+              <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#24451c] text-[#7cc86b] font-semibold border border-[#37692b]">1.85 GB</span>
+            </a>
+          </div>
+
+          <!-- MAINTAIN 系统维护 -->
+          <div>
+            <div class="px-2 pb-1 text-[9px] font-mono font-bold tracking-wider text-[#54625b] uppercase">系统维护 MAINTAIN</div>
+            <a href="#" class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors">
+              <div class="flex items-center space-x-2">
+                <svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+                <span>系统优化</span>
+              </div>
+            </a>
+            <a href="#" class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors">
+              <div class="flex items-center space-x-2">
+                <svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>操作日志</span>
+              </div>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Host Footer Info -->
+      <div class="p-3 border-t border-[#222826] bg-[#0d1110]">
+        <div class="flex items-center justify-between text-[10px] font-mono text-[#6c7d75] mb-1">
+          <span>主机规格 HOST</span>
+          <span class="text-[#7cc86b]">arm64e</span>
+        </div>
+        <div class="text-[11px] font-mono text-[#cbd7d0] font-medium truncate">MacBook Pro · M4 Pro · 32GB</div>
+        <div class="mt-2 pt-2 border-t border-[#1b2220] flex items-center justify-between text-[10px]">
+          <span class="text-[#879990] flex items-center space-x-1">
+            <svg class="w-3 h-3 text-[#7cc86b]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span>受保护白名单 (14)</span>
+          </span>
+          <span class="font-mono text-[#58d5c9] text-[9.5px]">SIP 兼容</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 flex flex-col bg-[#101413] overflow-hidden">
+      
+      <!-- View Header & Action Strip -->
+      <section class="p-4 border-b border-[#222826] bg-[#121615] shrink-0">
+        <div class="flex items-center justify-between">
+          <!-- Title & Badges -->
+          <div class="flex flex-col space-y-1">
+            <div class="flex items-center space-x-2.5">
+              <h1 class="text-lg font-bold text-[#f2efe9] tracking-tight flex items-center space-x-2">
+                <span>应用瘦身</span>
+                <span class="text-sm font-normal text-[#86978f] font-mono">App Slim</span>
+              </h1>
+              <span class="px-2 py-0.5 rounded-full bg-[#1b2f18] text-[#7cc86b] text-[10.5px] font-mono border border-[#305c28] font-medium">
+                Apple Silicon (ARM64)
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-[#1c2226] text-[#58d5c9] text-[10px] font-mono border border-[#27444b]">
+                lipo + codesign
+              </span>
+            </div>
+            <p class="text-xs text-[#8e9f96]">
+              移除通用应用 (Universal 2) 内未使用的 Intel (x86_64) 架构切片，节省空间并提速 I/O，无需额外安装开发者套件。
+            </p>
+          </div>
+
+          <!-- Controls & CTA -->
+          <div class="flex items-center space-x-2.5">
+            <!-- Dry Run Segmented Switch -->
+            <div class="flex items-center bg-[#181c1b] border border-[#2b3330] rounded-md p-0.5 text-xs font-mono">
+              <button class="px-2.5 py-1 rounded bg-[#24451c] text-[#7cc86b] font-medium shadow-xs flex items-center space-x-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#7cc86b]"></span>
+                <span>安全预览 (Dry Run)</span>
+              </button>
+              <button class="px-2.5 py-1 rounded text-[#809088] hover:text-[#d3dfd8] transition-colors">
+                执行瘦身
+              </button>
+            </div>
+
+            <!-- Whitelist Button -->
+            <button class="px-2.5 py-1 rounded-md bg-[#181c1b] border border-[#2b3330] hover:border-[#3c4743] text-xs font-mono text-[#9bb0a6] flex items-center space-x-1.5 transition-colors">
+              <svg class="w-3.5 h-3.5 text-[#58d5c9]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span>受保护白名单</span>
+            </button>
+
+            <!-- Primary Action CTA -->
+            <button class="px-3.5 py-1.5 rounded-md bg-[#7cc86b] hover:bg-[#6ebf5d] text-[#0c180a] font-semibold text-xs flex items-center space-x-2 transition-all shadow-md">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+              <span>预览并瘦身 2 个应用 (1.10 GB)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-Step Safety Verification Pipeline Strip -->
+        <div class="mt-3.5 pt-3 border-t border-[#1d2321] flex items-center justify-between">
+          <div class="text-[10px] font-mono text-[#6c7d75] uppercase tracking-wider flex items-center space-x-1">
+            <svg class="w-3 h-3 text-[#7cc86b]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>无损安全置换契约 PIPELINE</span>
+          </div>
+
+          <!-- Step Indicators -->
+          <div class="flex items-center space-x-2 text-[11px] font-mono">
+            <div class="flex items-center space-x-1.5 px-2 py-0.5 rounded bg-[#181d1b] border border-[#2a3430] text-[#cbd7d1]">
+              <span class="w-4 h-4 rounded-full bg-[#24451c] text-[#7cc86b] text-[9.5px] font-bold flex items-center justify-center">01</span>
+              <span>克隆应用副本</span>
+            </div>
+            <span class="text-[#495751]">→</span>
+            <div class="flex items-center space-x-1.5 px-2 py-0.5 rounded bg-[#181d1b] border border-[#2a3430] text-[#cbd7d1]">
+              <span class="w-4 h-4 rounded-full bg-[#24451c] text-[#7cc86b] text-[9.5px] font-bold flex items-center justify-center">02</span>
+              <span>剥离 x86_64 切片</span>
+            </div>
+            <span class="text-[#495751]">→</span>
+            <div class="flex items-center space-x-1.5 px-2 py-0.5 rounded bg-[#181d1b] border border-[#2a3430] text-[#cbd7d1]">
+              <span class="w-4 h-4 rounded-full bg-[#24451c] text-[#7cc86b] text-[9.5px] font-bold flex items-center justify-center">03</span>
+              <span>Codesign 验签</span>
+            </div>
+            <span class="text-[#495751]">→</span>
+            <div class="flex items-center space-x-1.5 px-2 py-0.5 rounded bg-[#181d1b] border border-[#2a3430] text-[#cbd7d1]">
+              <span class="w-4 h-4 rounded-full bg-[#24451c] text-[#7cc86b] text-[9.5px] font-bold flex items-center justify-center">04</span>
+              <span>替换并移原件至废纸篓</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Master-Detail Split Workspace (60% Left / 40% Right) -->
+      <div class="flex-1 flex overflow-hidden">
+        
+        <!-- Left Pane: Universal Applications Inventory (60%) -->
+        <section class="w-[60%] border-r border-[#222826] flex flex-col bg-[#101413] overflow-hidden">
+          
+          <!-- Filters & Search Toolbar -->
+          <div class="p-3 border-b border-[#202624] bg-[#131716] flex items-center justify-between shrink-0">
+            <!-- Search Input -->
+            <div class="relative w-64">
+              <svg class="w-3.5 h-3.5 text-[#5e7167] absolute left-2.5 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input type="text" placeholder="按应用名或 Team ID 筛选..." value="" class="w-full pl-8 pr-7 py-1.5 bg-[#0b0f0e] border border-[#27322e] rounded-md text-xs text-[#e2e8e5] placeholder-[#55655d] focus:outline-none focus:border-[#7cc86b] font-mono">
+              <span class="absolute right-2 top-2 text-[10px] font-mono text-[#55655d] bg-[#1a221f] px-1 rounded">/</span>
+            </div>
+
+            <!-- Filter Status Chips -->
+            <div class="flex items-center space-x-1.5 text-xs font-mono">
+              <button class="px-2 py-1 rounded bg-[#1f2924] text-[#a5bbb0] hover:text-[#f0f5f2] border border-[#2e3b35] transition-colors">
+                全部 (8)
+              </button>
+              <button class="px-2 py-1 rounded bg-[#24451c] text-[#7cc86b] font-medium border border-[#3b6f2f] shadow-xs">
+                可瘦身 4
+              </button>
+              <button class="px-2 py-1 rounded bg-[#181d1b] text-[#58d5c9] border border-[#243f3c]">
+                已选 2
+              </button>
+              <button class="px-2 py-1 rounded bg-[#181d1b] text-[#7a8c83] border border-[#2a3530]">
+                受保护跳过 4
+              </button>
+            </div>
+          </div>
+
+          <!-- Apps List Container -->
+          <div class="flex-1 overflow-y-auto divide-y divide-[#1b2220]">
+            
+            <!-- Section Title: Selectable Developer-ID Universal Apps -->
+            <div class="px-3.5 py-1.5 bg-[#121715] flex items-center justify-between text-[10px] font-mono text-[#667770] sticky top-0 z-10 border-b border-[#1f2724]">
+              <span>通用架构应用 UNIVERSAL APPLICATIONS</span>
+              <span>待剥离 INTEL 切片</span>
+            </div>
+
+            <!-- Item 1: Visual Studio Code (Checked & Focused) -->
+            <div class="p-3 bg-[#17201c] border-l-2 border-[#7cc86b] flex items-center justify-between cursor-pointer transition-colors group">
+              <div class="flex items-center space-x-3">
+                <input type="checkbox" checked class="w-4 h-4 rounded bg-[#0b0f0e] border-[#364a3a] text-[#7cc86b] focus:ring-0 cursor-pointer accent-[#7cc86b]">
+                <div class="w-9 h-9 rounded-lg bg-[#0066b8]/20 border border-[#0066b8]/40 flex items-center justify-center text-[#58a6ff] font-bold font-mono text-sm shrink-0 shadow-xs">
+                  VS
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-center space-x-2">
+                    <span class="text-xs font-semibold text-[#f0fdf4] group-hover:text-[#7cc86b] transition-colors">Visual Studio Code.app</span>
+                    <span class="px-1.5 py-0.2 rounded bg-[#192b16] text-[#7cc86b] text-[9.5px] font-mono border border-[#2b5424]">ARM64 + x86_64</span>
+                  </div>
+                  <div class="flex items-center space-x-2 text-[10.5px] text-[#7f9188] font-mono mt-0.5">
+                    <span>Developer ID: Microsoft Corporation</span>
+                    <span>·</span>
+                    <span class="text-[#55655d]">UBF8T346G9</span>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right font-mono">
+                <div class="text-xs font-bold text-[#7cc86b]">可释放 612 MB</div>
+                <div class="text-[10px] text-[#55675e]">占总包 52.7%</div>
+              </div>
+            </div>
+
+            <!-- Item 2: OrbStack (Checked) -->
+            <div class="p-3 bg-[#111614] hover:bg-[#141a18] flex items-center justify-between cursor-pointer transition-colors group">
+              <div class="flex items-center space-x-3">
+                <input type="checkbox" checked class="w-4 h-4 rounded bg-[#0b0f0e] border-[#364a3a] text-[#7cc86b] focus:ring-0 cursor-pointer accent-[#7cc86b]">
+                <div class="w-9 h-9 rounded-lg bg-[#58d5c9]/15 border border-[#58d5c9]/35 flex items-center justify-center text-[#58d5c9] font-bold font-mono text-sm shrink-0 shadow-xs">
+                  OS
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-center space-x-2">
+                    <span class="text-xs font-semibold text-[#e2ede7] group-hover:text-[#7cc86b] transition-colors">OrbStack.app</span>
+                    <span class="px-1.5 py-0.2 rounded bg-[#192b16] text-[#7cc86b] text-[9.5px] font-mono border border-[#2b5424]">ARM64 + x86_64</span>
+                  </div>
+                  <div class="flex items-center space-x-2 text-[10.5px] text-[#7f9188] font-mono mt-0.5">
+                    <span>Developer ID: Orbital Labs Inc.</span>
+                    <span>·</span>
+                    <span class="text-[#55655d]">8Z2L6934A7</span>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right font-mono">
+                <div class="text-xs font-bold text-[#7cc86b]">可释放 490 MB</div>
+                <div class="text-[10px] text-[#55675e]">占总包 48.9%</div>
+              </div>
+            </div>
+
+            <!-- Item 3: Postman (Unchecked) -->
+            <div class="p-3 bg-[#101413] hover:bg-[#141a18] flex items-center justify-between cursor-pointer transition-colors group">
+              <div class="flex items-center space-x-3">
+                <input type="checkbox" class="w-4 h-4 rounded bg-[#0b0f0e] border-[#313e37] text-[#7cc86b] focus:ring-0 cursor-pointer accent-[#7cc86b]">
+                <div class="w-9 h-9 rounded-lg bg-[#ff6c37]/15 border border-[#ff6c37]/35 flex items-center justify-center text-[#ff6c37] font-bold font-mono text-sm shrink-0 shadow-xs">
+                  PM
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-center space-x-2">
+                    <span class="text-xs font-medium text-[#c4d4cc] group-hover:text-[#e4eee9] transition-colors">Postman.app</span>
+                    <span class="px-1.5 py-0.2 rounded bg-[#18201d] text-[#869b90] text-[9.5px] font-mono border border-[#283630]">ARM64 + x86_64</span>
+                  </div>
+                  <div class="flex items-center space-x-2 text-[10.5px] text-[#6b7c74] font-mono mt-0.5">
+                    <span>Developer ID: Postman, Inc.</span>
+                    <span>·</span>
+                    <span class="text-[#4e5b54]">H748W6AB6A</span>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right font-mono">
+                <div class="text-xs font-medium text-[#a2b5ab]">可释放 418 MB</div>
+                <div class="text-[10px] text-[#4d5e56]">未勾选</div>
+              </div>
+            </div>
+
+            <!-- Item 4: Warp (Unchecked) -->
+            <div class="p-3 bg-[#101413] hover:bg-[#141a18] flex items-center justify-between cursor-pointer transition-colors group">
+              <div class="flex items-center space-x-3">
+                <input type="checkbox" class="w-4 h-4 rounded bg-[#0b0f0e] border-[#313e37] text-[#7cc86b] focus:ring-0 cursor-pointer accent-[#7cc86b]">
+                <div class="w-9 h-9 rounded-lg bg-[#20b2aa]/15 border border-[#20b2aa]/35 flex items-center justify-center text-[#20b2aa] font-bold font-mono text-sm shrink-0 shadow-xs">
+                  WP
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-center space-x-2">
+                    <span class="text-xs font-medium text-[#c4d4cc] group-hover:text-[#e4eee9] transition-colors">Warp.app</span>
+                    <span class="px-1.5 py-0.2 rounded bg-[#18201d] text-[#869b90] text-[9.5px] font-mono border border-[#283630]">ARM64 + x86_64</span>
+                  </div>
+                  <div class="flex items-center space-x-2 text-[10.5px] text-[#6b7c74] font-mono mt-0.5">
+                    <span>Developer ID: Warp Dev Inc.</span>
+                    <span>·</span>
+                    <span class="text-[#4e5b54]">E4T8K7R88G</span>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right font-mono">
+                <div class="text-xs font-medium text-[#a2b5ab]">可释放 330 MB</div>
+                <div class="text-[10px] text-[#4d5e56]">未勾选</div>
+              </div>
+            </div>
+
+            <!-- Divider Section: Automatically Skipped & Protected (Read-Only) -->
+            <div class="px-3.5 py-2 bg-[#0d1110] flex items-center justify-between text-[10px] font-mono text-[#73857d] sticky top-0 z-10 border-t border-b border-[#1b2320]">
+              <span class="flex items-center space-x-1.5">
+                <svg class="w-3 h-3 text-[#dca458]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span>自动跳过与受保护应用 (只读 · PROTECTED / SKIPPED)</span>
+              </span>
+              <span>4 个应用已隔离</span>
+            </div>
+
+            <!-- Protected 1: Xcode.app -->
+            <div class="p-3 bg-[#0d1110]/80 opacity-75 flex items-center justify-between select-none">
+              <div class="flex items-center space-x-3">
+                <div class="w-4 h-4 flex items-center justify-center text-[#55675e]">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-[#142333] border border-[#1f3750] flex items-center justify-center text-[#58a6ff] font-bold font-mono text-sm shrink-0">
+                  XC
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-center space-x-2">
+                    <span class="text-xs text-[#8f9f97]">Xcode.app</span>
+                    <span class="text-[10px] font-mono text-[#586861]">11.4 GB</span>
+                  </div>
+                  <div class="text-[10.5px] text-[#55675e] font-mono">Apple Inc. · 系统原生开发套件</div>
+                </div>
+              </div>
+              <div>
+                <span class="px-2 py-0.5 rounded bg-[#1e252a] text-[#5b9bd5] text-[10px] font-mono border border-[#263e52]">
+                  App Store / Apple 原生受保护
+                </span>
+              </div>
+            </div>
+
+            <!-- Protected 2: Adobe After Effects (Rosetta) -->
+            <div class="p-3 bg-[#0d1110]/80 opacity-75 flex items-center justify-between select-none">
+              <div class="flex items-center space-x-3">
+                <div class="w-4 h-4 flex items-center justify-center text-[#55675e]">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-[#9999ff]/15 border border-[#9999ff]/30 flex items-center justify-center text-[#9999ff] font-bold font-mono text-sm shrink-0">
+                  Ae
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-center space-x-2">
+                    <span class="text-xs text-[#8f9f97]">Adobe After Effects 2024</span>
+                    <span class="text-[10px] font-mono text-[#55675e]">4.12 GB</span>
+                  </div>
+                  <div class="text-[10.5px] text-[#55675e] font-mono">Adobe Systems · 依赖 x86_64 插件</div>
+                </div>
+              </div>
+              <div>
+                <span class="px-2 py-0.5 rounded bg-[#2a2215] text-[#dca458] text-[10px] font-mono border border-[#48371c]">
+                  已启用 Rosetta · 跳过
+                </span>
+              </div>
+            </div>
+
+            <!-- Protected 3: Docker Desktop (Running) -->
+            <div class="p-3 bg-[#0d1110]/80 opacity-75 flex items-center justify-between select-none">
+              <div class="flex items-center space-x-3">
+                <div class="w-4 h-4 flex items-center justify-center text-[#55675e]">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-[#0db7ed]/15 border border-[#0db7ed]/30 flex items-center justify-center text-[#0db7ed] font-bold font-mono text-sm shrink-0">
+                  DK
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-center space-x-2">
+                    <span class="text-xs text-[#8f9f97]">Docker Desktop.app</span>
+                    <span class="text-[10px] font-mono text-[#55675e]">2.18 GB</span>
+                  </div>
+                  <div class="text-[10.5px] text-[#55675e] font-mono">Docker Inc · 进程活跃中 (PID 4821)</div>
+                </div>
+              </div>
+              <div>
+                <span class="px-2 py-0.5 rounded bg-[#2b1b1b] text-[#dc6868] text-[10px] font-mono border border-[#4e2727]">
+                  运行中 · 跳过
+                </span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Left Pane Summary Footer Bar -->
+          <div class="p-2.5 bg-[#0e1211] border-t border-[#202724] flex items-center justify-between text-xs font-mono shrink-0">
+            <span class="text-[#7c8e85]">已选择 <span class="text-[#7cc86b] font-bold">2</span> / 4 个可瘦身应用</span>
+            <span class="text-[#7cc86b] font-semibold">预计释放: 1.10 GB</span>
+          </div>
+        </section>
+
+        <!-- Right Pane: Architecture Slice & Signature Verification Inspector (40%) -->
+        <section class="w-[40%] flex flex-col bg-[#111614] overflow-y-auto p-4 space-y-4">
+          
+          <!-- Inspector Header: Visual Studio Code.app -->
+          <div class="p-3.5 rounded-lg bg-[#161c1a] border border-[#26332d] space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded bg-[#0066b8]/20 border border-[#0066b8]/40 flex items-center justify-center text-[#58a6ff] font-mono font-bold text-xs">
+                  VS
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold text-[#f2efe9]">Visual Studio Code.app</h3>
+                  <div class="text-[10px] font-mono text-[#667770]">/Applications/Visual Studio Code.app</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-[#1b2f18] text-[#7cc86b] text-[9.5px] font-mono border border-[#305c28]">
+                可瘦身
+              </span>
+            </div>
+
+            <!-- Metadata Grid -->
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#212c27] text-[10.5px] font-mono">
+              <div>
+                <span class="text-[#5f7067]">Team ID:</span>
+                <span class="text-[#cbd7d0] ml-1">UBF8T346G9</span>
+              </div>
+              <div>
+                <span class="text-[#5f7067]">签名证书:</span>
+                <span class="text-[#cbd7d0] ml-1">Developer ID</span>
+              </div>
+              <div>
+                <span class="text-[#5f7067]">原始包大小:</span>
+                <span class="text-[#cbd7d0] ml-1">1.16 GB</span>
+              </div>
+              <div>
+                <span class="text-[#5f7067]">瘦身后预计:</span>
+                <span class="text-[#7cc86b] font-bold ml-1">548 MB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Architecture Slice Breakdown Comparison -->
+          <div class="p-3.5 rounded-lg bg-[#161c1a] border border-[#26332d] space-y-3 shadow-sm">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[#e2ede7] flex items-center space-x-1.5">
+                <svg class="w-3.5 h-3.5 text-[#7cc86b]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                <span>二进制切片分布 (Mach-O)</span>
+              </span>
+              <span class="text-[10px] font-mono text-[#7cc86b]">释放率 52.7%</span>
+            </div>
+
+            <!-- Proportional Visual Slice Bar -->
+            <div class="space-y-1.5">
+              <div class="h-4 w-full bg-[#0b0f0e] rounded-md overflow-hidden flex border border-[#222c27] p-0.5">
+                <!-- ARM64 Native Slice (Keep) -->
+                <div class="h-full bg-[#7cc86b] rounded-sm transition-all" style="width: 47.3%;" title="ARM64 切片 548 MB"></div>
+                <!-- x86_64 Intel Slice (Strip) -->
+                <div class="h-full bg-[#dc6868] rounded-sm transition-all opacity-80" style="width: 52.7%;" title="x86_64 切片 612 MB"></div>
+              </div>
+
+              <!-- Legend -->
+              <div class="flex items-center justify-between text-[10.5px] font-mono pt-1">
+                <div class="flex items-center space-x-1.5">
+                  <span class="w-2.5 h-2.5 rounded-xs bg-[#7cc86b]"></span>
+                  <span class="text-[#cbd7d0]">ARM64 切片 (保留 548 MB)</span>
+                </div>
+                <div class="flex items-center space-x-1.5">
+                  <span class="w-2.5 h-2.5 rounded-xs bg-[#dc6868]"></span>
+                  <span class="text-[#dc6868]">x86_64 切片 (待剥离 612 MB)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Technical details callout -->
+            <div class="p-2.5 rounded bg-[#0f1412] border border-[#212d28] font-mono text-[10px] text-[#7d9086] space-y-1">
+              <div class="text-[#a4b7ad] font-semibold">Mach-O Universal 架构明细：</div>
+              <div>• 主程序: <span class="text-[#cbd7d0]">/Contents/MacOS/Electron</span> (2 架构)</div>
+              <div>• 嵌套组件: 14 个独立 dylib 与 helper 应用已探测</div>
+              <div>• 剥离命令: <span class="text-[#58d5c9]">lipo -thin arm64</span> (副本空间预执行)</div>
+            </div>
+          </div>
+
+          <!-- Verification Contract Checklist -->
+          <div class="p-3.5 rounded-lg bg-[#161c1a] border border-[#26332d] space-y-2.5 shadow-sm">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[#e2ede7] flex items-center space-x-1.5">
+                <svg class="w-3.5 h-3.5 text-[#58d5c9]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>无损安全置换契约 (Mole Contract)</span>
+              </span>
+              <span class="text-[9.5px] font-mono text-[#58d5c9]">严格校验</span>
+            </div>
+
+            <ul class="space-y-2 text-[11px] text-[#a9bcb2]">
+              <li class="flex items-start space-x-2">
+                <span class="w-4 h-4 rounded-full bg-[#1b2f18] text-[#7cc86b] flex items-center justify-center shrink-0 text-[10px] font-bold mt-0.5">✓</span>
+                <span><strong>独立副本操作：</strong>在 APFS 临时克隆空间执行剥离，绝不直接原地覆写线上应用。</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="w-4 h-4 rounded-full bg-[#1b2f18] text-[#7cc86b] flex items-center justify-center shrink-0 text-[10px] font-bold mt-0.5">✓</span>
+                <span><strong>精准架构剥离：</strong>仅处理主可执行文件及附带独立签名的内部嵌套组件。</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="w-4 h-4 rounded-full bg-[#1b2f18] text-[#7cc86b] flex items-center justify-center shrink-0 text-[10px] font-bold mt-0.5">✓</span>
+                <span><strong>替换前强制验签：</strong>替换前严格通过 <code class="font-mono text-[10px] text-[#7cc86b] bg-[#162916] px-1 rounded">codesign --verify</code> 与 Gatekeeper 检查，验签失败立即安全丢弃副本。</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="w-4 h-4 rounded-full bg-[#1b2f18] text-[#7cc86b] flex items-center justify-center shrink-0 text-[10px] font-bold mt-0.5">✓</span>
+                <span><strong>废纸篓安全兜底：</strong>替换后原始应用完整移入 <code class="font-mono text-[10px] text-[#58d5c9] bg-[#122220] px-1 rounded">~/.Trash</code>，可随时原地还原。</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Subtle Informational Notice -->
+          <div class="p-3 rounded-lg bg-[#141b18] border border-[#202e27] text-[10.5px] text-[#83978c] flex items-start space-x-2">
+            <svg class="w-4 h-4 text-[#dca458] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p class="leading-relaxed">
+              <strong class="text-[#cbd7d0]">提示：</strong>应用后续若通过官方升级渠道更新，会重新包含完整的 Intel 切片；届时可随时在 Mole 中一键再次瘦身。
+            </p>
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- Single Unified Bottom CLI Mirror Footer (Strictly One Bar) -->
+      <footer class="h-9 bg-[#0b0f0e] border-t border-[#1f2724] px-4 flex items-center justify-between font-mono text-xs shrink-0 select-none z-20">
+        <!-- Left: CLI Command Mirror -->
+        <div class="flex items-center space-x-2.5">
+          <span class="text-[#7cc86b] font-bold">$</span>
+          <span class="text-[#d5e2dc] font-medium">mo slim --dry-run</span>
+          <button class="px-1.5 py-0.5 rounded bg-[#18201d] hover:bg-[#222c28] text-[#869b91] hover:text-[#d3dfd8] text-[10px] border border-[#2b3732] transition-colors flex items-center space-x-1">
+            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>复制</span>
+          </button>
+          <div class="h-3 w-[1px] bg-[#222b27]"></div>
+          <span class="text-[10px] text-[#5f7368]">
+            APFS 快照保护已就绪 · SHA-256 签名校验启用
+          </span>
+        </div>
+
+        <!-- Right: Keyboard Hints -->
+        <div class="flex items-center space-x-3 text-[10.5px] text-[#6b7e74]">
+          <span class="flex items-center space-x-1">
+            <kbd class="px-1.5 py-0.5 rounded bg-[#18201d] border border-[#2b3732] text-[#93a79d] text-[10px]">Space</kbd>
+            <span>选择</span>
+          </span>
+          <span class="text-[#3b4742]">·</span>
+          <span class="flex items-center space-x-1">
+            <kbd class="px-1.5 py-0.5 rounded bg-[#18201d] border border-[#2b3732] text-[#93a79d] text-[10px]">↵</kbd>
+            <span>预览执行</span>
+          </span>
+          <span class="text-[#3b4742]">·</span>
+          <span class="flex items-center space-x-1">
+            <kbd class="px-1.5 py-0.5 rounded bg-[#18201d] border border-[#2b3732] text-[#93a79d] text-[10px]">/</kbd>
+            <span>筛选</span>
+          </span>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

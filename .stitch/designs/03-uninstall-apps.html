@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Public+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#f1bf5f", "surface": "#101413", "primary": "#97e584", "surface-bright": "#363a39", "surface-container": "#1c201f", "surface-container-highest": "#323634", "tertiary-container": "#dfaf51", "secondary": "#94d1d2", "on-tertiary-fixed": "#271900", "inverse-on-surface": "#2d3130", "on-tertiary-fixed-variant": "#5d4200", "on-secondary": "#003738", "surface-dim": "#101413", "on-tertiary": "#412d00", "surface-tint": "#8cd97a", "secondary-fixed-dim": "#94d1d2", "on-tertiary-container": "#5e4200", "surface-container-high": "#272b2a", "on-primary": "#003a00", "on-surface-variant": "#c0c9b8", "surface-container-low": "#181c1b", "inverse-primary": "#236c1b", "error": "#ffb4ab", "on-secondary-container": "#86c3c4", "on-primary-container": "#015402", "secondary-fixed": "#afeeee", "outline": "#8a9484", "outline-variant": "#40493c", "on-secondary-fixed": "#002020", "primary-container": "#7cc86b", "on-surface": "#e0e3e1", "surface-container-lowest": "#0b0f0e", "inverse-surface": "#e0e3e1", "background": "#101413", "error-container": "#93000a", "surface-variant": "#323634", "tertiary": "#fdca69", "on-error-container": "#ffdad6", "on-background": "#e0e3e1", "primary-fixed": "#a7f693", "on-secondary-fixed-variant": "#024f51", "on-error": "#690005", "on-primary-fixed": "#002200", "primary-fixed-dim": "#8cd97a", "on-primary-fixed-variant": "#005301", "tertiary-fixed": "#ffdea6", "secondary-container": "#065253" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Geist"], "display": ["Geist"], "body": ["Geist"], "label": ["Public Sans"] }, "fontSize": {} } } }</script></head><body class="bg-surface font-body text-on-surface antialiased select-none"><aside class="fixed left-0 top-0 h-full w-[210px] bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="pt-4 px-4 pb-3 flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#ff5f57]/80"></div><div class="w-3 h-3 rounded-full bg-[#febc2e]/80"></div><div class="w-3 h-3 rounded-full bg-[#28c840]/80"></div></div><span class="font-label text-[10px] tracking-wide text-on-surface-variant font-mono">v1.4.2-darwin</span></div><div class="px-4 py-2 flex items-center gap-2.5"><div class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[17px]">terminal</span></div><div class="flex flex-col"><span class="font-headline font-bold text-xs uppercase tracking-wider text-on-surface">Mole</span><span class="text-[9px] text-on-surface-variant tracking-tight font-mono">macOS Companion</span></div></div><div class="mt-3 px-2 flex flex-col gap-4 overflow-y-auto"><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Monitor</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="status" href="#"><span class="material-symbols-outlined text-[15px]">speed</span><span>Status</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="disk-analyze" href="#"><span class="material-symbols-outlined text-[15px]">pie_chart</span><span>Disk Analyze</span></a></nav></div><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Reclaim</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="deep-clean" href="#"><span class="material-symbols-outlined text-[15px]">mop</span><span>Deep Clean</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="uninstall-apps" href="#"><span class="material-symbols-outlined text-[15px]">apps</span><span>Uninstall Apps</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="purge-artifacts" href="#"><span class="material-symbols-outlined text-[15px]">layers_clear</span><span>Purge Artifacts</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="installers" href="#"><span class="material-symbols-outlined text-[15px]">package_2</span><span>Installers</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="app-slim" href="#"><span class="material-symbols-outlined text-[15px]">compress</span><span>App Slim</span></a></nav></div><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Maintain</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="optimize" href="#"><span class="material-symbols-outlined text-[15px]">tune</span><span>Optimize</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="history" href="#"><span class="material-symbols-outlined text-[15px]">history</span><span>History</span></a></nav></div></div></div><div class="p-3 flex flex-col gap-2.5 bg-surface-container-lowest/60"><div class="px-2 py-1.5 rounded bg-surface-container-high/60 flex flex-col gap-0.5"><span class="font-label text-[9px] text-outline uppercase tracking-wider">Host System</span><span class="font-mono text-[10px] text-on-surface truncate">MacBook Pro · M4 Pro · 32GB</span></div><nav class="flex flex-col" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="flex items-center justify-between px-2 py-1 rounded text-[11px] text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="whitelist" href="#"><span>Protected Whitelist</span><span class="material-symbols-outlined text-[13px] text-primary">verified_user</span></a></nav></div></aside><div class="pl-[210px]"><header class="fixed top-0 left-[210px] right-0 h-14 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-6 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-outline text-[11px] font-mono"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span>DAEMON RUNNING</span></div><div class="flex items-center bg-surface-container-low rounded p-0.5 text-[11px]"><button class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Dry Run</button><button class="px-2 py-0.5 rounded text-on-surface-variant hover:text-on-surface">Execute</button></div></div><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-mono bg-surface-container-low px-2 py-1 rounded"><span class="material-symbols-outlined text-[14px]">delete</span><span>Trash Routing</span></div><button class="w-7 h-7 rounded bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">terminal</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-14 pb-8 bg-surface min-h-[calc(100vh-32px)]"><div class="flex flex-col w-full">
+<!-- Interactive Style Shim & App Shell Navigation State Sync -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Sync shell sidebar active item to "Uninstall Apps"
+      const navLinks = document.querySelectorAll("aside nav a");
+      navLinks.forEach((link) => {
+        if (link.getAttribute("data-path") === "uninstall-apps") {
+          link.className =
+            "flex items-center gap-2 px-2.5 py-1.5 rounded text-xs bg-surface-container-high text-primary font-semibold border-l-2 border-primary transition-colors";
+        } else if (link.getAttribute("data-path") === "status") {
+          link.className =
+            "flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors";
+        }
+      });
+    });
+  </script>
+<div class="px-6 py-4 flex flex-col gap-4">
+<!-- Top Action & Routing Header -->
+<div class="bg-surface-container-low/95 rounded-xl p-3.5 shadow-md flex flex-wrap items-center justify-between gap-4 backdrop-blur-md">
+<!-- Title & Selection Metric -->
+<div class="flex items-center gap-3">
+<div class="flex flex-col">
+<div class="flex items-center gap-2.5">
+<h1 class="font-headline font-bold text-base text-on-surface tracking-tight">
+              Uninstall Apps
+            </h1>
+<span class="px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-primary/10 text-primary">
+              1 of 42 apps selected
+            </span>
+</div>
+<span class="font-mono text-[11px] text-on-surface-variant mt-0.5">
+            Total targeted reclaimable: <strong class="text-on-surface font-semibold">4.20 GB</strong>
+</span>
+</div>
+</div>
+<!-- Search & Sort Bar -->
+<div class="flex items-center gap-2 flex-1 max-w-md min-w-[280px]">
+<div class="relative flex-1 flex items-center bg-surface-container rounded-lg px-2.5 py-1.5 focus-within:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[15px] text-outline mr-2">search</span>
+<input class="bg-transparent border-0 outline-none text-xs text-on-surface placeholder:text-outline w-full font-body" placeholder="Filter apps by name or bundle ID..." type="text"/>
+<kbd class="px-1.5 py-0.5 text-[10px] font-mono text-outline bg-surface-container-low rounded shadow-sm">/</kbd>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 bg-surface-container text-on-surface text-xs rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="font-mono text-[11px] text-on-surface-variant">Sort:</span>
+<span class="font-medium text-[11px]">Largest First</span>
+<span class="material-symbols-outlined text-[13px] text-outline">unfold_more</span>
+</div>
+</div>
+<!-- Controls & Primary Review CTA -->
+<div class="flex items-center gap-3">
+<!-- Deletion Route Segmented Toggle -->
+<div class="flex items-center bg-surface-container rounded-lg p-0.5 text-xs font-mono">
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-container/60 text-secondary-fixed font-medium shadow-sm transition-all">
+<span class="material-symbols-outlined text-[13px] text-primary">delete</span>
+<span class="text-[11px]">Move to Trash</span>
+</button>
+<button class="flex items-center gap-1 px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="text-[11px]">Permanent</span>
+</button>
+</div>
+<!-- Keep Personal Data Toggle -->
+<label class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface-container cursor-pointer select-none group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-6 h-3.5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-primary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:rounded-full after:h-2.5 after:w-2.5 after:transition-all relative"></div>
+<span class="text-[11px] font-body text-on-surface group-hover:text-primary transition-colors">Keep Personal Data</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono uppercase bg-primary/10 text-primary tracking-wide">Protected</span>
+</label>
+<!-- Primary Action -->
+<button class="flex items-center gap-2 px-3.5 py-1.5 bg-primary text-on-primary font-headline font-semibold text-xs rounded-lg shadow-sm hover:opacity-90 active:scale-[0.98] transition-all">
+<span>Review Uninstall</span>
+<span class="font-mono text-[11px] opacity-90">(4.20 GB)</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Master-Detail Split Workspace (45% / 55%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+<!-- Left Pane: Installed Applications List (45%) -->
+<section class="lg:col-span-5 flex flex-col gap-2.5 bg-surface-container-low/80 rounded-xl p-3 shadow-sm backdrop-blur-sm">
+<!-- Filter Tabs -->
+<div class="flex items-center gap-1 overflow-x-auto pb-1 text-xs">
+<button class="px-2.5 py-1 rounded-md bg-surface-container-high text-primary font-mono text-[11px] font-medium">
+            All (42)
+          </button>
+<button class="px-2.5 py-1 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-[11px] font-mono transition-colors">
+            Direct (18)
+          </button>
+<button class="px-2.5 py-1 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-[11px] font-mono transition-colors">
+            Homebrew (15)
+          </button>
+<button class="px-2.5 py-1 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-[11px] font-mono transition-colors">
+            App Store (9)
+          </button>
+<button class="px-2 py-1 rounded-md text-tertiary-fixed-dim hover:bg-surface-container text-[11px] font-mono transition-colors">
+            Unused &gt;30d (6)
+          </button>
+</div>
+<!-- App List Table Header -->
+<div class="flex items-center justify-between px-3 py-1.5 text-[10px] font-mono text-outline uppercase tracking-wider bg-surface-container/60 rounded-lg">
+<div class="flex items-center gap-2.5">
+<input class="rounded bg-surface-container-high border-0 text-primary accent-primary w-3.5 h-3.5 cursor-pointer" type="checkbox"/>
+<span>Application</span>
+</div>
+<div class="flex items-center gap-8">
+<span>Source</span>
+<span class="w-16 text-right">Size / Last</span>
+</div>
+</div>
+<!-- App Items Container -->
+<div class="flex flex-col gap-1.5" role="listbox">
+<!-- Row 1: Active & Selected App -->
+<div aria-selected="true" class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-high text-on-surface shadow-sm cursor-pointer transition-all relative overflow-hidden group" role="option" tabindex="0">
+<!-- Vertical Active Accent Marker -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-l-md"></div>
+<div class="flex items-center gap-3 pl-1.5 min-w-0">
+<input checked="" class="rounded bg-surface-container-highest border-0 accent-primary w-3.5 h-3.5 cursor-pointer" type="checkbox"/>
+<div class="w-8 h-8 rounded-lg bg-[#31A8FF]/20 text-[#31A8FF] flex items-center justify-center font-headline font-bold text-xs shadow-inner flex-shrink-0">
+                Ps
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline font-semibold text-xs text-on-surface truncate">
+                  Adobe Photoshop 2024
+                </span>
+<span class="font-mono text-[10px] text-on-surface-variant truncate">
+                  com.adobe.Photoshop · Universal
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-6 flex-shrink-0">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container text-on-surface-variant">
+                Direct
+              </span>
+<div class="flex flex-col items-end w-16">
+<span class="font-mono text-xs font-semibold text-primary">
+                  4.20 GB
+                </span>
+<span class="font-mono text-[10px] text-outline">
+                  2mo ago
+                </span>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div aria-selected="false" class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high/60 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer group" role="option" tabindex="0">
+<div class="flex items-center gap-3 min-w-0">
+<input class="rounded bg-surface-container-highest border-0 accent-primary w-3.5 h-3.5 cursor-pointer" type="checkbox"/>
+<div class="w-8 h-8 rounded-lg bg-[#9999FF]/20 text-[#9999FF] flex items-center justify-center font-headline font-bold text-xs shadow-inner flex-shrink-0">
+                Pr
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline font-medium text-xs text-on-surface truncate">
+                  Premiere Pro
+                </span>
+<span class="font-mono text-[10px] text-outline truncate">
+                  com.adobe.PremierePro
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-6 flex-shrink-0">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container-low text-outline">
+                Direct
+              </span>
+<div class="flex flex-col items-end w-16">
+<span class="font-mono text-xs text-on-surface">3.40 GB</span>
+<span class="font-mono text-[10px] text-outline">2w ago</span>
+</div>
+</div>
+</div>
+<!-- Row 3 -->
+<div aria-selected="false" class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high/60 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer group" role="option" tabindex="0">
+<div class="flex items-center gap-3 min-w-0">
+<input class="rounded bg-surface-container-highest border-0 accent-primary w-3.5 h-3.5 cursor-pointer" type="checkbox"/>
+<div class="w-8 h-8 rounded-lg bg-[#FE315D]/20 text-[#FE315D] flex items-center justify-center font-headline font-bold text-xs shadow-inner flex-shrink-0">
+                IJ
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline font-medium text-xs text-on-surface truncate">
+                  IntelliJ IDEA Ultimate
+                </span>
+<span class="font-mono text-[10px] text-outline truncate">
+                  com.jetbrains.intellij
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-6 flex-shrink-0">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container-low text-secondary-fixed-dim">
+                Homebrew
+              </span>
+<div class="flex flex-col items-end w-16">
+<span class="font-mono text-xs text-on-surface">2.80 GB</span>
+<span class="font-mono text-[10px] text-outline">3d ago</span>
+</div>
+</div>
+</div>
+<!-- Row 4 -->
+<div aria-selected="false" class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high/60 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer group" role="option" tabindex="0">
+<div class="flex items-center gap-3 min-w-0">
+<input class="rounded bg-surface-container-highest border-0 accent-primary w-3.5 h-3.5 cursor-pointer" type="checkbox"/>
+<div class="w-8 h-8 rounded-lg bg-[#0db7ed]/20 text-[#0db7ed] flex items-center justify-center font-headline font-bold text-xs shadow-inner flex-shrink-0">
+                DK
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline font-medium text-xs text-on-surface truncate">
+                  Docker Desktop
+                </span>
+<span class="font-mono text-[10px] text-outline truncate">
+                  com.docker.docker
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-6 flex-shrink-0">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container-low text-secondary-fixed-dim">
+                Homebrew
+              </span>
+<div class="flex flex-col items-end w-16">
+<span class="font-mono text-xs text-on-surface">1.84 GB</span>
+<span class="font-mono text-[10px] text-outline">1d ago</span>
+</div>
+</div>
+</div>
+<!-- Row 5 -->
+<div aria-selected="false" class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high/60 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer group" role="option" tabindex="0">
+<div class="flex items-center gap-3 min-w-0">
+<input class="rounded bg-surface-container-highest border-0 accent-primary w-3.5 h-3.5 cursor-pointer" type="checkbox"/>
+<div class="w-8 h-8 rounded-lg bg-[#A259FF]/20 text-[#A259FF] flex items-center justify-center font-headline font-bold text-xs shadow-inner flex-shrink-0">
+                FG
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline font-medium text-xs text-on-surface truncate">
+                  Figma
+                </span>
+<span class="font-mono text-[10px] text-outline truncate">
+                  com.figma.Desktop
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-6 flex-shrink-0">
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-container-low text-outline">
+                App Store
+              </span>
+<div class="flex flex-col items-end w-16">
+<span class="font-mono text-xs text-on-surface">612 MB</span>
+<span class="font-mono text-[10px] text-outline">Today</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Left Pane Summary Footer -->
+<div class="flex items-center justify-between pt-2 px-1 text-[11px] font-mono text-on-surface-variant">
+<span>Selection: 1 app</span>
+<span>Reclaim Potential: 4.20 GB</span>
+</div>
+</section>
+<!-- Right Pane: Removal Plan & Data Boundary Inspector (55%) -->
+<section class="lg:col-span-7 flex flex-col gap-3.5 bg-surface-container-low/90 rounded-xl p-4 shadow-sm backdrop-blur-sm">
+<!-- Inspector Header -->
+<div class="flex flex-col gap-2 pb-3 bg-surface-container/40 p-3 rounded-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-[#31A8FF]/20 text-[#31A8FF] flex items-center justify-center font-headline font-bold text-[11px]">
+                Ps
+              </div>
+<h2 class="font-headline font-bold text-sm text-on-surface">
+                Adobe Photoshop 2024
+              </h2>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">
+                com.adobe.Photoshop
+              </span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-primary/10 text-primary text-[11px] font-mono">
+<span class="material-symbols-outlined text-[13px]">verified_user</span>
+<span>Reversible · Trash Routing</span>
+</div>
+</div>
+<!-- Installation Path Bar -->
+<div class="flex items-center justify-between bg-surface-container-lowest px-2.5 py-1.5 rounded text-xs font-mono">
+<span class="text-on-surface-variant text-[11px] truncate mr-2">
+              /Applications/Adobe Photoshop 2024/Adobe Photoshop 2024.app
+            </span>
+<button class="flex items-center gap-1 text-[10px] text-outline hover:text-on-surface transition-colors flex-shrink-0" title="Copy absolute path">
+<span class="material-symbols-outlined text-[12px]">content_copy</span>
+<span>Copy</span>
+</button>
+</div>
+</div>
+<!-- Section 1: Core Removal Artifacts -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="font-headline text-xs font-semibold text-on-surface uppercase tracking-wide">
+                Target Removal Plan
+              </span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-primary/15 text-primary">
+                3 items · 4.20 GB
+              </span>
+</div>
+<span class="font-mono text-[10px] text-outline">Will be moved to Trash</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<!-- Artifact 1 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-2.5 min-w-0">
+<input checked="" class="rounded bg-surface-container-highest border-0 accent-primary w-3.5 h-3.5 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-medium text-xs text-on-surface">Application Bundle (.app)</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container-high text-on-surface-variant">
+                      Core Binary
+                    </span>
+</div>
+<span class="font-mono text-[10px] text-outline truncate">
+                    /Applications/Adobe Photoshop 2024.app
+                  </span>
+</div>
+</div>
+<span class="font-mono text-xs font-semibold text-on-surface flex-shrink-0 ml-2">
+                3.92 GB
+              </span>
+</div>
+<!-- Artifact 2 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-2.5 min-w-0">
+<input checked="" class="rounded bg-surface-container-highest border-0 accent-primary w-3.5 h-3.5 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-medium text-xs text-on-surface">App Caches &amp; Shader Prewarms</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container-high text-on-surface-variant">
+                      Regenerable
+                    </span>
+</div>
+<span class="font-mono text-[10px] text-outline truncate">
+                    ~/Library/Caches/com.adobe.Photoshop
+                  </span>
+</div>
+</div>
+<span class="font-mono text-xs font-semibold text-on-surface flex-shrink-0 ml-2">
+                280.0 MB
+              </span>
+</div>
+<!-- Artifact 3 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-2.5 min-w-0">
+<input checked="" class="rounded bg-surface-container-highest border-0 accent-primary w-3.5 h-3.5 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-medium text-xs text-on-surface">Bundle Preferences</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container-high text-on-surface-variant">
+                      Configuration
+                    </span>
+</div>
+<span class="font-mono text-[10px] text-outline truncate">
+                    ~/Library/Preferences/com.adobe.Photoshop.plist
+                  </span>
+</div>
+</div>
+<span class="font-mono text-xs font-semibold text-on-surface flex-shrink-0 ml-2">
+                42 KB
+              </span>
+</div>
+</div>
+</div>
+<!-- Section 2: Personal Data Preserved (Safety Guard) -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="font-headline text-xs font-semibold text-on-surface uppercase tracking-wide">
+                Preserved by Default
+              </span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-tertiary/15 text-tertiary-fixed-dim">
+                User-Authored &amp; Shared
+              </span>
+</div>
+<kbd class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-surface-container text-outline">
+              D · Toggle personal data
+            </kbd>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-highest/25 flex items-start gap-2 text-[11px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-tertiary-fixed-dim mt-0.5">shield</span>
+<span>
+              Personal projects, custom brushes, workspaces, and shared Adobe Creative Cloud tokens remain untouched unless explicitly included.
+            </span>
+</div>
+<div class="flex flex-col gap-1.5 opacity-90">
+<!-- Preserved Item 1 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container/60 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2.5 min-w-0">
+<input class="rounded bg-surface-container-highest border-0 accent-primary w-3.5 h-3.5 cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-medium text-xs text-on-surface">User Presets &amp; Workspace Data</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container text-outline">
+                      User Authored
+                    </span>
+</div>
+<span class="font-mono text-[10px] text-outline truncate">
+                    ~/Library/Application Support/Adobe/Adobe Photoshop 2024
+                  </span>
+</div>
+</div>
+<span class="font-mono text-xs text-outline flex-shrink-0 ml-2">
+                1.25 GB
+              </span>
+</div>
+<!-- Preserved Item 2 -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container/60 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2.5 min-w-0">
+<input class="rounded bg-surface-container-highest border-0 opacity-40 w-3.5 h-3.5 cursor-not-allowed" disabled="" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-medium text-xs text-on-surface">Shared Adobe Core Sync Cache</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-secondary-container/40 text-secondary-fixed text-[9px]">
+                      Shared by Illustrator / InDesign (Locked)
+                    </span>
+</div>
+<span class="font-mono text-[10px] text-outline truncate">
+                    ~/Library/Application Support/Adobe/CoreSync
+                  </span>
+</div>
+</div>
+<span class="font-mono text-xs text-outline flex-shrink-0 ml-2">
+                640 MB
+              </span>
+</div>
+</div>
+</div>
+<!-- Section 3: External Configuration References (Read-Only Terminal Callout) -->
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="flex items-center justify-between px-1">
+<span class="font-headline text-xs font-semibold text-on-surface-variant uppercase tracking-wide">
+              Detected External References (Read-Only)
+            </span>
+<span class="font-mono text-[10px] text-outline">Terminal Diagnostics</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg flex flex-col gap-2 font-mono text-[11px] text-on-surface-variant">
+<div class="flex items-start gap-2">
+<span class="text-outline flex-shrink-0">~/.zshrc:48</span>
+<span class="text-on-surface break-all">
+                alias photoshop="/Applications/Adobe\ Photoshop\ 2024/Adobe\ Photoshop\ 2024.app/Contents/MacOS/Adobe\ Photoshop\ 2024"
+              </span>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-outline flex-shrink-0">claude_desktop_config.json:14</span>
+<span class="text-on-surface break-all">
+                "photoshop-cli": { "command": "mo-bridge-ps", "args": ["--listen"] }
+              </span>
+</div>
+<div class="pt-1.5 text-[10px] text-outline flex items-center gap-1.5 font-body">
+<span class="material-symbols-outlined text-[13px] text-primary">info</span>
+<span>Mole scans dotfiles for awareness. External configurations are never altered automatically.</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Quick Keyboard & Status Hints Strip -->
+<div class="flex flex-wrap items-center justify-between px-3 py-2 bg-surface-container-low/60 rounded-lg text-xs font-mono text-outline">
+<div class="flex items-center gap-2">
+<span class="text-primary">$</span>
+<code class="text-on-surface text-[11px]">
+          mo uninstall com.adobe.Photoshop --trash --keep-personal-data --dry-run
+        </code>
+</div>
+<div class="flex items-center gap-4 text-[10px]">
+<span class="flex items-center gap-1">
+<kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface">Space</kbd> Select
+        </span>
+<span class="flex items-center gap-1">
+<kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface">D</kbd> Personal Data
+        </span>
+<span class="flex items-center gap-1">
+<kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface">⌥↵</kbd> Trash Routing
+        </span>
+<span class="flex items-center gap-1">
+<kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface">↵</kbd> Review Uninstall
+        </span>
+</div>
+</div>
+</div>
+</div></main><footer class="fixed bottom-0 left-[210px] right-0 h-8 bg-surface-container-lowest z-40 flex items-center justify-between px-4 text-xs font-mono text-on-surface-variant"><div class="flex items-center gap-2"><span class="text-primary text-[11px]">$</span><code class="text-on-surface text-[11px]">mo status --inspect --telemetry-refresh=1s</code><button class="px-1.5 py-0.5 rounded hover:bg-surface-container text-[10px] text-on-surface-variant hover:text-on-surface">Copy</button></div><div class="flex items-center gap-3 text-[10px] text-outline"><span>esc: cancel</span><span>⌘k: palette</span><span>^r: dry-run</span></div></footer></div></body></html>

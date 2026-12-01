@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Public+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#f1bf5f", "surface": "#101413", "primary": "#97e584", "surface-bright": "#363a39", "surface-container": "#1c201f", "surface-container-highest": "#323634", "tertiary-container": "#dfaf51", "secondary": "#94d1d2", "on-tertiary-fixed": "#271900", "inverse-on-surface": "#2d3130", "on-tertiary-fixed-variant": "#5d4200", "on-secondary": "#003738", "surface-dim": "#101413", "on-tertiary": "#412d00", "surface-tint": "#8cd97a", "secondary-fixed-dim": "#94d1d2", "on-tertiary-container": "#5e4200", "surface-container-high": "#272b2a", "on-primary": "#003a00", "on-surface-variant": "#c0c9b8", "surface-container-low": "#181c1b", "inverse-primary": "#236c1b", "error": "#ffb4ab", "on-secondary-container": "#86c3c4", "on-primary-container": "#015402", "secondary-fixed": "#afeeee", "outline": "#8a9484", "outline-variant": "#40493c", "on-secondary-fixed": "#002020", "primary-container": "#7cc86b", "on-surface": "#e0e3e1", "surface-container-lowest": "#0b0f0e", "inverse-surface": "#e0e3e1", "background": "#101413", "error-container": "#93000a", "surface-variant": "#323634", "tertiary": "#fdca69", "on-error-container": "#ffdad6", "on-background": "#e0e3e1", "primary-fixed": "#a7f693", "on-secondary-fixed-variant": "#024f51", "on-error": "#690005", "on-primary-fixed": "#002200", "primary-fixed-dim": "#8cd97a", "on-primary-fixed-variant": "#005301", "tertiary-fixed": "#ffdea6", "secondary-container": "#065253" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Geist"], "display": ["Geist"], "body": ["Geist"], "label": ["Public Sans"] }, "fontSize": {} } } }</script></head><body class="bg-surface font-body text-on-surface antialiased select-none"><aside class="fixed left-0 top-0 h-full w-[210px] bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="pt-4 px-4 pb-3 flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#ff5f57]/80"></div><div class="w-3 h-3 rounded-full bg-[#febc2e]/80"></div><div class="w-3 h-3 rounded-full bg-[#28c840]/80"></div></div><span class="font-label text-[10px] tracking-wide text-on-surface-variant font-mono">v1.4.2-darwin</span></div><div class="px-4 py-2 flex items-center gap-2.5"><div class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[17px]">terminal</span></div><div class="flex flex-col"><span class="font-headline font-bold text-xs uppercase tracking-wider text-on-surface">Mole</span><span class="text-[9px] text-on-surface-variant tracking-tight font-mono">macOS Companion</span></div></div><div class="mt-3 px-2 flex flex-col gap-4 overflow-y-auto"><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Monitor</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="status" href="#"><span class="material-symbols-outlined text-[15px]">speed</span><span>Status</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="disk-analyze" href="#"><span class="material-symbols-outlined text-[15px]">pie_chart</span><span>Disk Analyze</span></a></nav></div><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Reclaim</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="deep-clean" href="#"><span class="material-symbols-outlined text-[15px]">mop</span><span>Deep Clean</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="uninstall-apps" href="#"><span class="material-symbols-outlined text-[15px]">apps</span><span>Uninstall Apps</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="purge-artifacts" href="#"><span class="material-symbols-outlined text-[15px]">layers_clear</span><span>Purge Artifacts</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="installers" href="#"><span class="material-symbols-outlined text-[15px]">package_2</span><span>Installers</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="app-slim" href="#"><span class="material-symbols-outlined text-[15px]">compress</span><span>App Slim</span></a></nav></div><div class="flex flex-col gap-1"><span class="px-2 font-label text-[9px] font-bold tracking-widest text-outline uppercase">Maintain</span><nav class="flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-primary font-semibold border-l-2 border-primary"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="optimize" href="#"><span class="material-symbols-outlined text-[15px]">tune</span><span>Optimize</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="history" href="#"><span class="material-symbols-outlined text-[15px]">history</span><span>History</span></a></nav></div></div></div><div class="p-3 flex flex-col gap-2.5 bg-surface-container-lowest/60"><div class="px-2 py-1.5 rounded bg-surface-container-high/60 flex flex-col gap-0.5"><span class="font-label text-[9px] text-outline uppercase tracking-wider">Host System</span><span class="font-mono text-[10px] text-on-surface truncate">MacBook Pro · M4 Pro · 32GB</span></div><nav class="flex flex-col" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="flex items-center justify-between px-2 py-1 rounded text-[11px] text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="whitelist" href="#"><span>Protected Whitelist</span><span class="material-symbols-outlined text-[13px] text-primary">verified_user</span></a></nav></div></aside><div class="pl-[210px]"><header class="fixed top-0 left-[210px] right-0 h-14 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-6 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-outline text-[11px] font-mono"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span>DAEMON RUNNING</span></div><div class="flex items-center bg-surface-container-low rounded p-0.5 text-[11px]"><button class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Dry Run</button><button class="px-2 py-0.5 rounded text-on-surface-variant hover:text-on-surface">Execute</button></div></div><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-mono bg-surface-container-low px-2 py-1 rounded"><span class="material-symbols-outlined text-[14px]">delete</span><span>Trash Routing</span></div><button class="w-7 h-7 rounded bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">terminal</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-14 pb-8 bg-surface min-h-[calc(100vh-32px)]"><div class="flex flex-col w-full">
+<!-- Interactive View Container -->
+<div class="flex flex-col w-full px-6 py-4 space-y-3">
+<!-- Top Context & Safety Mode Controller -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-surface-container-low p-3.5 rounded-xl shadow-sm">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">mop</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<h1 class="font-headline font-semibold text-sm tracking-tight text-on-surface truncate">Deep Clean</h1>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-surface-container-highest text-on-surface-variant">Review Scope</span>
+</div>
+<div class="flex items-center gap-2 text-[11px] font-mono text-outline">
+<span>Apple Silicon M4</span>
+<span class="text-surface-bright">•</span>
+<span class="text-on-surface-variant font-medium">219.00 GB Free</span>
+<span class="text-surface-bright">•</span>
+<span class="text-primary font-medium">4.52 GB Reclaimable</span>
+</div>
+</div>
+</div>
+<!-- Segmented Safety Controls and Action Buttons -->
+<div class="flex items-center flex-wrap gap-2.5">
+<!-- Safety Mode Segmented Switch -->
+<div class="flex items-center bg-surface-container-lowest p-1 rounded-lg">
+<button class="flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono font-medium bg-surface-container-high text-primary shadow-sm transition-all" id="btn-dry-run" onclick="setMode('dry')">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>Dry Run (Preview)</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono text-outline hover:text-on-surface transition-colors" id="btn-execute" onclick="setMode('exec')">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Execute Clean</span>
+</button>
+</div>
+<!-- Scope & Safety Pills -->
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-1 rounded bg-surface-container text-[11px] font-mono text-tertiary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[13px]">shield</span>
+<span>Permanent · Review First</span>
+</span>
+<span class="hidden sm:inline-flex items-center px-2 py-1 rounded bg-surface-container-high text-[11px] font-mono text-outline">
+            Root: Skipped (User Scope)
+          </span>
+</div>
+<!-- Action CTAs -->
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-xs font-mono text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>Whitelist (14)</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-fixed-dim text-on-primary font-mono text-xs font-semibold flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[15px]">play_arrow</span>
+<span id="cta-label">Inspect 97 Items (4.52 GB)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dry-Run Terminal Honesty Notice Strip -->
+<div class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-surface-container-low text-xs font-mono text-on-surface-variant" id="notice-banner">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="w-2 h-2 rounded-full bg-tertiary flex-shrink-0"></span>
+<span class="truncate">
+<strong class="text-tertiary font-semibold">Dry-run mode active</strong> — inspecting 97 items across 5 categories. Zero writes committed until execution pass.
+        </span>
+</div>
+<div class="hidden md:flex items-center gap-2 text-[11px] text-outline flex-shrink-0">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-[10px]">Read-only vnode locks</span>
+<span>PID: 88412</span>
+</div>
+</div>
+<!-- Master-Detail Split Workspace (65% Left / 35% Right) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+<!-- Left Pane: Categorized Cleanup Checklist (65%) -->
+<div class="lg:col-span-7 xl:col-span-8 flex flex-col bg-surface-container-low rounded-xl overflow-hidden shadow-sm">
+<!-- Search & Global Filter Bar -->
+<div class="p-3 bg-surface-container flex items-center justify-between gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[15px] text-outline">search</span>
+<input class="w-full bg-surface-container-lowest text-xs font-mono text-on-surface placeholder:text-outline/60 pl-8 pr-10 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary/40 transition-all" placeholder="Filter paths, domains, or categories..." type="text"/>
+<span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-outline px-1.5 py-0.5 bg-surface-container-high rounded">/</span>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button class="px-2.5 py-1.5 rounded bg-surface-container-high text-[11px] font-mono text-on-surface hover:text-primary transition-colors flex items-center gap-1.5" onclick="toggleAllSafe()">
+<span class="material-symbols-outlined text-[13px] text-primary">done_all</span>
+<span>Select Safe</span>
+</button>
+<button class="px-2 py-1.5 rounded bg-surface-container-high text-[11px] font-mono text-outline hover:text-on-surface transition-colors">
+              Collapse
+            </button>
+</div>
+</div>
+<!-- Groups & Items Container -->
+<div class="p-3 flex flex-col space-y-3.5 max-h-[530px] overflow-y-auto">
+<!-- Category Group 1: User Essentials -->
+<div class="flex flex-col space-y-1">
+<div class="flex items-center justify-between px-2 py-1 text-[11px] font-mono text-outline uppercase tracking-wider">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">folder_special</span>
+<span class="font-semibold text-on-surface-variant">User Essentials</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-[10px] text-outline">3 rules</span>
+</div>
+<span class="text-on-surface font-semibold">2.82 GB</span>
+</div>
+<!-- Item: User app cache (ACTIVE / INSPECTED ITEM) -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-high text-on-surface transition-colors cursor-pointer shadow-sm relative overflow-hidden" onclick="selectItem('app-cache')">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex items-center gap-3 min-w-0 pl-1.5">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded cursor-pointer bg-surface-container" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono font-medium text-on-surface truncate">User App Cache</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-primary/10 text-primary">Inspecting</span>
+</div>
+<span class="text-[11px] font-mono text-outline truncate">~/Library/Caches/* (per-app temporary state)</span>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<span class="text-[10px] font-mono text-outline hidden sm:inline">18 items</span>
+<span class="text-xs font-mono font-bold text-primary">2.40 GB</span>
+<span class="material-symbols-outlined text-[16px] text-primary">chevron_right</span>
+</div>
+</div>
+<!-- Item: User app logs -->
+<div class="flex items-center justify-between p-2.5 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0 pl-1.5">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded cursor-pointer bg-surface-container" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono text-on-surface truncate">User App Logs</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-surface-container-high text-outline">&gt;7d aged</span>
+</div>
+<span class="text-[11px] font-mono text-outline truncate">~/Library/Logs/*</span>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<span class="text-[10px] font-mono text-outline hidden sm:inline">7 items</span>
+<span class="text-xs font-mono text-on-surface-variant">12.8 MB</span>
+<span class="material-symbols-outlined text-[16px] text-outline/40">chevron_right</span>
+</div>
+</div>
+<!-- Item: User Trash -->
+<div class="flex items-center justify-between p-2.5 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0 pl-1.5">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded cursor-pointer bg-surface-container" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono text-on-surface truncate">User Trash Bin</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-secondary-container/40 text-secondary">Exclude via Whitelist</span>
+</div>
+<span class="text-[11px] font-mono text-outline truncate">~/.Trash/*</span>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<span class="text-[10px] font-mono text-outline hidden sm:inline">9 items</span>
+<span class="text-xs font-mono text-on-surface-variant">410.0 MB</span>
+<span class="material-symbols-outlined text-[16px] text-outline/40">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Category Group 2: App Caches -->
+<div class="flex flex-col space-y-1">
+<div class="flex items-center justify-between px-2 py-1 text-[11px] font-mono text-outline uppercase tracking-wider">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">widgets</span>
+<span class="font-semibold text-on-surface-variant">App Caches</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-[10px] text-outline">1 rule</span>
+</div>
+<span class="text-on-surface font-semibold">248.5 MB</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0 pl-1.5">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded cursor-pointer bg-surface-container" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-mono text-on-surface truncate">App Store Sandboxed Cache</span>
+<span class="text-[11px] font-mono text-outline truncate">~/Library/Containers/com.apple.appstore/Data/Caches</span>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<span class="text-[10px] font-mono text-outline hidden sm:inline">8 items</span>
+<span class="text-xs font-mono text-on-surface-variant">248.5 MB</span>
+<span class="material-symbols-outlined text-[16px] text-outline/40">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Category Group 3: Browsers -->
+<div class="flex flex-col space-y-1">
+<div class="flex items-center justify-between px-2 py-1 text-[11px] font-mono text-outline uppercase tracking-wider">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">public</span>
+<span class="font-semibold text-on-surface-variant">Web Browsers</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-[10px] text-outline">2 rules</span>
+</div>
+<span class="text-on-surface font-semibold">1.84 GB</span>
+</div>
+<!-- Safari -->
+<div class="flex items-center justify-between p-2.5 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0 pl-1.5">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded cursor-pointer bg-surface-container" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-mono text-on-surface truncate">Safari WebKit Storage &amp; Favicon Caches</span>
+<span class="text-[11px] font-mono text-outline truncate">~/Library/Safari/LocalStorage &amp; Caches</span>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<span class="text-[10px] font-mono text-outline hidden sm:inline">24 items</span>
+<span class="text-xs font-mono text-on-surface-variant">642.1 MB</span>
+<span class="material-symbols-outlined text-[16px] text-outline/40">chevron_right</span>
+</div>
+</div>
+<!-- Chrome -->
+<div class="flex items-center justify-between p-2.5 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0 pl-1.5">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded cursor-pointer bg-surface-container" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-mono text-on-surface truncate">Google Chrome Disk &amp; Media Cache</span>
+<span class="text-[11px] font-mono text-outline truncate">~/Library/Caches/Google/Chrome/Default/Cache</span>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<span class="text-[10px] font-mono text-outline hidden sm:inline">31 items</span>
+<span class="text-xs font-mono text-on-surface-variant">1.20 GB</span>
+<span class="material-symbols-outlined text-[16px] text-outline/40">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Category Group 4: Developer Tools -->
+<div class="flex flex-col space-y-1">
+<div class="flex items-center justify-between px-2 py-1 text-[11px] font-mono text-outline uppercase tracking-wider">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">code</span>
+<span class="font-semibold text-on-surface-variant">Developer Environments</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-[10px] text-outline">2 rules</span>
+</div>
+<span class="text-on-surface font-semibold">384.0 MB</span>
+</div>
+<!-- npm cache -->
+<div class="flex items-center justify-between p-2.5 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0 pl-1.5">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded cursor-pointer bg-surface-container" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-mono text-on-surface truncate">Node Package Manager (_cacache)</span>
+<span class="text-[11px] font-mono text-outline truncate">~/.npm/_cacache/content-v2</span>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<span class="text-[10px] font-mono text-outline hidden sm:inline">11 items</span>
+<span class="text-xs font-mono text-on-surface-variant">384.0 MB</span>
+<span class="material-symbols-outlined text-[16px] text-outline/40">chevron_right</span>
+</div>
+</div>
+<!-- pnpm cache (LOCKED/SKIPPED BADGE) -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-lowest/50 opacity-75 cursor-not-allowed">
+<div class="flex items-center gap-3 min-w-0 pl-1.5">
+<input class="w-3.5 h-3.5 accent-outline rounded cursor-not-allowed opacity-40" disabled="" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono text-outline line-through truncate">PNPM Virtual Store</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-tertiary/15 text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[11px]">lock</span>
+<span>Skipped — pnpm busy</span>
+</span>
+</div>
+<span class="text-[11px] font-mono text-outline/60 truncate">~/Library/pnpm/store/v3 (lockheld by PID 40121)</span>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0 font-mono text-xs text-outline">
+<span class="text-[10px] text-tertiary">PID 40121</span>
+<span>—</span>
+</div>
+</div>
+</div>
+<!-- Category Group 5: Orphaned Leftovers -->
+<div class="flex flex-col space-y-1">
+<div class="flex items-center justify-between px-2 py-1 text-[11px] font-mono text-outline uppercase tracking-wider">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">auto_delete</span>
+<span class="font-semibold text-on-surface-variant">Orphaned Leftovers</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-[10px] text-outline">1 rule</span>
+</div>
+<span class="text-on-surface font-semibold">118.0 MB</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3 min-w-0 pl-1.5">
+<input checked="" class="w-3.5 h-3.5 accent-primary rounded cursor-pointer bg-surface-container" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-mono text-on-surface truncate">Deleted Application Metadata Stubs</span>
+<span class="text-[11px] font-mono text-outline truncate">~/Library/Application Support/Crashpad/completed/*</span>
+</div>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<span class="text-[10px] font-mono text-outline hidden sm:inline">3 items</span>
+<span class="text-xs font-mono text-on-surface-variant">118.0 MB</span>
+<span class="material-symbols-outlined text-[16px] text-outline/40">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Pane: Selected Category Safety Inspector (35%) -->
+<div class="lg:col-span-5 xl:col-span-4 flex flex-col bg-surface-container-low rounded-xl overflow-hidden shadow-sm">
+<!-- Inspector Header -->
+<div class="p-3.5 bg-surface-container flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[12px] text-primary">visibility</span>
+<span>Category Inspector</span>
+</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-primary/10 text-primary font-semibold">18 items · 2.40 GB</span>
+</div>
+<div class="flex items-center justify-between min-w-0">
+<h2 class="text-xs font-mono font-bold text-on-surface truncate">User Essentials · User app cache</h2>
+</div>
+</div>
+<!-- Safety Route Telemetry Card -->
+<div class="p-3 bg-surface-container-lowest/70 m-3 rounded-lg flex flex-col space-y-2 text-[11px] font-mono">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="text-outline">Operation:</span>
+<span class="text-on-surface font-semibold text-right">Permanent purge (Logged)</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="text-outline">Resolved Path:</span>
+<span class="text-primary truncate max-w-[190px] text-right">~/Library/Caches/*</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="text-outline">Risk Classification:</span>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+<span>Low · 100% Regenerable</span>
+</div>
+</div>
+</div>
+<!-- Target Sub-Paths Inspection Table -->
+<div class="px-3 pb-2 flex flex-col space-y-1.5">
+<div class="flex items-center justify-between px-1 text-[10px] font-mono text-outline uppercase tracking-wider">
+<span>Target Subpath</span>
+<span>Allocated Size</span>
+</div>
+<div class="flex flex-col space-y-1.5 max-h-[340px] overflow-y-auto pr-1">
+<!-- Path 1: Spotify -->
+<div class="p-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-on-surface truncate max-w-[190px] font-medium">com.spotify.client/Data</span>
+<span class="text-primary font-bold">842.0 MB</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-outline">
+<span>Accessed 12m ago</span>
+<button class="hover:text-tertiary flex items-center gap-1 transition-colors" onclick="protectPath('com.spotify.client')">
+<span class="material-symbols-outlined text-[12px]">bookmark_add</span>
+<span>Protect</span>
+</button>
+</div>
+</div>
+<!-- Path 2: Slack -->
+<div class="p-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-on-surface truncate max-w-[190px] font-medium">com.tinyspeck.slackmacgap</span>
+<span class="text-primary font-bold">512.0 MB</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-outline">
+<span>Accessed 3h ago</span>
+<button class="hover:text-tertiary flex items-center gap-1 transition-colors" onclick="protectPath('com.tinyspeck.slackmacgap')">
+<span class="material-symbols-outlined text-[12px]">bookmark_add</span>
+<span>Protect</span>
+</button>
+</div>
+</div>
+<!-- Path 3: Docker -->
+<div class="p-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-on-surface truncate max-w-[190px] font-medium">com.docker.docker/build</span>
+<span class="text-primary font-bold">380.0 MB</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-outline">
+<span>Accessed 1d ago</span>
+<button class="hover:text-tertiary flex items-center gap-1 transition-colors" onclick="protectPath('com.docker.docker')">
+<span class="material-symbols-outlined text-[12px]">bookmark_add</span>
+<span>Protect</span>
+</button>
+</div>
+</div>
+<!-- Path 4: Figma -->
+<div class="p-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-on-surface truncate max-w-[190px] font-medium">com.figma.Desktop</span>
+<span class="text-primary font-bold">290.0 MB</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-outline">
+<span>Accessed 4h ago</span>
+<button class="hover:text-tertiary flex items-center gap-1 transition-colors" onclick="protectPath('com.figma.Desktop')">
+<span class="material-symbols-outlined text-[12px]">bookmark_add</span>
+<span>Protect</span>
+</button>
+</div>
+</div>
+<!-- Path 5: Signal -->
+<div class="p-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-on-surface truncate max-w-[190px] font-medium">org.whispersystems.signal</span>
+<span class="text-primary font-bold">184.0 MB</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-outline">
+<span>Accessed 6h ago</span>
+<button class="hover:text-tertiary flex items-center gap-1 transition-colors" onclick="protectPath('org.whispersystems.signal')">
+<span class="material-symbols-outlined text-[12px]">bookmark_add</span>
+<span>Protect</span>
+</button>
+</div>
+</div>
+<!-- Path 6: Google Keystone -->
+<div class="p-2 rounded bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-xs font-mono">
+<span class="text-on-surface truncate max-w-[190px] font-medium">com.google.Keystone</span>
+<span class="text-primary font-bold">94.0 MB</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-outline">
+<span>Accessed 18h ago</span>
+<button class="hover:text-tertiary flex items-center gap-1 transition-colors" onclick="protectPath('com.google.Keystone')">
+<span class="material-symbols-outlined text-[12px]">bookmark_add</span>
+<span>Protect</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Built-in Safety Guardrail Banner -->
+<div class="m-3 p-2.5 rounded-lg bg-surface-container text-[10px] font-mono text-outline flex items-start gap-2">
+<span class="material-symbols-outlined text-[14px] text-primary flex-shrink-0 mt-0.5">verified_user</span>
+<span class="leading-relaxed">
+            Protected: <code class="text-on-surface">/System</code>, <code class="text-on-surface">com.apple.*</code>, active PowerLog DBs, and Git worktrees under Mole Safety Kernel v4.
+          </span>
+</div>
+</div>
+</div>
+<!-- Projected Impact & Visual Disk Bar -->
+<div class="bg-surface-container-low rounded-xl p-3.5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-3 w-full md:w-auto">
+<div class="w-2.5 h-10 rounded-full bg-primary flex-shrink-0"></div>
+<div class="flex flex-col">
+<span class="text-[11px] font-mono text-outline uppercase tracking-wider">Projected Disk Differential</span>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono text-on-surface">219.00 GB</span>
+<span class="material-symbols-outlined text-[14px] text-primary">arrow_forward</span>
+<span class="text-xs font-mono font-bold text-primary">223.52 GB Available</span>
+<span class="text-[11px] font-mono text-primary font-semibold">(+4.52 GB)</span>
+</div>
+</div>
+</div>
+<!-- Segmented Space Allocation Graphic -->
+<div class="w-full md:w-96 flex flex-col space-y-1.5">
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="bg-on-surface-variant/40 h-full" style="width: 58%;" title="Used System &amp; Data"></div>
+<div class="bg-primary h-full animate-pulse" style="width: 14%;" title="Reclaimable Space (4.52 GB)"></div>
+<div class="bg-surface-container h-full" style="width: 28%;" title="Free Space"></div>
+</div>
+<div class="flex justify-between text-[10px] font-mono text-outline">
+<span>APFS Data Container</span>
+<span class="text-primary font-medium">97 items ready to purge</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Inline Micro-Interactions Client Script -->
+<script>
+    let currentMode = 'dry';
+
+    function setMode(mode) {
+      currentMode = mode;
+      const btnDry = document.getElementById('btn-dry-run');
+      const btnExec = document.getElementById('btn-execute');
+      const cta = document.getElementById('cta-label');
+      const banner = document.getElementById('notice-banner');
+
+      if (mode === 'dry') {
+        btnDry.className = "flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono font-medium bg-surface-container-high text-primary shadow-sm transition-all";
+        btnDry.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span><span>Dry Run (Preview)</span>`;
+        btnExec.className = "flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono text-outline hover:text-on-surface transition-colors";
+        btnExec.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-outline"></span><span>Execute Clean</span>`;
+        cta.textContent = "Inspect 97 Items (4.52 GB)";
+        banner.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-tertiary flex-shrink-0"></span>
+            <span class="truncate"><strong class="text-tertiary font-semibold">Dry-run mode active</strong> — inspecting 97 items across 5 categories. Zero writes committed until execution pass.</span>
+          </div>
+          <div class="hidden md:flex items-center gap-2 text-[11px] text-outline flex-shrink-0">
+            <span class="px-1.5 py-0.5 rounded bg-surface-container text-[10px]">Read-only vnode locks</span>
+            <span>PID: 88412</span>
+          </div>
+        `;
+      } else {
+        btnExec.className = "flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono font-medium bg-error/20 text-error shadow-sm transition-all";
+        btnExec.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-error"></span><span>Execute Clean</span>`;
+        btnDry.className = "flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono text-outline hover:text-on-surface transition-colors";
+        btnDry.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-outline"></span><span>Dry Run (Preview)</span>`;
+        cta.textContent = "Commit Purge (4.52 GB)";
+        banner.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0 text-error">
+            <span class="w-2 h-2 rounded-full bg-error animate-ping flex-shrink-0"></span>
+            <span class="truncate"><strong class="font-bold">EXECUTION ARMED:</strong> You are about to permanently delete 97 items. Files not in whitelist will be unlinked.</span>
+          </div>
+          <div class="hidden md:flex items-center gap-2 text-[11px] text-outline flex-shrink-0">
+            <span class="px-1.5 py-0.5 rounded bg-surface-container text-error text-[10px]">Unlink enabled</span>
+          </div>
+        `;
+      }
+    }
+
+    function toggleAllSafe() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]:not(:disabled)');
+      const allChecked = Array.from(checkboxes).every(c => c.checked);
+      checkboxes.forEach(c => c.checked = !allChecked);
+    }
+
+    function protectPath(domain) {
+      alert(`Rule registered: Added "${domain}" to /Library/Application Support/Mole/whitelist.json`);
+    }
+
+    function selectItem(name) {
+      // Micro-selection visual feedback hook
+      console.log('Selected inspector for:', name);
+    }
+  </script>
+</div></main><footer class="fixed bottom-0 left-[210px] right-0 h-8 bg-surface-container-lowest z-40 flex items-center justify-between px-4 text-xs font-mono text-on-surface-variant"><div class="flex items-center gap-2"><span class="text-primary text-[11px]">$</span><code class="text-on-surface text-[11px]">mo status --inspect --telemetry-refresh=1s</code><button class="px-1.5 py-0.5 rounded hover:bg-surface-container text-[10px] text-on-surface-variant hover:text-on-surface">Copy</button></div><div class="flex items-center gap-3 text-[10px] text-outline"><span>esc: cancel</span><span>⌘k: palette</span><span>^r: dry-run</span></div></footer></div></body></html>

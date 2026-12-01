@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mole for macOS — 双语交互可用性原型 (UX Refined)</title>
+<style>
+  :root {
+    --bg-canvas: #0E1211;
+    --bg-surface: #151B19;
+    --bg-elevated: #1B2320;
+    --bg-well: #101513;
+    --border-hairline: #242E2A;
+    --border-active: #32423B;
+    --text-primary: #F2EFE9;
+    --text-secondary: #9AA6A0;
+    --text-muted: #67746E;
+    --accent-mint: #7CC86B;
+    --accent-mint-soft: rgba(124, 200, 107, 0.12);
+    --accent-mint-border: rgba(124, 200, 107, 0.34);
+    --warn-amber: #E0B052;
+    --warn-amber-soft: rgba(224, 176, 82, 0.12);
+    --trash-teal: #6BA8A9;
+    --trash-teal-soft: rgba(107, 168, 169, 0.14);
+    --danger-coral: #DC6868;
+    --danger-coral-soft: rgba(220, 104, 104, 0.15);
+    --font-sans: "Geist", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", "Geist Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; background: #080A09; color: var(--text-primary);
+    font-family: var(--font-sans); font-size: 13px; line-height: 1.52;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+
+  .window {
+    width: 1300px; max-width: 100%; height: 840px; max-height: calc(100vh - 32px);
+    background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 12px;
+    display: grid; grid-template-columns: 216px 1fr; grid-template-rows: 38px 1fr 32px;
+    overflow: hidden; position: relative; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+  }
+
+  /* Clean Top Chrome */
+  .chrome {
+    grid-column: 1 / 3; grid-row: 1 / 2; background: #111614;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px; user-select: none;
+  }
+  .chrome-left, .chrome-right { display: flex; align-items: center; gap: 10px; }
+  .traffic-lights { display: flex; gap: 7px; margin-right: 4px; }
+  .tl { width: 11px; height: 11px; border-radius: 50%; }
+  .tl.r { background: #C25A55; } .tl.y { background: #C99A44; } .tl.g { background: #5B9F53; }
+
+  .lang-switch {
+    display: inline-flex; background: var(--bg-well); border: 1px solid var(--border-hairline);
+    border-radius: 5px; padding: 2px;
+  }
+  .lang-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    font-family: var(--font-sans); font-size: 11px; font-weight: 500;
+    padding: 1.5px 8px; border-radius: 3px; cursor: pointer; white-space: nowrap;
+  }
+  .lang-btn.active { background: var(--accent-mint); color: #0E1211; font-weight: 600; }
+
+  /* Sidebar (No Bilingual Stuttering) */
+  .sidebar {
+    grid-column: 1 / 2; grid-row: 2 / 3; background: var(--bg-surface);
+    border-right: 1px solid var(--border-hairline);
+    display: flex; flex-direction: column; padding: 12px 10px; user-select: none; overflow-y: auto;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 9px; padding: 2px 8px 11px;
+    border-bottom: 1px solid var(--border-hairline); margin-bottom: 10px;
+  }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--text-primary);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+  .brand-sub { font-size: 10.5px; color: var(--text-muted); }
+
+  .nav-group { margin-bottom: 11px; }
+  .nav-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted); padding: 0 10px 4px; }
+  .nav-item {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 6.5px 10px; border: none; background: transparent; color: var(--text-secondary);
+    font-family: var(--font-sans); font-size: 12.5px; border-radius: 6px; cursor: pointer;
+    position: relative; text-align: left; transition: background 130ms var(--ease), color 130ms var(--ease);
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.03); color: var(--text-primary); }
+  .nav-item.active { background: var(--bg-elevated); color: var(--text-primary); font-weight: 500; }
+  .nav-item.active::before {
+    content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--accent-mint);
+  }
+  .nav-left { display: flex; align-items: center; gap: 8px; }
+  .nav-glyph { font-family: var(--font-mono); font-size: 12px; width: 14px; text-align: center; color: var(--text-muted); }
+  .nav-item.active .nav-glyph, .nav-item.active .nav-badge { color: var(--accent-mint); }
+  .nav-badge { font-family: var(--font-mono); font-size: 10.5px; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+
+  .sidebar-footer {
+    margin-top: auto; padding: 10px 8px 2px; border-top: 1px solid var(--border-hairline);
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .host-chip { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); }
+  .host-sub { font-size: 10.5px; color: var(--text-muted); }
+
+  /* Main Workspace */
+  .main { grid-column: 2 / 3; grid-row: 2 / 3; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Single-Row Uncluttered Header */
+  .topbar {
+    height: 50px; padding: 0 20px; border-bottom: 1px solid var(--border-hairline);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .view-title { font-size: 15.5px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+
+  .workspace { flex: 1; display: none; flex-direction: column; overflow: hidden; }
+  .workspace.active { display: flex; }
+  .ws-scroll { flex: 1; overflow-y: auto; padding: 15px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+  /* Bottom Sticky Action & Space-Delta Dock (Fitts's Law) */
+  .action-dock {
+    flex-shrink: 0; padding: 10px 20px; background: #121816;
+    border-top: 1px solid var(--border-hairline);
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .dock-left { display: flex; align-items: center; gap: 12px; font-size: 12.5px; }
+  .dock-right { display: flex; align-items: center; gap: 10px; }
+
+  /* Reusable Controls */
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px;
+    border-radius: 4px; font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums;
+    border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .pill.mint { background: var(--accent-mint-soft); border-color: var(--accent-mint-border); color: var(--accent-mint); }
+  .pill.amber { background: var(--warn-amber-soft); border-color: rgba(224,176,82,0.32); color: var(--warn-amber); }
+  .pill.teal { background: var(--trash-teal-soft); border-color: rgba(107,168,169,0.34); color: var(--trash-teal); }
+  .pill.coral { background: var(--danger-coral-soft); border-color: rgba(220,104,104,0.42); color: #F2A8A8; }
+
+  .dot-live { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--accent-mint); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+  .btn {
+    height: 30px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--border-hairline);
+    background: var(--bg-elevated); color: var(--text-primary);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    transition: transform 120ms var(--ease), border-color 120ms var(--ease), background 120ms var(--ease);
+  }
+  .btn:hover { border-color: var(--border-active); background: #222C28; }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  /* Risk-differentiated CTAs */
+  .btn.cta-trash { background: var(--accent-mint); border-color: var(--accent-mint); color: #0E1211; font-weight: 600; }
+  .btn.cta-trash:hover { background: #8AD279; }
+  .btn.cta-review { background: var(--text-primary); border-color: var(--text-primary); color: #0E1211; font-weight: 600; }
+  .btn.cta-review:hover { background: #FFFFFF; }
+  .btn.cta-permanent { background: rgba(220,104,104,0.22); border-color: var(--danger-coral); color: #F7D8D8; font-weight: 600; }
+  .btn.cta-permanent:hover { background: rgba(220,104,104,0.34); }
+  .btn.sm { height: 25px; padding: 0 9px; font-size: 11.5px; }
+  .btn.link { background: transparent; border-color: transparent; color: var(--accent-mint); padding: 0 4px; height: auto; }
+  .btn.link:hover { text-decoration: underline; background: transparent; }
+
+  .search-input {
+    height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--border-hairline);
+    background: var(--bg-well); color: var(--text-primary); font-family: var(--font-sans); font-size: 12px;
+    width: 220px; outline: none;
+  }
+  .search-input:focus { border-color: var(--border-active); }
+
+  .card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 13px 15px; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .card-title { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
+  .card-glyph { font-family: var(--font-mono); color: var(--accent-mint); }
+
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .muted { color: var(--text-muted); } .sec { color: var(--text-secondary); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .metric-row { display: grid; grid-template-columns: 74px 1fr 68px; align-items: center; gap: 10px; padding: 3.5px 0; }
+  .metric-label { font-size: 12px; color: var(--text-secondary); }
+  .bar-track { height: 6px; background: var(--bg-well); border: 1px solid #1C2421; border-radius: 3px; overflow: hidden; display: flex; }
+  .bar-fill { height: 100%; background: var(--accent-mint); border-radius: 2px; transition: width 220ms var(--ease); }
+  .bar-fill.amber { background: var(--warn-amber); } .bar-fill.teal { background: var(--trash-teal); } .bar-fill.coral { background: var(--danger-coral); }
+  .metric-val { text-align: right; font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 14px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-hairline); }
+  .kv { display: flex; justify-content: space-between; font-size: 12px; }
+
+  .split { display: grid; grid-template-columns: 1.52fr 1fr; gap: 13px; flex: 1; min-height: 0; }
+  .pane {
+    background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 10px;
+    display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+  }
+  .pane-head {
+    padding: 9px 14px; border-bottom: 1px solid var(--border-hairline);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; font-size: 12.5px;
+  }
+  .pane-body { flex: 1; overflow-y: auto; padding: 4px 0; }
+  .inspector-pad { padding: 13px; display: flex; flex-direction: column; gap: 11px; overflow-y: auto; flex: 1; }
+  .well { background: var(--bg-well); border: 1px solid var(--border-hairline); border-radius: 7px; padding: 9px 11px; }
+
+  .list-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 14px; border-bottom: 1px solid rgba(36,46,42,0.5); cursor: pointer;
+    transition: background 110ms var(--ease);
+  }
+  .list-row:last-child { border-bottom: none; }
+  .list-row:hover { background: rgba(255,255,255,0.025); }
+  .list-row.focused { background: var(--bg-elevated); }
+  .list-row.disabled { cursor: default; opacity: 0.72; }
+  .row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .row-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .row-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-sub { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .chk {
+    width: 15px; height: 15px; border-radius: 4px; border: 1px solid var(--border-active);
+    background: var(--bg-well); display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-family: var(--font-mono); font-size: 10px; color: #0E1211;
+  }
+  .chk.on { background: var(--accent-mint); border-color: var(--accent-mint); font-weight: 700; }
+  .chk.locked { background: var(--bg-well); border-color: var(--border-hairline); color: var(--text-muted); }
+
+  .path-line {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0;
+    border-bottom: 1px solid rgba(36,46,42,0.5); font-family: var(--font-mono); font-size: 11px;
+  }
+  .path-line:last-child { border-bottom: none; }
+
+  .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pipe-step {
+    background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 7px;
+    padding: 7px 10px; font-size: 11.5px; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  }
+  .pipe-num { font-family: var(--font-mono); font-size: 10px; padding: 1px 5px; border-radius: 3px; background: var(--accent-mint-soft); color: var(--accent-mint); font-weight: 600; }
+
+  .mascot-box {
+    font-family: var(--font-mono); font-size: 10px; line-height: 1.15;
+    color: var(--accent-mint); background: var(--bg-well); border: 1px solid var(--border-hairline);
+    border-radius: 6px; padding: 5px 10px; white-space: pre;
+  }
+  .mascot-box.hidden { display: none; }
+
+  /* Single Bottom CLI Mirror Bar */
+  .statusbar {
+    grid-column: 1 / 3; grid-row: 3 / 4; background: var(--bg-well);
+    border-top: 1px solid var(--border-hairline); padding: 0 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);
+  }
+  .cmd-mirror { display: flex; align-items: center; gap: 8px; }
+  .cmd-prompt { color: var(--accent-mint); }
+  .copy-mini {
+    border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--text-secondary);
+    border-radius: 4px; padding: 1px 6px; font-family: var(--font-sans); font-size: 10.5px; cursor: pointer;
+  }
+  .kbd {
+    display: inline-block; padding: 0 4px; border: 1px solid var(--border-hairline); border-radius: 3px;
+    background: var(--bg-surface); color: var(--text-primary); font-family: var(--font-mono); font-size: 10px;
+  }
+
+  /* Confirmation + Live Progress Modal */
+  .modal-backdrop {
+    position: absolute; inset: 0; background: rgba(8,10,9,0.8); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 730px; max-width: 100%; background: var(--bg-surface);
+    border: 1px solid var(--border-active); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 28px 80px rgba(0,0,0,0.72);
+  }
+  .modal-head {
+    padding: 14px 18px; border-bottom: 1px solid var(--border-hairline);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .impact-box { background: var(--bg-well); border: 1px solid var(--border-hairline); border-radius: 7px; padding: 10px 12px; }
+  .touchid-card {
+    background: rgba(124,200,107,0.06); border: 1px solid var(--accent-mint-border);
+    border-radius: 8px; padding: 11px 13px; display: flex; gap: 12px; align-items: flex-start;
+  }
+  .touchid-icon {
+    width: 32px; height: 32px; border-radius: 7px; background: var(--accent-mint-soft);
+    border: 1px solid var(--accent-mint-border); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-family: var(--font-mono); color: var(--accent-mint); font-weight: 700;
+  }
+  .modal-foot {
+    padding: 12px 18px; border-top: 1px solid var(--border-hairline); background: var(--bg-well);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="window">
+    <!-- Top Chrome -->
+    <div class="chrome">
+      <div class="chrome-left">
+        <div class="traffic-lights"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span></div>
+        <span class="mono muted" style="font-size:11px;">v1.75.0</span>
+        <span class="pill mint"><span class="dot-live"></span><span data-i18n="runtime_pill">按需运行</span></span>
+      </div>
+      <div class="chrome-right">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="zh">中文</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <span class="pill" id="wl-count-pill">白名单 14</span>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 64 64" fill="none">
+            <path d="M12 28c0-3 4-4 7-6 5-5 11-9 18-8 9 1 18 7 20 18 1 4 0 8 4 10-2 3-7 3-11 2-2 1-5 1-8 1H22c-1-3 0-5 2-7-4 2-8 5-12 7 2-4 5-7 8-9-4 1-7 3-10 4 2-3 5-6 8-7-4-2-6-3-6-5z" fill="#26190E"/>
+            <circle cx="22" cy="24" r="2.2" fill="#F2EFE9"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Mole</div>
+          <div class="brand-sub" data-i18n="brand_sub">macOS 维护工具箱</div>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label" data-i18n="grp_monitor">监控</div>
+        <button class="nav-item active" data-view="status"><span class="nav-left"><span class="nav-glyph">◉</span><span data-i18n="nav_status">实时监控</span></span><span class="nav-badge">92</span></button>
+        <button class="nav-item" data-view="analyze"><span class="nav-left"><span class="nav-glyph">▥</span><span data-i18n="nav_analyze">磁盘分析</span></span><span class="nav-badge">302G</span></button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label" data-i18n="grp_reclaim">空间回收</div>
+        <button class="nav-item" data-view="clean"><span class="nav-left"><span class="nav-glyph">✦</span><span data-i18n="nav_clean">深度清理</span></span><span class="nav-badge" id="nav-clean-badge">4.52G</span></button>
+        <button class="nav-item" data-view="uninstall"><span class="nav-left"><span class="nav-glyph">◫</span><span data-i18n="nav_uninstall">应用卸载</span></span><span class="nav-badge">42</span></button>
+        <button class="nav-item" data-view="purge"><span class="nav-left"><span class="nav-glyph">⌘</span><span data-i18n="nav_purge">项目清理</span></span><span class="nav-badge">6.00G</span></button>
+        <button class="nav-item" data-view="installer"><span class="nav-left"><span class="nav-glyph">▣</span><span data-i18n="nav_installer">安装包清理</span></span><span class="nav-badge">3.83G</span></button>
+        <button class="nav-item" data-view="slim"><span class="nav-left"><span class="nav-glyph">◈</span><span data-i18n="nav_slim">应用瘦身</span></span><span class="nav-badge">1.10G</span></button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label" data-i18n="grp_maintain">系统维护</div>
+        <button class="nav-item" data-view="optimize"><span class="nav-left"><span class="nav-glyph">⚙</span><span data-i18n="nav_optimize">系统优化与日志</span></span><span class="nav-badge">log</span></button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="host-chip">MacBook Pro · M4 Pro</div>
+        <div class="host-sub" data-i18n="host_sub">32 GB · APFS · Touch ID 已就绪</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Single-Row Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="view-title" id="top-title">实时监控</h1>
+          <span class="pill mint" id="top-pill">综合健康度 92 · 良好</span>
+        </div>
+        <div class="topbar-right" id="top-actions"></div>
+      </header>
+
+      <!-- 1. STATUS (With Contextual Action Jumps!) -->
+      <section class="workspace active" id="view-status">
+        <div class="ws-scroll">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="pill">macOS 26 · Apple Silicon</span>
+              <span class="pill" data-i18n="uptime">运行 6天 14小时</span>
+              <button class="btn sm" onclick="switchView('clean')" data-i18n="jump_clean">发现 4.52 GB 可清理缓存 →</button>
+              <button class="btn sm" onclick="switchView('analyze')" data-i18n="jump_analyze">查看磁盘占用 →</button>
+            </div>
+            <div class="mascot-box" id="mascot-widget">     /\_/\   (mo)
+ ___/ o o \  v1.75
+/___   =-= / [healthy]
+\____)-m-m)</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span class="card-glyph">◉</span><span data-i18n="cpu_title">处理器 CPU</span></div><span class="mono sec" style="font-size:11px;" data-i18n="cpu_load">0.82 / 1.05 / 1.23 (8 核)</span></div>
+              <div class="metric-row"><span class="metric-label" data-i18n="total">总占用</span><div class="bar-track"><div class="bar-fill" style="width:45.2%"></div></div><span class="metric-val">45.2%</span></div>
+              <div class="metric-row"><span class="metric-label">Core 1</span><div class="bar-track"><div class="bar-fill amber" style="width:78.3%"></div></div><span class="metric-val">78.3%</span></div>
+              <div class="metric-row"><span class="metric-label">Core 2</span><div class="bar-track"><div class="bar-fill" style="width:62.1%"></div></div><span class="metric-val">62.1%</span></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span class="card-glyph">◫</span><span data-i18n="mem_title">统一内存</span></div><span class="pill mint" data-i18n="mem_ok">压力正常</span></div>
+              <div class="metric-row"><span class="metric-label" data-i18n="used">已占用</span><div class="bar-track"><div class="bar-fill" style="width:39%"></div><div class="bar-fill teal" style="width:12%"></div><div class="bar-fill amber" style="width:7.4%"></div></div><span class="metric-val">58.4%</span></div>
+              <div class="kv-grid"><div class="kv"><span class="sec" data-i18n="allocated">已分配</span><span class="mono">18.7 / 32.0 GB</span></div><div class="kv"><span class="sec" data-i18n="avail">可用</span><span class="mono">13.3 GB</span></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span class="card-glyph">▥</span><span data-i18n="disk_title">APFS 磁盘与读写</span></div><span class="pill mint" data-i18n="smart_ok">SMART 正常</span></div>
+              <div class="metric-row"><span class="metric-label">APFS</span><div class="bar-track"><div class="bar-fill" style="width:67.2%"></div></div><span class="metric-val">67.2%</span></div>
+              <div class="kv-grid"><div class="kv"><span class="sec" data-i18n="free_space">剩余空间</span><span class="mono" style="color:var(--accent-mint)" id="status-free-gb">219.0 GB</span></div><div class="kv"><span class="sec">R / W</span><span class="mono">2.1 / 18.3 MB/s</span></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span class="card-glyph">◪</span><span data-i18n="power_title">电池与温控</span></div><span class="mono sec" style="font-size:11px;">100% · 423 cyc</span></div>
+              <div class="metric-row"><span class="metric-label" data-i18n="battery">电量</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="metric-val">100%</span></div>
+              <div class="kv-grid"><div class="kv"><span class="sec">SoC</span><span class="mono">58 °C</span></div><div class="kv"><span class="sec" data-i18n="fan">风扇</span><span class="mono">1,200 RPM</span></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span class="card-glyph">⇅</span><span data-i18n="net_title">网络流量</span></div><span class="pill teal" data-i18n="tunnel">utun4 · 隧道去重</span></div>
+              <div class="kv-grid" style="margin-top:0;padding-top:0;border-top:none;">
+                <div class="kv"><span class="sec" data-i18n="down">下行</span><span class="mono" style="color:var(--accent-mint)">0.54 MB/s</span></div>
+                <div class="kv"><span class="sec" data-i18n="up">上行</span><span class="mono">0.02 MB/s</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span class="card-glyph">❊</span><span data-i18n="proc_title">活跃进程与诊断</span></div><span class="pill amber" data-i18n="zombies">僵尸进程 3 · 只读</span></div>
+              <div class="metric-row"><span class="metric-label">Code</span><div class="bar-track"><div class="bar-fill" style="width:42.1%"></div></div><span class="metric-val">42.1%</span></div>
+              <div class="metric-row"><span class="metric-label">Chrome</span><div class="bar-track"><div class="bar-fill" style="width:28.3%"></div></div><span class="metric-val">28.3%</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DEEP CLEAN (Live Checkboxes + Live Whitelist + Receipt State!) -->
+      <section class="workspace" id="view-clean">
+        <div class="ws-scroll" id="clean-list-stage">
+          <div class="split">
+            <div class="pane">
+              <div class="pane-head">
+                <span data-i18n="clean_pick_hint">勾选即预览，确认前不会改动任何文件</span>
+                <input class="search-input" id="clean-search" placeholder="筛选类别或路径..." />
+              </div>
+              <div class="pane-body" id="clean-rows"></div>
+            </div>
+            <div class="pane">
+              <div class="pane-head"><span id="clean-insp-title">路径审阅</span><span class="pill mint" data-i18n="verified_safe">校验安全</span></div>
+              <div class="inspector-pad" id="clean-insp-body"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post-Run Honest Receipt Stage (Toggled after Execution!) -->
+        <div class="ws-scroll" id="clean-receipt-stage" style="display:none;">
+          <div class="card" style="border-color:var(--accent-mint-border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div>
+                <strong style="font-size:15px;color:var(--accent-mint);" data-i18n="rcpt_done">清理已完成 · 0 失败</strong>
+                <span class="mono muted" style="font-size:11px;margin-left:10px;" id="rcpt-run-meta">run_88412 · operations.log</span>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn sm" onclick="switchView('optimize')" data-i18n="view_audit_btn">查看审计日志</button>
+                <button class="btn sm" onclick="resetCleanStage()" data-i18n="back_scan_btn">返回扫描列表</button>
+              </div>
+            </div>
+            <div class="impact-grid">
+              <div class="impact-box"><div class="sec" style="font-size:11px;" data-i18n="rcpt_freed_lbl">实际释放空间</div><div class="mono" style="font-size:18px;font-weight:600;color:var(--accent-mint);" id="rcpt-freed">4.52 GB</div></div>
+              <div class="impact-box"><div class="sec" style="font-size:11px;" data-i18n="rcpt_free_lbl">当前可用空间</div><div class="mono" style="font-size:18px;font-weight:600;" id="rcpt-newfree">223.5 GB</div></div>
+              <div class="impact-box"><div class="sec" style="font-size:11px;" data-i18n="rcpt_skip_lbl">保护与跳过</div><div class="mono" style="font-size:14px;font-weight:600;color:var(--warn-amber);" id="rcpt-skip">1 项占用跳过</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span data-i18n="next_purge_hint">发现 6.00 GB 超过 7 天未活跃的项目构建产物（node_modules / target）</span>
+              <button class="btn sm" onclick="switchView('purge')" data-i18n="go_purge">前往项目清理 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Sticky Action Dock (Fitts's Law) -->
+        <div class="action-dock" id="clean-dock">
+          <div class="dock-left">
+            <span id="clean-dock-summary">已选 5 项 · <strong class="mono" style="color:var(--accent-mint)">4.52 GB</strong></span>
+            <span class="mono muted" id="clean-dock-delta">剩余空间 219.0 → 223.5 GB</span>
+          </div>
+          <div class="dock-right">
+            <span class="pill coral" data-i18n="perm_badge">永久删除 · 不可从废纸篓恢复</span>
+            <button class="btn cta-review" id="btn-clean-review">下一步：审阅清理清单 (4.52 GB) →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ANALYZE -->
+      <section class="workspace" id="view-analyze">
+        <div class="ws-scroll">
+          <div class="split">
+            <div class="pane">
+              <div class="pane-head"><span data-i18n="analyze_rank">目录空间占用排序 (157.5 GB)</span><span class="pill mint" data-i18n="apfs_clone">APFS 克隆体仅计一次</span></div>
+              <div class="pane-body">
+                <div class="list-row"><div class="row-left"><span class="chk"></span><span class="mono muted">01</span><span class="row-title">Home (~)</span></div><span class="mono">75.4 GB (47.9%)</span></div>
+                <div class="list-row"><div class="row-left"><span class="chk"></span><span class="mono muted">02</span><span class="row-title">User Library (~/Library)</span></div><span class="mono">34.6 GB (22.0%)</span></div>
+                <div class="list-row"><div class="row-left"><span class="chk locked">–</span><span class="row-title">System Library <span class="pill amber" style="height:18px;font-size:10px;margin-left:6px;">Partial (+)</span></span></div><span class="mono">16.9 GB+</span></div>
+                <div class="list-row focused"><div class="row-left"><span class="chk on">✓</span><span class="mono muted">04</span><span class="row-title">Old Downloads (90d+)</span></div><span class="mono" style="color:var(--accent-mint)">8.20 GB</span></div>
+              </div>
+            </div>
+            <div class="pane">
+              <div class="pane-head"><span data-i18n="largest_files">最大单文件</span><span class="pill teal" data-i18n="trash_badge">移入废纸篓 · 可恢复</span></div>
+              <div class="inspector-pad">
+                <div class="well">
+                  <div class="path-line"><span>backup-2026.zip</span><span class="mono">8.79 GB</span></div>
+                  <div class="path-line"><span>xcode-sim-runtime.dmg</span><span class="mono">5.12 GB</span></div>
+                  <div class="path-line"><span>training-set.parquet</span><span class="mono">2.41 GB</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-dock">
+          <div class="dock-left"><span data-i18n="analyze_sel">已标记 1 项 · </span><strong class="mono" style="color:var(--accent-mint)">8.20 GB</strong></div>
+          <div class="dock-right"><span class="pill teal" data-i18n="trash_badge">移入废纸篓 · 可恢复</span><button class="btn cta-trash" data-i18n="move_trash_btn">移入废纸篓 (8.20 GB)</button></div>
+        </div>
+      </section>
+
+      <!-- 4. UNINSTALL -->
+      <section class="workspace" id="view-uninstall">
+        <div class="ws-scroll">
+          <div class="split">
+            <div class="pane">
+              <div class="pane-head"><span data-i18n="uninst_head">已安装应用 (42)</span><span class="mono muted" style="font-size:11px;">Size Desc</span></div>
+              <div class="pane-body">
+                <div class="list-row focused"><div class="row-left"><span class="chk on">✓</span><div><div class="row-title">Adobe Photoshop 2024</div><div class="row-sub">com.adobe.Photoshop · 2mo ago</div></div></div><span class="mono">4.20 GB</span></div>
+                <div class="list-row"><div class="row-left"><span class="chk"></span><div><div class="row-title">Premiere Pro</div><div class="row-sub">com.adobe.PremierePro · 2w ago</div></div></div><span class="mono">3.40 GB</span></div>
+                <div class="list-row"><div class="row-left"><span class="chk"></span><div><div class="row-title">IntelliJ IDEA</div><div class="row-sub">Homebrew Cask · 3d ago</div></div></div><span class="mono">2.80 GB</span></div>
+              </div>
+            </div>
+            <div class="pane">
+              <div class="pane-head"><span>Adobe Photoshop 2024</span><button class="btn sm" id="btn-pd"><span class="kbd">D</span> <span data-i18n="toggle_pd">切换个人数据</span></button></div>
+              <div class="inspector-pad">
+                <div class="well">
+                  <div class="path-line"><span>✓ /Applications/Adobe Photoshop 2024/...app</span><span class="mono">3.92 GB</span></div>
+                  <div class="path-line"><span>✓ ~/Library/Caches/com.adobe.Photoshop</span><span class="mono">280 MB</span></div>
+                </div>
+                <div class="well"><div class="path-line"><span id="pd-text">○ ~/Library/Application Support/Adobe/Photoshop 2024</span><span class="pill" id="pd-badge" data-i18n="kept_default">默认保留</span></div></div>
+                <div class="well"><div style="font-size:11.5px;color:var(--text-secondary);" data-i18n="dotfile_note">检测到 ~/.zshrc:48 引用（仅只读提示，绝不修改配置文件）</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-dock">
+          <div class="dock-left"><span data-i18n="uninst_sel">已选 1 个应用 · </span><strong class="mono" style="color:var(--accent-mint)">4.20 GB</strong></div>
+          <div class="dock-right"><span class="pill teal" data-i18n="trash_badge">移入废纸篓 · 可恢复</span><button class="btn cta-trash" data-i18n="btn_uninst">审阅并卸载至废纸篓 (4.20 GB) →</button></div>
+        </div>
+      </section>
+
+      <!-- 5. PURGE -->
+      <section class="workspace" id="view-purge">
+        <div class="ws-scroll">
+          <div class="split">
+            <div class="pane">
+              <div class="pane-head"><span data-i18n="purge_head">项目构建产物（&lt;7天活跃默认不选）</span><span class="mono muted" style="font-size:11px;">~/Projects · ~/GitHub</span></div>
+              <div class="pane-body">
+                <div class="list-row focused"><div class="row-left"><span class="chk on">✓</span><div><div class="row-title mono">~/Projects/website/node_modules</div><div class="row-sub">28d idle · Rebuildable</div></div></div><span class="mono">3.80 GB</span></div>
+                <div class="list-row"><div class="row-left"><span class="chk"></span><div><div class="row-title mono">~/Projects/website/dist</div><div class="row-sub">&lt;1d active</div></div></div><div class="row-right"><span class="pill amber">&lt;7d</span><span class="mono">186 MB</span></div></div>
+                <div class="list-row focused"><div class="row-left"><span class="chk on">✓</span><div><div class="row-title mono">~/Projects/rust-app/target</div><div class="row-sub">2mo idle · Cargo build</div></div></div><span class="mono">2.20 GB</span></div>
+              </div>
+            </div>
+            <div class="pane">
+              <div class="pane-head"><span data-i18n="purge_guards">安全保护校验 (5 / 5)</span><span class="pill mint">Verified</span></div>
+              <div class="inspector-pad">
+                <div class="well">
+                  <div class="path-line"><span style="color:var(--accent-mint)" data-i18n="pg_1">✓ 无 Git 跟踪文件</span></div>
+                  <div class="path-line"><span style="color:var(--accent-mint)" data-i18n="pg_2">✓ 无 .pem / .key 部署密钥</span></div>
+                  <div class="path-line"><span style="color:var(--accent-mint)" data-i18n="pg_3">✓ Worktree 目录本体受保护</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-dock">
+          <div class="dock-left"><span data-i18n="purge_sel">已选 2 项构建产物 · </span><strong class="mono" style="color:var(--accent-mint)">6.00 GB</strong></div>
+          <div class="dock-right"><span class="pill coral" data-i18n="perm_badge">永久删除 · 不可从废纸篓恢复</span><button class="btn cta-review" data-i18n="btn_purge">下一步：审阅清理清单 (6.00 GB) →</button></div>
+        </div>
+      </section>
+
+      <!-- 6. INSTALLERS -->
+      <section class="workspace" id="view-installer">
+        <div class="ws-scroll">
+          <div class="split">
+            <div class="pane">
+              <div class="pane-head"><span data-i18n="inst_head">安装包清单 (.dmg / .pkg / .zip)</span><span class="mono muted" style="font-size:11px;">~/Downloads · Homebrew</span></div>
+              <div class="pane-body">
+                <div class="list-row focused"><div class="row-left"><span class="chk on">✓</span><div><div class="row-title mono">Photoshop_2024.dmg</div><div class="row-sub">~/Downloads · 42d ago</div></div></div><span class="mono">1.20 GB</span></div>
+                <div class="list-row focused"><div class="row-left"><span class="chk on">✓</span><div><div class="row-title mono">Illustrator_Setup.pkg</div><div class="row-sub">~/Downloads · 31d ago</div></div></div><span class="mono">920.4 MB</span></div>
+                <div class="list-row focused"><div class="row-left"><span class="chk on">✓</span><div><div class="row-title mono">IntelliJ_IDEA.dmg</div><div class="row-sub">~/Downloads · 18d ago</div></div></div><span class="mono">850.6 MB</span></div>
+                <div class="list-row disabled"><div class="row-left"><span class="chk locked">–</span><div><div class="row-title mono sec">corrupt_installer.zip</div><div class="row-sub">Unreadable archive</div></div></div><span class="pill amber" data-i18n="corrupt_skip">损坏包已跳过</span></div>
+              </div>
+            </div>
+            <div class="pane">
+              <div class="pane-head"><span>Photoshop_2024.dmg</span><span class="pill mint">Inode Verified</span></div>
+              <div class="inspector-pad">
+                <div class="well">
+                  <div class="path-line"><span style="color:var(--accent-mint)" data-i18n="ig_1">✓ 扫描在时间预算内完整结束</span></div>
+                  <div class="path-line"><span style="color:var(--accent-mint)" data-i18n="ig_2">✓ 删除边界二次校验 inode 一致</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-dock">
+          <div class="dock-left"><span data-i18n="inst_sel">已选 5 个安装包 · </span><strong class="mono" style="color:var(--accent-mint)">3.83 GB</strong></div>
+          <div class="dock-right"><span class="pill coral" data-i18n="perm_badge">永久删除 · 不可从废纸篓恢复</span><button class="btn cta-review" data-i18n="btn_inst">下一步：审阅清理清单 (3.83 GB) →</button></div>
+        </div>
+      </section>
+
+      <!-- 7. APP SLIM -->
+      <section class="workspace" id="view-slim">
+        <div class="ws-scroll">
+          <div class="pipeline">
+            <div class="pipe-step"><span class="pipe-num">01</span><span data-i18n="p1">克隆应用副本</span></div>
+            <div class="pipe-step"><span class="pipe-num">02</span><span data-i18n="p2">剥离 x86_64 切片</span></div>
+            <div class="pipe-step"><span class="pipe-num">03</span><span data-i18n="p3">Codesign 验签</span></div>
+            <div class="pipe-step"><span class="pipe-num">04</span><span data-i18n="p4">替换并移原件至废纸篓</span></div>
+          </div>
+          <div class="split">
+            <div class="pane">
+              <div class="pane-head"><span data-i18n="slim_head">通用应用 (Apple Silicon)</span><span class="mono muted" style="font-size:11px;">Developer ID Only</span></div>
+              <div class="pane-body">
+                <div class="list-row focused"><div class="row-left"><span class="chk on">✓</span><div><div class="row-title">Visual Studio Code.app</div><div class="row-sub">Team: UBF8T346G9 · ARM64 + x86_64</div></div></div><span class="mono" style="color:var(--accent-mint)">612 MB Intel</span></div>
+                <div class="list-row focused"><div class="row-left"><span class="chk on">✓</span><div><div class="row-title">OrbStack.app</div><div class="row-sub">Team: 8Z2L6934A7 · ARM64 + x86_64</div></div></div><span class="mono" style="color:var(--accent-mint)">490 MB Intel</span></div>
+                <div class="list-row disabled"><div class="row-left"><span class="chk locked">–</span><div><div class="row-title sec">Xcode.app</div><div class="row-sub">App Store / Apple Native</div></div></div><span class="pill" data-i18n="protected_tag">受保护</span></div>
+              </div>
+            </div>
+            <div class="pane">
+              <div class="pane-head"><span>Visual Studio Code.app</span><span class="pill mint">52.7% Intel</span></div>
+              <div class="inspector-pad">
+                <div class="well">
+                  <div class="bar-track" style="height:9px;margin-bottom:7px;"><div class="bar-fill" style="width:47.3%"></div><div class="bar-fill coral" style="width:52.7%"></div></div>
+                  <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;"><span style="color:var(--accent-mint)">ARM64: 548 MB</span><span style="color:var(--danger-coral)">x86_64: 612 MB</span></div>
+                </div>
+                <div class="well" style="font-size:12px;color:var(--text-secondary);" data-i18n="slim_note">所有瘦身均在克隆副本上完成，通过 codesign 与 Gatekeeper 后才替换，原应用自动移入废纸篓。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-dock">
+          <div class="dock-left"><span data-i18n="slim_sel">已选 2 个通用应用 · </span><strong class="mono" style="color:var(--accent-mint)">1.10 GB Intel</strong></div>
+          <div class="dock-right"><span class="pill teal" data-i18n="trash_badge">原应用移入废纸篓 · 可恢复</span><button class="btn cta-trash" data-i18n="btn_slim">审阅并瘦身 2 个应用 (1.10 GB) →</button></div>
+        </div>
+      </section>
+
+      <!-- 8. OPTIMIZE & HISTORY -->
+      <section class="workspace" id="view-optimize">
+        <div class="ws-scroll">
+          <div class="split">
+            <div class="pane">
+              <div class="pane-head"><span data-i18n="opt_tasks">有界系统维护任务</span><span class="pill mint">0 Bottlenecks</span></div>
+              <div class="pane-body">
+                <div class="list-row"><div class="row-left"><span class="chk on">✓</span><div><div class="row-title">QuickLook &amp; Icon Cache</div><div class="row-sub">Finder refresh</div></div></div><span class="pill mint">Applied</span></div>
+                <div class="list-row"><div class="row-left"><span class="chk on">✓</span><div><div class="row-title">DNS Resolver Cache</div><div class="row-sub">mDNSResponder</div></div></div><span class="pill">Ready</span></div>
+                <div class="list-row disabled"><div class="row-left"><span class="chk locked">–</span><div><div class="row-title sec">CoreDuet WAL Checkpoint</div><div class="row-sub" data-i18n="close_safari">请先关闭 Safari 再执行</div></div></div><span class="pill amber" data-i18n="skipped_app">已跳过</span></div>
+              </div>
+            </div>
+            <div class="pane">
+              <div class="pane-head"><span data-i18n="audit_ledger">操作审计日志 (operations.log)</span><span class="mono muted" style="font-size:11px;">mo history</span></div>
+              <div class="pane-body" id="history-rows">
+                <div class="list-row focused"><div><div class="row-title"><span class="pill mint" style="margin-right:6px;">clean</span>4.52 GB · 97 items</div><div class="row-sub">Today 14:12 · run_88412 · Permanent</div></div></div>
+                <div class="list-row"><div><div class="row-title"><span class="pill teal" style="margin-right:6px;">uninstall</span>Photoshop 2024 (4.20 GB)</div><div class="row-sub">Yesterday · Moved to Trash</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-dock">
+          <div class="dock-left"><span data-i18n="opt_summary">2 项已应用 · 1 项待执行 · 1 项安全跳过</span></div>
+          <div class="dock-right"><button class="btn cta-trash" data-i18n="btn_opt">执行所选优化项</button></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Single Bottom CLI Mirror Bar -->
+    <footer class="statusbar">
+      <div class="cmd-mirror">
+        <span class="cmd-prompt">$</span>
+        <span id="cli-cmd">mo status --watch --interval 2s</span>
+        <button class="copy-mini" id="btn-copy" data-i18n="copy">复制</button>
+      </div>
+      <div><span class="kbd">K</span> <span data-i18n="hint_mascot">彩蛋</span> · <span class="kbd">Space</span> <span data-i18n="hint_skip">跳过系统级</span> · <span class="kbd">Esc</span> <span data-i18n="hint_esc">关闭</span></div>
+    </footer>
+
+    <!-- Confirmation + Live Progress Modal -->
+    <div class="modal-backdrop" id="confirm-modal">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <strong style="font-size:15px;" id="modal-heading" data-i18n="modal_title">确认永久清理</strong>
+            <span class="pill coral" data-i18n="perm_badge">永久删除 · 不可从废纸篓恢复</span>
+          </div>
+          <button class="btn sm" id="btn-close-modal">Esc</button>
+        </div>
+
+        <!-- Stage A: Confirm -->
+        <div class="modal-body" id="modal-confirm-stage">
+          <div class="impact-grid">
+            <div class="impact-box"><div class="sec" style="font-size:11px;" data-i18n="m_items">待清理项</div><div class="mono" style="font-size:16px;font-weight:600;" id="m-count">97 items</div></div>
+            <div class="impact-box"><div class="sec" style="font-size:11px;" data-i18n="m_reclaim">预计释放</div><div class="mono" style="font-size:16px;font-weight:600;color:var(--accent-mint);" id="m-gb">4.52 GB</div></div>
+            <div class="impact-box"><div class="sec" style="font-size:11px;" data-i18n="m_delta">可用空间</div><div class="mono" style="font-size:14.5px;font-weight:600;" id="m-delta">219.0 → 223.5 GB</div></div>
+          </div>
+          <div class="touchid-card">
+            <div class="touchid-icon">ID</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+                <strong style="font-size:13px;" data-i18n="tid_title">系统级缓存需要管理员权限（可选）</strong>
+                <span class="pill mint">mo touchid</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);" data-i18n="tid_desc">用户态清理无需密码；按 Space 可跳过系统级清理（SYSTEM_CLEAN=false），仅安全清理当前用户目录。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage B: Live Streaming Execution -->
+        <div class="modal-body" id="modal-progress-stage" style="display:none;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+            <strong id="prog-status">正在清理用户应用缓存...</strong>
+            <span class="mono" id="prog-pct">0%</span>
+          </div>
+          <div class="bar-track" style="height:8px;"><div class="bar-fill" id="prog-bar" style="width:0%"></div></div>
+          <div class="well mono" id="prog-log" style="font-size:11px;min-height:84px;color:var(--text-secondary);"></div>
+        </div>
+
+        <div class="modal-foot" id="modal-foot-confirm">
+          <button class="btn" id="btn-cancel-modal"><span data-i18n="m_cancel">返回修改</span> <span class="kbd">Esc</span></button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn" id="btn-skip-sys"><span data-i18n="m_skip_sys">跳过系统级 · 仅清用户态</span> <span class="kbd">Space</span></button>
+            <button class="btn cta-permanent" id="btn-exec-tid"><span data-i18n="m_exec">Touch ID 授权 · 永久清理</span></button>
+          </div>
+        </div>
+        <div class="modal-foot" id="modal-foot-progress" style="display:none;">
+          <span class="mono muted" style="font-size:11px;">operations.log · live stream</span>
+          <button class="btn cta-permanent" id="btn-stop-exec" data-i18n="m_stop">停止后续清理 (Esc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const baseFreeGB = 219.0;
+let currentFreeGB = 219.0;
+let whitelistCount = 14;
+let lang = 'zh';
+let currentView = 'status';
+let mascotVisible = true;
+let includePersonal = false;
+let focusedCleanId = 'caches';
+let execTimer = null;
+
+const cleanItems = [
+  { id:'caches', zh:'用户应用缓存', en:'User App Cache', path:'~/Library/Caches/*', count:18, gb:2.40, checked:true, busy:false, cleaned:false,
+    samples:[{p:'~/Library/Caches/com.spotify.client', s:'842 MB', wl:false},{p:'~/Library/Caches/com.microsoft.VSCode', s:'614 MB', wl:false},{p:'~/Library/Caches/Homebrew/downloads', s:'512 MB', wl:false}] },
+  { id:'logs', zh:'用户应用日志', en:'User App Logs', path:'~/Library/Logs/*', count:7, gb:0.01, checked:true, busy:false, cleaned:false,
+    samples:[{p:'~/Library/Logs/DiagnosticReports/*', s:'12.8 MB', wl:false}] },
+  { id:'browsers', zh:'浏览器缓存 (Safari / Chrome)', en:'Browser Caches (Safari / Chrome)', path:'~/Library/Caches/Google/Chrome/*', count:55, gb:1.84, checked:true, busy:false, cleaned:false,
+    samples:[{p:'~/Library/Caches/Google/Chrome/Default/Cache', s:'1.20 GB', wl:false},{p:'~/Library/Safari/WebKitCache', s:'642 MB', wl:false}] },
+  { id:'npm', zh:'npm 包缓存', en:'npm Cache', path:'~/.npm/_cacache', count:17, gb:0.27, checked:true, busy:false, cleaned:false,
+    samples:[{p:'~/.npm/_cacache/content-v2', s:'276 MB', wl:false}] },
+  { id:'trash', zh:'用户废纸篓 (~/.Trash)', en:'User Trash (~/.Trash)', path:'~/.Trash/*', count:9, gb:0.41, checked:false, busy:false, cleaned:false, warnTrash:true,
+    samples:[{p:'~/.Trash/old-export.mov', s:'310 MB', wl:false},{p:'~/.Trash/draft-assets.zip', s:'100 MB', wl:false}] },
+  { id:'pnpm', zh:'pnpm 存储缓存', en:'pnpm Store Cache', path:'~/.local/share/pnpm/store', count:0, gb:0, checked:false, busy:true, cleaned:false,
+    samples:[{p:'~/.local/share/pnpm/store (PID 4821 占用)', s:'Skipped', wl:true}] }
+];
+
+const dict = {
+  zh: {
+    runtime_pill:'按需运行', brand_sub:'macOS 维护工具箱', grp_monitor:'监控', grp_reclaim:'空间回收', grp_maintain:'系统维护',
+    nav_status:'实时监控', nav_analyze:'磁盘分析', nav_clean:'深度清理', nav_uninstall:'应用卸载', nav_purge:'项目清理', nav_installer:'安装包清理', nav_slim:'应用瘦身', nav_optimize:'系统优化与日志',
+    host_sub:'32 GB · APFS · Touch ID 已就绪', uptime:'运行 6天 14小时', jump_clean:'发现可清理缓存 →', jump_analyze:'查看磁盘占用 →',
+    cpu_title:'处理器 CPU', cpu_load:'0.82 / 1.05 / 1.23 (8 核)', total:'总占用', mem_title:'统一内存', mem_ok:'压力正常', used:'已占用', allocated:'已分配', avail:'可用',
+    disk_title:'APFS 磁盘与读写', smart_ok:'SMART 正常', free_space:'剩余空间', power_title:'电池与温控', battery:'电量', fan:'风扇',
+    net_title:'网络流量', tunnel:'utun4 · 隧道去重', down:'下行', up:'上行', proc_title:'活跃进程与诊断', zombies:'僵尸进程 3 · 只读',
+    clean_pick_hint:'勾选即预览，确认前不改动任何文件', verified_safe:'校验安全', perm_badge:'永久删除 · 不可从废纸篓恢复',
+    rcpt_done:'清理已完成 · 0 失败', view_audit_btn:'查看审计日志', back_scan_btn:'返回扫描列表',
+    rcpt_freed_lbl:'实际释放空间', rcpt_free_lbl:'当前可用空间', rcpt_skip_lbl:'保护与跳过',
+    next_purge_hint:'发现 6.00 GB 超过 7 天未活跃的项目构建产物（node_modules / target）', go_purge:'前往项目清理 →',
+    analyze_rank:'目录空间占用排序 (157.5 GB)', apfs_clone:'APFS 克隆体仅计一次', largest_files:'最大单文件', trash_badge:'移入废纸篓 · 可恢复',
+    analyze_sel:'已标记 1 项 · ', move_trash_btn:'移入废纸篓 (8.20 GB)', uninst_head:'已安装应用 (42)', toggle_pd:'切换个人数据', kept_default:'默认保留',
+    dotfile_note:'检测到 ~/.zshrc:48 引用（仅只读提示，绝不修改配置文件）', uninst_sel:'已选 1 个应用 · ', btn_uninst:'审阅并卸载至废纸篓 (4.20 GB) →',
+    purge_head:'项目构建产物（<7天活跃默认不选）', purge_guards:'安全保护校验 (5 / 5)', pg_1:'✓ 无 Git 跟踪文件', pg_2:'✓ 无 .pem / .key 部署密钥', pg_3:'✓ Worktree 目录本体受保护', purge_sel:'已选 2 项构建产物 · ', btn_purge:'下一步：审阅清理清单 (6.00 GB) →',
+    inst_head:'安装包清单 (.dmg / .pkg / .zip)', corrupt_skip:'损坏包已跳过', ig_1:'✓ 扫描在时间预算内完整结束', ig_2:'✓ 删除边界二次校验 inode 一致', inst_sel:'已选 5 个安装包 · ', btn_inst:'下一步：审阅清理清单 (3.83 GB) →',
+    p1:'克隆应用副本', p2:'剥离 x86_64 切片', p3:'Codesign 验签', p4:'替换并移原件至废纸篓',
+    slim_head:'通用应用 (Apple Silicon)', protected_tag:'受保护', slim_note:'所有瘦身均在克隆副本上完成，通过 codesign 与 Gatekeeper 后才替换，原应用自动移入废纸篓。',
+    slim_sel:'已选 2 个通用应用 · ', btn_slim:'审阅并瘦身 2 个应用 (1.10 GB) →',
+    opt_tasks:'有界系统维护任务', close_safari:'请先关闭 Safari 再执行', skipped_app:'已跳过', audit_ledger:'操作审计日志 (operations.log)',
+    opt_summary:'2 项已应用 · 1 项待执行 · 1 项安全跳过', btn_opt:'执行所选优化项',
+    copy:'复制', hint_mascot:'彩蛋', hint_skip:'跳过系统级', hint_esc:'关闭',
+    modal_title:'确认永久清理', m_items:'待清理项', m_reclaim:'预计释放', m_delta:'可用空间',
+    tid_title:'系统级缓存需要管理员权限（可选）', tid_desc:'用户态清理无需密码；按 Space 可跳过系统级清理（SYSTEM_CLEAN=false），仅安全清理当前用户目录。',
+    m_cancel:'返回修改', m_skip_sys:'跳过系统级 · 仅清用户态', m_exec:'Touch ID 授权 · 永久清理', m_stop:'停止后续清理 (Esc)'
+  },
+  en: {
+    runtime_pill:'On-Demand CLI', brand_sub:'macOS Companion', grp_monitor:'Monitor', grp_reclaim:'Reclaim', grp_maintain:'Maintain',
+    nav_status:'Status', nav_analyze:'Disk Analyze', nav_clean:'Deep Clean', nav_uninstall:'Uninstall Apps', nav_purge:'Purge Artifacts', nav_installer:'Installers', nav_slim:'App Slim', nav_optimize:'Optimize & History',
+    host_sub:'32 GB · APFS · Touch ID Ready', uptime:'Uptime 6d 14h', jump_clean:'Clean reclaimable caches →', jump_analyze:'Analyze disk usage →',
+    cpu_title:'CPU', cpu_load:'0.82 / 1.05 / 1.23 (8 cores)', total:'Total', mem_title:'Unified Memory', mem_ok:'Normal Pressure', used:'Used', allocated:'Allocated', avail:'Available',
+    disk_title:'APFS Storage & I/O', smart_ok:'SMART OK', free_space:'Free Space', power_title:'Power & Thermals', battery:'Battery', fan:'Fan',
+    net_title:'Network', tunnel:'utun4 · Tunnel Dedup', down:'Down', up:'Up', proc_title:'Processes', zombies:'3 Zombies · Read-only',
+    clean_pick_hint:'Selecting items is non-destructive previewing', verified_safe:'Verified Safe', perm_badge:'Permanent Delete · Not in Trash',
+    rcpt_done:'Cleanup Complete · 0 Failures', view_audit_btn:'View Audit Log', back_scan_btn:'Back to List',
+    rcpt_freed_lbl:'Space Freed', rcpt_free_lbl:'Available Disk', rcpt_skip_lbl:'Protected & Skipped',
+    next_purge_hint:'Found 6.00 GB of idle (>7d) project build artifacts (node_modules / target)', go_purge:'Open Purge Artifacts →',
+    analyze_rank:'Ranked Storage Footprint (157.5 GB)', apfs_clone:'APFS Clones Counted Once', largest_files:'Largest Single Files', trash_badge:'Move to Trash · Reversible',
+    analyze_sel:'1 item marked · ', move_trash_btn:'Move to Trash (8.20 GB)', uninst_head:'Installed Apps (42)', toggle_pd:'Toggle Personal Data', kept_default:'Kept by Default',
+    dotfile_note:'Reference found at ~/.zshrc:48 (read-only notice, never edited)', uninst_sel:'1 app selected · ', btn_uninst:'Review & Move to Trash (4.20 GB) →',
+    purge_head:'Project Build Artifacts (<7d unselected by default)', purge_guards:'Safety Guards (5 / 5)', pg_1:'✓ No Git-tracked files inside targets', pg_2:'✓ No .pem / .key deployment keys', pg_3:'✓ Worktree directories preserved', purge_sel:'2 artifacts selected · ', btn_purge:'Next: Review Targets (6.00 GB) →',
+    inst_head:'Discovered Installers (.dmg / .pkg / .zip)', corrupt_skip:'Corrupt Skipped', ig_1:'✓ Scan finished within timeout budget', ig_2:'✓ File inode re-verified at deletion sink', inst_sel:'5 installers selected · ', btn_inst:'Next: Review Targets (3.83 GB) →',
+    p1:'Clone Bundle', p2:'Strip x86_64', p3:'Codesign Verify', p4:'Swap · Original to Trash',
+    slim_head:'Universal Apps (Apple Silicon)', protected_tag:'Protected', slim_note:'Runs on a clone, passes codesign & Gatekeeper before swapping, and moves original app to Trash.',
+    slim_sel:'2 apps selected · ', btn_slim:'Review & Slim 2 Apps (1.10 GB) →',
+    opt_tasks:'Bounded Maintenance Tasks', close_safari:'Close Safari before DB optimize', skipped_app:'Skipped', audit_ledger:'Operations Audit Ledger (operations.log)',
+    opt_summary:'2 Applied · 1 Ready · 1 Skipped', btn_opt:'Run Selected Tasks',
+    copy:'Copy', hint_mascot:'Mascot', hint_skip:'Skip System', hint_esc:'Close',
+    modal_title:'Confirm Permanent Cleanup', m_items:'Targets', m_reclaim:'Reclaimable', m_delta:'Free Space',
+    tid_title:'Admin Access for System Caches (Optional)', tid_desc:'User cleanup needs no password. Press Space to skip system cleanup (SYSTEM_CLEAN=false) and run user scope only.',
+    m_cancel:'Back to Edit', m_skip_sys:'Skip System · User Only', m_exec:'Authorize Touch ID · Delete Permanently', m_stop:'Stop Remaining (Esc)'
+  }
+};
+
+const viewMeta = {
+  status:    { zh:'实时监控', en:'System Status', zhP:'综合健康度 92 · 良好', enP:'Health 92 · Optimal', cls:'pill mint', cmd:'mo status --watch --interval 2s' },
+  analyze:   { zh:'磁盘分析', en:'Disk Analyze', zhP:'剩余 302.1 GB', enP:'302.1 GB Free', cls:'pill mint', cmd:'mo analyze ~/Documents' },
+  clean:     { zh:'深度清理', en:'Deep Clean', zhP:'非破坏性勾选预览', enP:'Safe Selection Preview', cls:'pill', cmd:'mo clean --dry-run' },
+  uninstall: { zh:'应用卸载', en:'Uninstall Apps', zhP:'移入废纸篓', enP:'Trash Routing', cls:'pill teal', cmd:'mo uninstall --dry-run' },
+  purge:     { zh:'项目清理', en:'Purge Artifacts', zhP:'保护 <7天活跃项目', enP:'<7d Protected', cls:'pill', cmd:'mo purge --dry-run' },
+  installer: { zh:'安装包清理', en:'Installers', zhP:'边界二次校验', enP:'Sink Verified', cls:'pill', cmd:'mo installer --dry-run' },
+  slim:      { zh:'应用瘦身', en:'App Slim', zhP:'Apple Silicon ARM64', enP:'Apple Silicon ARM64', cls:'pill teal', cmd:'mo slim --dry-run' },
+  optimize:  { zh:'系统优化与日志', en:'Optimize & History', zhP:'审计日志已启用', enP:'Audit Logging On', cls:'pill mint', cmd:'mo optimize --dry-run' }
+};
+
+function calcCleanTotals() {
+  let gb = 0, cnt = 0;
+  cleanItems.forEach(it => { if (it.checked && !it.busy && !it.cleaned) { gb += it.gb; cnt += it.count; } });
+  return { gb: Number(gb.toFixed(2)), cnt };
+}
+
+function renderClean() {
+  const q = (document.getElementById('clean-search').value || '').toLowerCase();
+  const host = document.getElementById('clean-rows');
+  host.innerHTML = '';
+  cleanItems.forEach(it => {
+    const label = lang === 'zh' ? it.zh : it.en;
+    if (q && !label.toLowerCase().includes(q) && !it.path.toLowerCase().includes(q)) return;
+    const row = document.createElement('div');
+    const locked = it.busy || it.cleaned;
+    row.className = 'list-row' + (it.id === focusedCleanId ? ' focused' : '') + (locked ? ' disabled' : '');
+    const warn = (it.warnTrash && !it.cleaned) ? `<span class="pill amber" style="height:18px;font-size:10px;margin-left:6px;">${lang==='zh'?'默认不勾防误清空':'Unchecked by default'}</span>` : '';
+    const right = it.busy
+      ? `<span class="pill amber">${lang==='zh'?'占用已跳过':'Busy · Skipped'}</span>`
+      : (it.cleaned ? `<span class="pill mint">${lang==='zh'?'已清理':'Cleaned'}</span>` : `<span class="mono">${it.gb.toFixed(2)} GB</span>`);
+    row.innerHTML = `<div class="row-left"><span class="chk ${locked?'locked':(it.checked?'on':'')}">${locked?'–':(it.checked?'✓':'')}</span><div><div class="row-title">${label}${warn}</div><div class="row-sub">${it.path} · ${it.count} items</div></div></div><div class="row-right">${right}</div>`;
+    row.onclick = () => {
+      focusedCleanId = it.id;
+      if (!locked) it.checked = !it.checked;
+      renderClean();
+    };
+    host.appendChild(row);
+  });
+
+  // Inspector
+  const cur = cleanItems.find(x => x.id === focusedCleanId) || cleanItems[0];
+  document.getElementById('clean-insp-title').textContent = lang === 'zh' ? cur.zh : cur.en;
+  const insp = document.getElementById('clean-insp-body');
+  insp.innerHTML = `<div class="well">${cur.samples.map((s, idx) => `
+    <div class="path-line">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${s.p}</span>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <span class="mono muted">${s.s}</span>
+        ${!cur.busy ? `<button class="btn sm" onclick="toggleWhitelist('${cur.id}',${idx})">${s.wl ? (lang==='zh'?'已保护':'Protected') : (lang==='zh'?'加白名单':'Protect')}</button>` : ''}
+      </div>
+    </div>`).join('')}</div>
+    <div class="well" style="border-color:var(--accent-mint-border);font-size:12px;color:var(--text-secondary);">
+      ${lang==='zh' ? '内置防护：绝不触碰 /System、com.apple.*、活跃 PowerLog 数据库与 Git 锁文件。' : 'Built-in guards: never touches /System, com.apple.*, active PowerLog DBs, or Git locks.'}
+    </div>`;
+
+  // Dock live totals
+  const { gb, cnt } = calcCleanTotals();
+  document.getElementById('nav-clean-badge').textContent = gb.toFixed(2) + 'G';
+  document.getElementById('clean-dock-summary').innerHTML = lang === 'zh'
+    ? `已选 <strong>${cnt}</strong> 项 · <strong class="mono" style="color:var(--accent-mint)">${gb.toFixed(2)} GB</strong>`
+    : `Selected <strong>${cnt}</strong> items · <strong class="mono" style="color:var(--accent-mint)">${gb.toFixed(2)} GB</strong>`;
+  document.getElementById('clean-dock-delta').textContent = lang === 'zh'
+    ? `剩余空间 ${currentFreeGB.toFixed(1)} → ${(currentFreeGB + gb).toFixed(1)} GB`
+    : `Free space ${currentFreeGB.toFixed(1)} → ${(currentFreeGB + gb).toFixed(1)} GB`;
+  const btn = document.getElementById('btn-clean-review');
+  btn.disabled = cnt === 0;
+  btn.textContent = lang === 'zh' ? `下一步：审阅清理清单 (${gb.toFixed(2)} GB) →` : `Next: Review Cleanup (${gb.toFixed(2)} GB) →`;
+}
+
+window.toggleWhitelist = (id, idx) => {
+  const it = cleanItems.find(x => x.id === id);
+  it.samples[idx].wl = !it.samples[idx].wl;
+  whitelistCount += it.samples[idx].wl ? 1 : -1;
+  document.getElementById('wl-count-pill').textContent = (lang === 'zh' ? '白名单 ' : 'Whitelist ') + whitelistCount;
+  renderClean();
+};
+
+function renderTopActions() {
+  const host = document.getElementById('top-actions');
+  if (currentView === 'status') {
+    host.innerHTML = `<button class="btn sm" id="act-mascot">K · ${lang==='zh'?'彩蛋':'Mascot'}</button><button class="btn sm">${lang==='zh'?'复制 JSON':'Copy JSON'}</button>`;
+    document.getElementById('act-mascot').onclick = () => {
+      mascotVisible = !mascotVisible;
+      document.getElementById('mascot-widget').classList.toggle('hidden', !mascotVisible);
+    };
+  } else {
+    host.innerHTML = `<button class="btn sm">${lang==='zh'?'重新扫描':'Rescan'}</button>`;
+  }
+}
+
+function applyLang() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (dict[lang][k]) el.textContent = dict[lang][k];
+  });
+  document.getElementById('wl-count-pill').textContent = (lang === 'zh' ? '白名单 ' : 'Whitelist ') + whitelistCount;
+  document.getElementById('clean-search').placeholder = lang === 'zh' ? '筛选类别或路径...' : 'Filter categories or paths...';
+  const m = viewMeta[currentView];
+  document.getElementById('top-title').textContent = lang === 'zh' ? m.zh : m.en;
+  const p = document.getElementById('top-pill'); p.className = m.cls; p.textContent = lang === 'zh' ? m.zhP : m.enP;
+  document.getElementById('cli-cmd').textContent = m.cmd;
+  renderTopActions();
+  renderClean();
+}
+
+window.switchView = (v) => {
+  currentView = v;
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  document.querySelectorAll('.workspace').forEach(w => w.classList.toggle('active', w.id === 'view-' + v));
+  applyLang();
+};
+
+document.querySelectorAll('.nav-item').forEach(b => b.onclick = () => switchView(b.dataset.view));
+document.querySelectorAll('.lang-btn').forEach(b => b.onclick = () => {
+  lang = b.dataset.lang;
+  document.querySelectorAll('.lang-btn').forEach(x => x.classList.toggle('active', x === b));
+  applyLang();
+});
+document.getElementById('clean-search').oninput = renderClean;
+
+document.getElementById('btn-clean-review').onclick = () => {
+  const { gb, cnt } = calcCleanTotals();
+  document.getElementById('m-count').textContent = cnt + ' items';
+  document.getElementById('m-gb').textContent = gb.toFixed(2) + ' GB';
+  document.getElementById('m-delta').textContent = `${currentFreeGB.toFixed(1)} → ${(currentFreeGB + gb).toFixed(1)} GB`;
+  document.getElementById('modal-confirm-stage').style.display = 'flex';
+  document.getElementById('modal-foot-confirm').style.display = 'flex';
+  document.getElementById('modal-progress-stage').style.display = 'none';
+  document.getElementById('modal-foot-progress').style.display = 'none';
+  document.getElementById('confirm-modal').classList.add('open');
+  document.getElementById('cli-cmd').textContent = 'mo clean';
+};
+
+function runCleanSimulation(skipSystem) {
+  const { gb, cnt } = calcCleanTotals();
+  document.getElementById('modal-confirm-stage').style.display = 'none';
+  document.getElementById('modal-foot-confirm').style.display = 'none';
+  document.getElementById('modal-progress-stage').style.display = 'flex';
+  document.getElementById('modal-foot-progress').style.display = 'flex';
+  const steps = [
+    { pct:25, msg:'UNLINK ~/Library/Caches/com.spotify.client (842 MB)' },
+    { pct:55, msg:'UNLINK ~/Library/Caches/Google/Chrome/Default/Cache (1.20 GB)' },
+    { pct:82, msg:'SKIP ~/.local/share/pnpm/store (lock held by PID 4821)' },
+    { pct:100, msg: skipSystem ? 'SKIP system caches (SYSTEM_CLEAN=false via Space) · DONE' : 'FLUSH operations.log · DONE' }
+  ];
+  const log = document.getElementById('prog-log');
+  log.textContent = '';
+  let i = 0;
+  execTimer = setInterval(() => {
+    if (i >= steps.length) {
+      clearInterval(execTimer); execTimer = null;
+      cleanItems.forEach(it => { if (it.checked && !it.busy) { it.cleaned = true; it.checked = false; } });
+      currentFreeGB = Number((currentFreeGB + gb).toFixed(1));
+      document.getElementById('status-free-gb').textContent = currentFreeGB.toFixed(1) + ' GB';
+      renderClean();
+      document.getElementById('confirm-modal').classList.remove('open');
+      document.getElementById('clean-list-stage').style.display = 'none';
+      document.getElementById('clean-dock').style.display = 'none';
+      document.getElementById('clean-receipt-stage').style.display = 'flex';
+      document.getElementById('rcpt-freed').textContent = gb.toFixed(2) + ' GB';
+      document.getElementById('rcpt-newfree').textContent = currentFreeGB.toFixed(1) + ' GB';
+      document.getElementById('rcpt-skip').textContent = skipSystem
+        ? (lang==='zh'?'pnpm 占用 + 系统级跳过':'pnpm busy + system skipped')
+        : (lang==='zh'?'1 项占用跳过':'1 busy skipped');
+      document.getElementById('cli-cmd').textContent = 'mo history --limit 1';
+      return;
+    }
+    const st = steps[i++];
+    document.getElementById('prog-pct').textContent = st.pct + '%';
+    document.getElementById('prog-bar').style.width = st.pct + '%';
+    document.getElementById('prog-status').textContent = lang === 'zh' ? '正在执行安全清理...' : 'Cleaning verified targets...';
+    log.textContent += `[14:12:0${i}] ${st.msg}\n`;
+  }, 420);
+}
+
+window.resetCleanStage = () => {
+  document.getElementById('clean-receipt-stage').style.display = 'none';
+  document.getElementById('clean-list-stage').style.display = 'flex';
+  document.getElementById('clean-dock').style.display = 'flex';
+  document.getElementById('cli-cmd').textContent = 'mo clean --dry-run';
+};
+
+function closeModal() {
+  if (execTimer) { clearInterval(execTimer); execTimer = null; }
+  document.getElementById('confirm-modal').classList.remove('open');
+  document.getElementById('cli-cmd').textContent = viewMeta[currentView].cmd;
+}
+document.getElementById('btn-close-modal').onclick = closeModal;
+document.getElementById('btn-cancel-modal').onclick = closeModal;
+document.getElementById('btn-stop-exec').onclick = closeModal;
+document.getElementById('btn-skip-sys').onclick = () => runCleanSimulation(true);
+document.getElementById('btn-exec-tid').onclick = () => runCleanSimulation(false);
+
+document.getElementById('btn-pd').onclick = () => {
+  includePersonal = !includePersonal;
+  document.getElementById('pd-text').textContent = (includePersonal ? '✓ ' : '○ ') + '~/Library/Application Support/Adobe/Photoshop 2024';
+  const b = document.getElementById('pd-badge');
+  b.className = includePersonal ? 'pill amber' : 'pill';
+  b.textContent = includePersonal ? (lang==='zh'?'已勾选移除':'Selected') : (lang==='zh'?'默认保留':'Kept by Default');
+  document.getElementById('cli-cmd').textContent = includePersonal ? 'mo uninstall --with-data --dry-run' : 'mo uninstall --dry-run';
+};
+
+document.getElementById('btn-copy').onclick = () => {
+  const cmd = document.getElementById('cli-cmd').textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(cmd);
+  const b = document.getElementById('btn-copy');
+  b.textContent = lang === 'zh' ? '已复制' : 'Copied';
+  setTimeout(() => b.textContent = dict[lang].copy, 1100);
+};
+
+window.addEventListener('keydown', e => {
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  const modalOpen = document.getElementById('confirm-modal').classList.contains('open');
+  if (e.key === 'Escape' && modalOpen) closeModal();
+  if (e.key === ' ' && modalOpen && document.getElementById('modal-confirm-stage').style.display !== 'none') {
+    e.preventDefault(); runCleanSimulation(true);
+  }
+  if ((e.key === 'k' || e.key === 'K') && currentView === 'status' && !modalOpen) {
+    mascotVisible = !mascotVisible;
+    document.getElementById('mascot-widget').classList.toggle('hidden', !mascotVisible);
+  }
+});
+
+applyLang();
+</script>
+</body>
+</html>

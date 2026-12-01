@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mole - 应用瘦身 App Slim</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace'],
+          },
+          colors: {
+            surface: {
+              DEFAULT: '#101413',
+              dim: '#101413',
+              bright: '#363a39',
+              lowest: '#0b0f0e',
+              low: '#181c1b',
+              container: '#1e2221',
+              high: '#282d2b',
+              highest: '#323735',
+            },
+            primary: {
+              DEFAULT: '#7cc86b',
+              dim: '#65ad55',
+              dark: '#24451c',
+              container: '#162b14',
+            },
+            accent: {
+              cyan: '#58d5c9',
+              coral: '#dc6868',
+              amber: '#dca458',
+              blue: '#5b9bd5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #0b0f0e;
+      color: #e2e8e5;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101413;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #282d2b;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #363a39;
+    }
+  </style>
+<meta content="web_dashboard" name="shell-type"/></head>
+<body class="h-screen w-screen overflow-hidden flex flex-col font-sans bg-[#0b0f0e]">
+<!-- Top Window Chrome Bar -->
+<header class="h-10 bg-[#101413] border-b border-[#222826] flex items-center justify-between px-3.5 select-none shrink-0 z-30">
+<!-- Left: Traffic Lights & Version/CLI indicator -->
+<div class="flex items-center space-x-3">
+<div class="flex items-center space-x-1.5">
+<span class="w-3 h-3 rounded-full bg-[#ff5f56] inline-block border border-[#e0443e]/40 shadow-xs"></span>
+<span class="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block border border-[#dea123]/40 shadow-xs"></span>
+<span class="w-3 h-3 rounded-full bg-[#27c93f] inline-block border border-[#1aab29]/40 shadow-xs"></span>
+</div>
+<span class="text-[11px] font-mono text-[#66726c]">v1.75.0</span>
+<div class="h-3 w-[1px] bg-[#282d2b]"></div>
+<!-- Runtime model pill -->
+<div class="flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-[#162b14] border border-[#2e5927] text-[#7cc86b] text-[10px] font-mono font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-[#7cc86b] animate-pulse"></span>
+<span>按需 CLI · ON-DEMAND CLI</span>
+</div>
+</div>
+<!-- Center Drag Area / Window Title -->
+<div class="flex items-center space-x-1 text-[11px] font-mono text-[#8a9891]"><span class="text-[#7cc86b] font-medium">mo</span>
+<span>installer</span>
+<span class="text-[#4e5954]">--scan</span></div>
+<!-- Right: Segmented Language & Reversible Routing Tag -->
+<div class="flex items-center space-x-2.5">
+<!-- Language Pill -->
+<div class="flex items-center bg-[#181c1b] border border-[#2b3330] rounded-md p-0.5 text-[11px] font-mono">
+<button class="px-2 py-0.5 rounded bg-[#24451c] text-[#7cc86b] font-semibold shadow-xs">中文</button>
+<button class="px-2 py-0.5 rounded text-[#8a9891] hover:text-[#d0ded7] transition-colors">EN</button>
+</div>
+<!-- Route Trash Status -->
+<div class="flex items-center space-x-1.5 px-2.5 py-1 rounded bg-[#181c1b] border border-[#e0443e]/40 text-[#ffb4ab] text-[11px] font-mono">
+<svg class="w-3 h-3 text-[#ff5f56]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>永久删除 · 删除前二次校验</span>
+</div>
+<!-- Quick Icon Actions -->
+<div class="flex items-center space-x-1 text-[#8a9891]">
+<button class="p-1 rounded hover:bg-[#1f2623] hover:text-[#e2e8e5] transition-colors" title="CLI 终端模式">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<div class="w-6 h-6 rounded-full bg-[#1e2522] border border-[#2d3834] flex items-center justify-center text-[10px] font-bold text-[#7cc86b]">
+          M
+        </div>
+</div>
+</div>
+</header>
+<!-- Main View Container: Sidebar + Content -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Fixed Navigation Sidebar (macOS Utility Style) -->
+<aside class="w-56 bg-[#101413] border-r border-[#222826] flex flex-col justify-between shrink-0 select-none">
+<div class="py-3 flex flex-col space-y-4">
+<!-- Brand / Identity -->
+<div class="px-3.5 flex items-center space-x-2.5">
+<div class="w-6 h-6 rounded-md bg-[#24451c] border border-[#3b6f2f] flex items-center justify-center text-[#7cc86b] font-mono text-xs font-bold shadow-xs">
+            M
+          </div>
+<div class="flex flex-col leading-tight">
+<span class="text-xs font-semibold text-[#f0f5f2] tracking-wide">Mole</span>
+<span class="text-[9px] font-mono text-[#6c7d75]">macOS 系统工具箱</span>
+</div>
+</div>
+<!-- Navigation Sections -->
+<nav class="flex flex-col space-y-3.5 px-2 text-[11.5px]">
+<!-- MONITOR 监控 -->
+<div>
+<div class="px-2 pb-1 text-[9px] font-mono font-bold tracking-wider text-[#54625b] uppercase">监控 MONITOR</div>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors" href="#">
+<div class="flex items-center space-x-2">
+<svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>实时监控</span>
+</div>
+<span class="text-[10px] font-mono text-[#54645c]">92</span>
+</a>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors" href="#">
+<div class="flex items-center space-x-2">
+<svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>磁盘分析</span>
+</div>
+<span class="text-[10px] font-mono text-[#54645c]">302G</span>
+</a>
+</div>
+<!-- RECLAIM 空间回收 -->
+<div><div class="px-2 pb-1 text-[9px] font-mono font-bold tracking-wider text-[#54625b] uppercase">空间回收 RECLAIM</div>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors" href="#">
+<div class="flex items-center space-x-2">
+<svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>深度清理</span>
+</div>
+<span class="text-[10px] font-mono text-[#54645c]">4.52G</span>
+</a>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors" href="#">
+<div class="flex items-center space-x-2">
+<svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>应用卸载</span>
+</div>
+<span class="text-[10px] font-mono text-[#54645c]">42</span>
+</a>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors" href="#">
+<div class="flex items-center space-x-2">
+<svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>项目清理</span>
+</div>
+<span class="text-[10px] font-mono text-[#54645c]">6.0G</span>
+</a>
+<!-- ACTIVE: 安装包清理 Installers -->
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md bg-[#162b14] border border-[#2e5927] text-[#7cc86b] font-medium shadow-xs" href="#">
+<div class="flex items-center space-x-2">
+<svg class="w-3.5 h-3.5 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[#f0fdf4]">安装包清理</span>
+</div>
+<span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#24451c] text-[#7cc86b] font-semibold border border-[#37692b]">3.83 GB</span>
+</a>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors" href="#">
+<div class="flex items-center space-x-2">
+<svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>应用瘦身</span>
+</div>
+<span class="text-[10px] font-mono text-[#54645c]">1.85 GB</span>
+</a></div>
+<!-- MAINTAIN 系统维护 -->
+<div>
+<div class="px-2 pb-1 text-[9px] font-mono font-bold tracking-wider text-[#54625b] uppercase">系统维护 MAINTAIN</div>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors" href="#">
+<div class="flex items-center space-x-2">
+<svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>系统优化</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-[#9daea4] hover:bg-[#161b19] hover:text-[#e4eee8] transition-colors" href="#">
+<div class="flex items-center space-x-2">
+<svg class="w-3.5 h-3.5 text-[#5f7369]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>操作日志</span>
+</div>
+</a>
+</div>
+</nav>
+</div>
+<!-- Sidebar Host Footer Info -->
+<div class="p-3 border-t border-[#222826] bg-[#0d1110]">
+<div class="flex items-center justify-between text-[10px] font-mono text-[#6c7d75] mb-1">
+<span>主机规格 HOST</span>
+<span class="text-[#7cc86b]">arm64e</span>
+</div>
+<div class="text-[11px] font-mono text-[#cbd7d0] font-medium truncate">MacBook Pro · M4 Pro · 32GB</div>
+<div class="mt-2 pt-2 border-t border-[#1b2220] flex items-center justify-between text-[10px]">
+<span class="text-[#879990] flex items-center space-x-1">
+<svg class="w-3 h-3 text-[#7cc86b]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>受保护白名单 (14)</span>
+</span>
+<span class="font-mono text-[#58d5c9] text-[9.5px]">SIP 兼容</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Area -->
+<main class="flex-1 flex flex-col bg-[#101413] overflow-hidden"><div class="flex flex-col w-full h-full overflow-hidden text-on-surface select-none">
+<!-- Top Command & Action Sub-header -->
+<header class="shrink-0 px-6 py-4 bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">安装包清理 Installers</h1>
+<div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-primary font-mono-sm text-mono-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>已选 5 / 6 个安装包 · 共 3.83 GB</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<!-- Safety Mode Segmented Switch -->
+<div class="flex items-center bg-surface-container p-0.5 rounded-lg">
+<button class="flex items-center gap-1.5 px-3 py-1 rounded bg-surface-container-high text-primary font-label-md text-label-md shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>安全预览 (Dry Run)</span>
+</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">
+            执行删除
+          </button>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>重新扫描</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-primary hover:bg-primary-fixed-dim text-on-primary font-headline-sm text-headline-sm transition-colors shadow-sm">
+<span>审阅并清理 5 个安装包 (3.83 GB)</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Description & Search Bar Row -->
+<div class="flex items-center justify-between gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl">
+        发现并清理 Downloads、Desktop、Homebrew 缓存及通讯工具中的大体积 DMG、PKG、ZIP 等安装镜像。
+      </p>
+<!-- Quick Search Well -->
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[16px]">search</span>
+<input class="w-full pl-8 pr-7 py-1 rounded bg-surface-container text-on-surface placeholder:text-on-surface-variant font-mono-sm text-mono-sm outline-none focus:bg-surface-container-high" placeholder="搜索文件名或来源目录..." type="text"/>
+<kbd class="absolute right-2 top-1/2 -translate-y-1/2 px-1 py-0.2 rounded bg-surface-container-highest text-on-surface-variant font-mono-sm text-label-sm">/</kbd>
+</div>
+</div>
+<!-- Filter Chips Row -->
+<div class="flex items-center justify-between gap-4 pt-1">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mr-1">格式:</span>
+<button class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-mono-sm text-mono-sm font-semibold">全部 6</button>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-mono-sm text-mono-sm transition-colors">.dmg (4)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-mono-sm text-mono-sm transition-colors">.pkg (1)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant opacity-50 font-mono-sm text-mono-sm cursor-not-allowed">.xip (0)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant opacity-50 font-mono-sm text-mono-sm cursor-not-allowed">.iso (0)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-mono-sm text-mono-sm transition-colors">安装包 .zip (1)</button>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mr-1">来源:</span>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-mono-sm text-mono-sm">下载目录 (5)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-mono-sm text-mono-sm">Homebrew (1)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant opacity-40 font-mono-sm text-mono-sm cursor-not-allowed">桌面 (0)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant opacity-40 font-mono-sm text-mono-sm cursor-not-allowed">iCloud / 邮件 (0)</button>
+</div>
+</div>
+</header>
+<!-- Master-Detail Split Layout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Master Table View (64%) -->
+<div class="w-[64%] flex flex-col bg-surface overflow-hidden">
+<!-- Table Header Bar -->
+<div class="grid grid-cols-12 gap-2 px-4 py-2 bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider shrink-0 items-center">
+<div class="col-span-1 flex items-center gap-2">
+<input checked="" class="rounded bg-surface-container accent-primary cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+<span>#</span>
+</div>
+<div class="col-span-6">安装包名称与来源路径</div>
+<div class="col-span-1 text-center">格式</div>
+<div class="col-span-2 text-right">时间</div>
+<div class="col-span-2 text-right">体积 (占比)</div>
+</div>
+<!-- Scrollable Table Body -->
+<div class="flex-1 overflow-y-auto divide-y-0">
+<!-- Item 1: Focused / Active Target -->
+<div class="grid grid-cols-12 gap-2 px-4 py-2.5 bg-surface-container items-center cursor-pointer transition-colors group">
+<div class="col-span-1 flex items-center gap-2">
+<input checked="" class="rounded bg-surface-container-high accent-primary cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+<span class="font-mono-sm text-mono-sm text-primary">01</span>
+</div>
+<div class="col-span-6 flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0">album</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate font-semibold">Photoshop_2024.dmg</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant truncate">~/Downloads/Photoshop_2024.dmg</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm shrink-0">下载目录</span>
+</div>
+<div class="col-span-1 text-center">
+<span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-mono-sm text-mono-sm font-semibold">DMG</span>
+</div>
+<div class="col-span-2 text-right font-mono-sm text-mono-sm text-on-surface-variant">42 天前</div>
+<div class="col-span-2 text-right">
+<span class="font-mono-md text-mono-md text-primary font-bold">1.20 GB</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant ml-1">31.3%</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="grid grid-cols-12 gap-2 px-4 py-2.5 bg-surface hover:bg-surface-container-low items-center cursor-pointer transition-colors">
+<div class="col-span-1 flex items-center gap-2">
+<input checked="" class="rounded bg-surface-container accent-primary cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">02</span>
+</div>
+<div class="col-span-6 flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-tertiary text-[18px] shrink-0">inventory_2</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Illustrator_Setup.pkg</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant truncate">~/Downloads/Illustrator_Setup.pkg</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm shrink-0">下载目录</span>
+</div>
+<div class="col-span-1 text-center">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-tertiary font-mono-sm text-mono-sm">PKG</span>
+</div>
+<div class="col-span-2 text-right font-mono-sm text-mono-sm text-on-surface-variant">31 天前</div>
+<div class="col-span-2 text-right">
+<span class="font-mono-md text-mono-md text-primary font-bold">920.4 MB</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant ml-1">23.5%</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="grid grid-cols-12 gap-2 px-4 py-2.5 bg-surface hover:bg-surface-container-low items-center cursor-pointer transition-colors">
+<div class="col-span-1 flex items-center gap-2">
+<input checked="" class="rounded bg-surface-container accent-primary cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">03</span>
+</div>
+<div class="col-span-6 flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0">album</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">IntelliJ_IDEA-2024.1.dmg</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant truncate">~/Downloads/IntelliJ_IDEA-2024.1.dmg</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm shrink-0">下载目录</span>
+</div>
+<div class="col-span-1 text-center">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-mono-sm text-mono-sm">DMG</span>
+</div>
+<div class="col-span-2 text-right font-mono-sm text-mono-sm text-on-surface-variant">18 天前</div>
+<div class="col-span-2 text-right">
+<span class="font-mono-md text-mono-md text-primary font-bold">850.6 MB</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant ml-1">21.7%</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="grid grid-cols-12 gap-2 px-4 py-2.5 bg-surface hover:bg-surface-container-low items-center cursor-pointer transition-colors">
+<div class="col-span-1 flex items-center gap-2">
+<input checked="" class="rounded bg-surface-container accent-primary cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">04</span>
+</div>
+<div class="col-span-6 flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0">album</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">PyCharm_Pro.dmg</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant truncate">~/Library/Caches/Homebrew/downloads/pycharm-pro--2024.1.dmg</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-tertiary font-label-sm text-label-sm shrink-0">Homebrew 缓存</span>
+</div>
+<div class="col-span-1 text-center">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-mono-sm text-mono-sm">DMG</span>
+</div>
+<div class="col-span-2 text-right font-mono-sm text-mono-sm text-on-surface-variant">12 天前</div>
+<div class="col-span-2 text-right">
+<span class="font-mono-md text-mono-md text-primary font-bold">640.5 MB</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant ml-1">16.3%</span>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="grid grid-cols-12 gap-2 px-4 py-2.5 bg-surface hover:bg-surface-container-low items-center cursor-pointer transition-colors">
+<div class="col-span-1 flex items-center gap-2">
+<input checked="" class="rounded bg-surface-container accent-primary cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">05</span>
+</div>
+<div class="col-span-6 flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0">album</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Acrobat_Reader.dmg</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant truncate">~/Downloads/Acrobat_Reader_v24.dmg</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm shrink-0">下载目录</span>
+</div>
+<div class="col-span-1 text-center">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-mono-sm text-mono-sm">DMG</span>
+</div>
+<div class="col-span-2 text-right font-mono-sm text-mono-sm text-on-surface-variant">9 天前</div>
+<div class="col-span-2 text-right">
+<span class="font-mono-md text-mono-md text-primary font-bold">220.4 MB</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant ml-1">5.6%</span>
+</div>
+</div>
+<!-- Item 6: Unchecked -->
+<div class="grid grid-cols-12 gap-2 px-4 py-2.5 bg-surface hover:bg-surface-container-low items-center cursor-pointer transition-colors opacity-70">
+<div class="col-span-1 flex items-center gap-2">
+<input class="rounded bg-surface-container accent-primary cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">06</span>
+</div>
+<div class="col-span-6 flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] shrink-0">folder_zip</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">AppCode_Legacy.zip</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant truncate">~/Downloads/AppCode_Legacy.zip</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm shrink-0">下载目录</span>
+</div>
+<div class="col-span-1 text-center">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono-sm text-mono-sm">ZIP</span>
+</div>
+<div class="col-span-2 text-right font-mono-sm text-mono-sm text-on-surface-variant">3 天前</div>
+<div class="col-span-2 text-right">
+<span class="font-mono-md text-mono-md text-on-surface-variant">410.6 MB</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant ml-1">保留</span>
+</div>
+</div>
+<!-- Guard / Protected Group Header -->
+<div class="px-4 py-2 bg-surface-container-lowest flex items-center justify-between text-on-surface-variant mt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-tertiary">shield</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wider uppercase">安全跳过条目 · PROTECTED / SKIPPED</span>
+</div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">1 个条目受保护</span>
+</div>
+<!-- Skipped / Corrupted Item -->
+<div class="grid grid-cols-12 gap-2 px-4 py-2.5 bg-surface-container-lowest/50 items-center opacity-60">
+<div class="col-span-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">lock</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">--</span>
+</div>
+<div class="col-span-7 flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0">broken_image</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">corrupt_installer.zip</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant truncate">~/Downloads/corrupt_installer.zip</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-error-container text-on-error-container font-label-sm text-label-sm shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+              损坏或不可读压缩包 · 已跳过
+            </span>
+</div>
+<div class="col-span-2 text-right font-mono-sm text-mono-sm text-on-surface-variant">异常文件</div>
+<div class="col-span-2 text-right">
+<span class="font-mono-md text-mono-md text-on-surface-variant">180.2 MB (已隔离)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Inspector & Contract Checklist Pane (36%) -->
+<div class="w-[36%] flex flex-col bg-surface-container-low overflow-y-auto p-5 gap-5">
+<!-- Target Identity Card -->
+<div class="flex flex-col gap-3 bg-surface-container p-4 rounded-xl shadow-sm">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">album</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold truncate">Photoshop_2024.dmg</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="font-mono-sm text-mono-sm truncate">~/Downloads/Photoshop_2024.dmg</span>
+<button class="hover:text-on-surface p-0.5 rounded" title="复制路径">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-mono-sm text-mono-sm font-semibold shrink-0">
+            待清理 1.20 GB
+          </span>
+</div>
+<!-- Detail Meta Key-Values -->
+<div class="grid grid-cols-2 gap-2 pt-2 bg-surface-container-high/40 p-3 rounded-lg text-body-sm font-body-sm">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">文件格式</div>
+<div class="font-mono-sm text-mono-sm text-on-surface mt-0.5">Apple Disk Image (.dmg)</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">挂载状态</div>
+<div class="font-mono-sm text-mono-sm text-primary mt-0.5">未挂载 (零活跃句柄)</div>
+</div>
+<div class="col-span-2">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">准确字节数</div>
+<div class="font-mono-sm text-mono-sm text-on-surface mt-0.5">1,288,490,188 bytes</div>
+</div>
+<div class="col-span-2">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">最后修改时间</div>
+<div class="font-mono-sm text-mono-sm text-on-surface mt-0.5">2024-03-08 14:22:10 (42 天前)</div>
+</div>
+</div>
+</div>
+<!-- Mole Contract Deletion Boundary Safety Checklist -->
+<div class="flex flex-col gap-3 bg-surface-container p-4 rounded-xl shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">无损安全验证与删除边界检查</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-primary font-label-sm text-label-sm">Mole Contract</span>
+</div>
+<!-- Checklist Item Cards -->
+<div class="flex flex-col gap-2.5">
+<!-- Check 1 -->
+<div class="flex items-start gap-2.5 p-2 rounded bg-surface-container-high/60">
+<span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">check_circle</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">扫描在累计时间预算内完整完成（非残缺列表）</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">Fast-walk scan budget: 184ms / 500ms，索引目录完整无遗漏。</span>
+</div>
+</div>
+<!-- Check 2 -->
+<div class="flex items-start gap-2.5 p-2 rounded bg-surface-container-high/60">
+<span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">check_circle</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">仅支持根目录软链，不跟随子目录符号链接</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">Symbolic link jail: 阻断跨卷循环引用与非预期外部目录跟随。</span>
+</div>
+</div>
+<!-- Check 3 -->
+<div class="flex items-start gap-2.5 p-2 rounded bg-surface-container-high/60">
+<span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">check_circle</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">删除边界二次校验文件 inode 与确认身份一致</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">stat() 再次核验 inode #8591244 及 SHA-256 前缀，防并发篡改。</span>
+</div>
+</div>
+<!-- Check 4 -->
+<div class="flex items-start gap-2.5 p-2 rounded bg-surface-container-high/60">
+<span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">check_circle</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">已自动过滤并跳过损坏或加密不可读 ZIP</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">Archive integrity check: 识别 Magic Header，排除异常加密包。</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Route Notice Callout -->
+<div class="flex items-start gap-3 p-3.5 rounded-xl bg-surface-container text-on-surface-variant shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-[18px] shrink-0 mt-0.5">info</span>
+<div class="flex flex-col gap-1">
+<span class="font-body-md text-body-md text-on-surface font-medium">永久删除说明</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            此模块直接永久删除以释放大体积安装镜像，操作明细将完整写入 <code class="font-mono-sm text-mono-sm text-on-surface bg-surface-container-high px-1 py-0.5 rounded">~/Library/Logs/mole/operations.log</code>。
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Single Bottom CLI Command Mirror Footer Bar (Strictly One Rail) -->
+<footer class="h-8 bg-surface-container-lowest px-4 flex items-center justify-between text-on-surface-variant shrink-0 select-none">
+<!-- Left: Mirror terminal command -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5 font-mono-sm text-mono-sm">
+<span class="text-primary font-semibold">$</span>
+<span class="text-primary">mo installer --dry-run</span>
+</div>
+<button class="flex items-center gap-1 px-1.5 py-0.2 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-mono-sm text-label-sm transition-colors" title="复制完整命令到剪贴板">
+<span class="material-symbols-outlined text-[13px]">content_copy</span>
+<span>复制</span>
+</button>
+<div class="flex items-center gap-2 pl-2 text-on-surface-variant font-mono-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>APFS 校验就绪 · SHA-256 签名校验 · 边界锁定</span>
+</div>
+</div>
+<!-- Right: Keyboard hints -->
+<div class="flex items-center gap-3 font-mono-sm text-label-sm text-on-surface-variant">
+<span><kbd class="px-1 py-0.2 rounded bg-surface-container text-on-surface">Space</kbd> 勾选</span>
+<span><kbd class="px-1 py-0.2 rounded bg-surface-container text-on-surface">/</kbd> 搜索</span>
+<span><kbd class="px-1 py-0.2 rounded bg-surface-container text-on-surface">↵</kbd> 审阅确认</span>
+</div>
+</footer>
+</div></main>
+</div>
+</body></html>
